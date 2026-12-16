@@ -1,0 +1,725 @@
+0 verbose cli C:\Program Files\nodejs\node.exe C:\Program Files\nodejs\node_modules\npm\bin\npm-cli.js
+1 info using npm@11.17.0
+2 info using node@v24.19.0
+3 silly config load:file:C:\Program Files\nodejs\node_modules\npm\npmrc
+4 silly config load:file:C:\Users\User\Desktop\deshbroad\frontend\.npmrc
+5 silly config load:file:C:\Users\User\.npmrc
+6 silly config load:file:C:\Users\User\AppData\Roaming\npm\etc\npmrc
+7 verbose title npm audit
+8 verbose argv "audit" "--omit" "dev" "--json" "--cache" ".npm-cache"
+9 verbose logfile logs-max:10 dir:C:\Users\User\Desktop\deshbroad\frontend\.npm-cache\_logs\2026-12-15T10_44_57_563Z-
+10 verbose logfile C:\Users\User\Desktop\deshbroad\frontend\.npm-cache\_logs\2026-12-15T10_44_57_563Z-debug-0.log
+11 silly logfile done cleaning log files
+12 silly packumentCache heap:2348810240 maxSize:587202560 maxEntrySize:293601280
+13 silly audit bulk request {
+13 silly audit   '@corvu/utils': [ '0.4.2' ],
+13 silly audit   '@date-fns/tz': [ '1.5.0' ],
+13 silly audit   '@emnapi/runtime': [ '1.11.3' ],
+13 silly audit   '@floating-ui/core': [ '1.8.0' ],
+13 silly audit   '@floating-ui/dom': [ '1.8.0' ],
+13 silly audit   '@floating-ui/react-dom': [ '2.1.9' ],
+13 silly audit   '@floating-ui/utils': [ '0.2.12' ],
+13 silly audit   '@hookform/resolvers': [ '3.10.0' ],
+13 silly audit   '@img/sharp-darwin-arm64': [ '0.33.5' ],
+13 silly audit   '@img/sharp-darwin-x64': [ '0.33.5' ],
+13 silly audit   '@img/sharp-libvips-darwin-arm64': [ '1.0.4' ],
+13 silly audit   '@img/sharp-libvips-darwin-x64': [ '1.0.4' ],
+13 silly audit   '@img/sharp-libvips-linux-arm': [ '1.0.5' ],
+13 silly audit   '@img/sharp-libvips-linux-arm64': [ '1.0.4' ],
+13 silly audit   '@img/sharp-libvips-linux-s390x': [ '1.0.4' ],
+13 silly audit   '@img/sharp-libvips-linux-x64': [ '1.0.4' ],
+13 silly audit   '@img/sharp-libvips-linuxmusl-arm64': [ '1.0.4' ],
+13 silly audit   '@img/sharp-libvips-linuxmusl-x64': [ '1.0.4' ],
+13 silly audit   '@img/sharp-linux-arm': [ '0.33.5' ],
+13 silly audit   '@img/sharp-linux-arm64': [ '0.33.5' ],
+13 silly audit   '@img/sharp-linux-s390x': [ '0.33.5' ],
+13 silly audit   '@img/sharp-linux-x64': [ '0.33.5' ],
+13 silly audit   '@img/sharp-linuxmusl-arm64': [ '0.33.5' ],
+13 silly audit   '@img/sharp-linuxmusl-x64': [ '0.33.5' ],
+13 silly audit   '@img/sharp-wasm32': [ '0.33.5' ],
+13 silly audit   '@img/sharp-win32-ia32': [ '0.33.5' ],
+13 silly audit   '@img/sharp-win32-x64': [ '0.33.5' ],
+13 silly audit   '@internationalized/number': [ '3.6.8' ],
+13 silly audit   '@kobalte/core': [ '0.13.14' ],
+13 silly audit   '@kobalte/utils': [ '0.9.2' ],
+13 silly audit   '@next/env': [ '15.0.4' ],
+13 silly audit   '@next/swc-darwin-arm64': [ '15.0.4' ],
+13 silly audit   '@next/swc-darwin-x64': [ '15.0.4' ],
+13 silly audit   '@next/swc-linux-arm64-gnu': [ '15.0.4' ],
+13 silly audit   '@next/swc-linux-arm64-musl': [ '15.0.4' ],
+13 silly audit   '@next/swc-linux-x64-gnu': [ '15.0.4' ],
+13 silly audit   '@next/swc-linux-x64-musl': [ '15.0.4' ],
+13 silly audit   '@next/swc-win32-arm64-msvc': [ '15.0.4' ],
+13 silly audit   '@next/swc-win32-x64-msvc': [ '15.0.4' ],
+13 silly audit   '@radix-ui/number': [ '1.1.3' ],
+13 silly audit   '@radix-ui/primitive': [ '1.1.7' ],
+13 silly audit   '@radix-ui/react-alert-dialog': [ '1.1.24' ],
+13 silly audit   '@radix-ui/react-arrow': [ '1.1.16' ],
+13 silly audit   '@radix-ui/react-avatar': [ '1.2.7' ],
+13 silly audit   '@radix-ui/react-collection': [ '1.1.16' ],
+13 silly audit   '@radix-ui/react-compose-refs': [ '1.1.5' ],
+13 silly audit   '@radix-ui/react-context': [ '1.2.2' ],
+13 silly audit   '@radix-ui/react-dialog': [ '1.2.0' ],
+13 silly audit   '@radix-ui/react-direction': [ '1.1.5' ],
+13 silly audit   '@radix-ui/react-dismissable-layer': [ '1.1.20' ],
+13 silly audit   '@radix-ui/react-dropdown-menu': [ '2.1.25' ],
+13 silly audit   '@radix-ui/react-focus-guards': [ '1.1.6' ],
+13 silly audit   '@radix-ui/react-focus-scope': [ '1.2.0' ],
+13 silly audit   '@radix-ui/react-id': [ '1.1.4' ],
+13 silly audit   '@radix-ui/react-label': [ '2.1.16' ],
+13 silly audit   '@radix-ui/react-menu': [ '2.1.25' ],
+13 silly audit   '@radix-ui/react-popover': [ '1.2.0' ],
+13 silly audit   '@radix-ui/react-popper': [ '1.3.8' ],
+13 silly audit   '@radix-ui/react-portal': [ '1.1.18' ],
+13 silly audit   '@radix-ui/react-presence': [ '1.1.11' ],
+13 silly audit   '@radix-ui/react-primitive': [ '2.1.11' ],
+13 silly audit   '@radix-ui/react-roving-focus': [ '1.1.20' ],
+13 silly audit   '@radix-ui/react-scroll-area': [ '1.3.0' ],
+13 silly audit   '@radix-ui/react-select': [ '2.3.8' ],
+13 silly audit   '@radix-ui/react-separator': [ '1.1.16' ],
+13 silly audit   '@radix-ui/react-slot': [ '1.4.0' ],
+13 silly audit   '@radix-ui/react-tabs': [ '1.1.22' ],
+13 silly audit   '@radix-ui/react-tooltip': [ '1.3.0' ],
+13 silly audit   '@radix-ui/react-use-callback-ref': [ '1.1.4' ],
+13 silly audit   '@radix-ui/react-use-controllable-state': [ '1.2.6' ],
+13 silly audit   '@radix-ui/react-use-effect-event': [ '0.0.5' ],
+13 silly audit   '@radix-ui/react-use-is-hydrated': [ '0.1.3' ],
+13 silly audit   '@radix-ui/react-use-layout-effect': [ '1.1.4' ],
+13 silly audit   '@radix-ui/react-use-previous': [ '1.1.4' ],
+13 silly audit   '@radix-ui/react-use-rect': [ '1.1.4' ],
+13 silly audit   '@radix-ui/react-use-size': [ '1.1.5' ],
+13 silly audit   '@radix-ui/react-visually-hidden': [ '1.2.12' ],
+13 silly audit   '@radix-ui/rect': [ '1.1.3' ],
+13 silly audit   '@solid-primitives/event-listener': [ '2.4.6' ],
+13 silly audit   '@solid-primitives/keyed': [ '1.5.3' ],
+13 silly audit   '@solid-primitives/map': [ '0.4.13' ],
+13 silly audit   '@solid-primitives/media': [ '2.3.6' ],
+13 silly audit   '@solid-primitives/props': [ '3.2.4' ],
+13 silly audit   '@solid-primitives/refs': [ '1.1.4' ],
+13 silly audit   '@solid-primitives/resize-observer': [ '2.2.0' ],
+13 silly audit   '@solid-primitives/rootless': [ '1.5.4' ],
+13 silly audit   '@solid-primitives/static-store': [ '0.1.4' ],
+13 silly audit   '@solid-primitives/storage': [ '1.3.11' ],
+13 silly audit   '@solid-primitives/transition-group': [ '1.1.2' ],
+13 silly audit   '@solid-primitives/trigger': [ '1.2.4' ],
+13 silly audit   '@solid-primitives/utils': [ '6.4.1' ],
+13 silly audit   '@swc/counter': [ '0.1.3' ],
+13 silly audit   '@swc/helpers': [ '0.5.23', '0.5.13' ],
+13 silly audit   '@tabby_ai/hijri-converter': [ '1.0.5' ],
+13 silly audit   '@tanstack/match-sorter-utils': [ '9.2.6' ],
+13 silly audit   '@tanstack/query-core': [ '5.104.1' ],
+13 silly audit   '@tanstack/query-devtools': [ '5.104.1' ],
+13 silly audit   '@tanstack/react-query': [ '5.104.1' ],
+13 silly audit   '@tanstack/react-query-devtools': [ '5.104.1' ],
+13 silly audit   '@types/react': [ '19.3.0' ],
+13 silly audit   '@types/react-dom': [ '19.3.0' ],
+13 silly audit   'agent-base': [ '6.0.2' ],
+13 silly audit   'aria-hidden': [ '1.2.6' ],
+13 silly audit   asynckit: [ '0.4.0' ],
+13 silly audit   axios: [ '1.20.0' ],
+13 silly audit   busboy: [ '1.6.0' ],
+13 silly audit   'call-bind-apply-helpers': [ '1.0.2' ],
+13 silly audit   'caniuse-lite': [ '1.0.30001814' ],
+13 silly audit   'class-variance-authority': [ '0.7.1' ],
+13 silly audit   'client-only': [ '0.0.1' ],
+13 silly audit   clsx: [ '2.1.1' ],
+13 silly audit   color: [ '4.2.3' ],
+13 silly audit   'color-convert': [ '2.0.1' ],
+13 silly audit   'color-name': [ '1.1.4' ],
+13 silly audit   'color-string': [ '1.9.1' ],
+13 silly audit   'combined-stream': [ '1.0.8' ],
+13 silly audit   'copy-anything': [ '4.1.5' ],
+13 silly audit   csstype: [ '3.2.3' ],
+13 silly audit   'date-fns': [ '4.4.0' ],
+13 silly audit   'date-fns-jalali': [ '4.1.0-0' ],
+13 silly audit   debug: [ '4.4.3' ],
+13 silly audit   'delayed-stream': [ '1.0.0' ],
+13 silly audit   'detect-libc': [ '2.1.2' ],
+13 silly audit   'detect-node-es': [ '1.1.0' ],
+13 silly audit   'dunder-proto': [ '1.0.1' ],
+13 silly audit   'es-define-property': [ '1.0.1' ],
+13 silly audit   'es-errors': [ '1.3.0' ],
+13 silly audit   'es-object-atoms': [ '1.1.2' ],
+13 silly audit   'es-set-tostringtag': [ '2.1.0' ],
+13 silly audit   semver: [ '7.8.5' ],
+13 silly audit   'follow-redirects': [ '1.16.1' ],
+13 silly audit   'form-data': [ '4.0.6' ],
+13 silly audit   'framer-motion': [ '14.14.0' ],
+13 silly audit   'function-bind': [ '1.1.2' ],
+13 silly audit   'get-intrinsic': [ '1.3.0' ],
+13 silly audit   'get-nonce': [ '1.0.1' ],
+13 silly audit   'get-proto': [ '1.0.1' ],
+13 silly audit   goober: [ '2.1.19' ],
+13 silly audit   gopd: [ '1.2.0' ],
+13 silly audit   'has-symbols': [ '1.1.0' ],
+13 silly audit   'has-tostringtag': [ '1.0.2' ],
+13 silly audit   hasown: [ '2.0.4' ],
+13 silly audit   'https-proxy-agent': [ '5.0.1' ],
+13 silly audit   'is-arrayish': [ '0.3.4' ],
+13 silly audit   'lucide-react': [ '0.469.0' ],
+13 silly audit   'math-intrinsics': [ '1.1.0' ],
+13 silly audit   'mime-db': [ '1.52.0' ],
+13 silly audit   'mime-types': [ '2.1.35' ],
+13 silly audit   motion: [ '14.14.0' ],
+13 silly audit   'motion-dom': [ '14.14.0' ],
+13 silly audit   'motion-utils': [ '14.7.0' ],
+13 silly audit   ms: [ '2.1.3' ],
+13 silly audit   nanoid: [ '3.3.20' ],
+13 silly audit   next: [ '15.0.4' ],
+13 silly audit   postcss: [ '8.4.31' ],
+13 silly audit   picocolors: [ '1.1.1' ],
+13 silly audit   'proxy-from-env': [ '2.1.0' ],
+13 silly audit   react: [ '19.0.0' ],
+13 silly audit   'react-day-picker': [ '9.14.0' ],
+13 silly audit   'react-dom': [ '19.0.0' ],
+13 silly audit   'react-hook-form': [ '7.89.0' ],
+13 silly audit   'react-remove-scroll': [ '2.7.2' ],
+13 silly audit   'react-remove-scroll-bar': [ '2.3.8' ],
+13 silly audit   'react-style-singleton': [ '2.2.3' ],
+13 silly audit   'remove-accents': [ '0.5.0' ],
+13 silly audit   scheduler: [ '0.25.0' ],
+13 silly audit   seroval: [ '1.6.8' ],
+13 silly audit   'seroval-plugins': [ '1.6.8' ],
+13 silly audit   sharp: [ '0.33.5' ],
+13 silly audit   'simple-swizzle': [ '0.2.4' ],
+13 silly audit   'solid-js': [ '1.9.16' ],
+13 silly audit   'solid-presence': [ '0.2.0' ],
+13 silly audit   'solid-prevent-scroll': [ '0.1.11' ],
+13 silly audit   'solid-transition-group': [ '0.2.3' ],
+13 silly audit   sonner: [ '1.7.4' ],
+13 silly audit   'source-map-js': [ '1.2.2' ],
+13 silly audit   streamsearch: [ '1.1.0' ],
+13 silly audit   'styled-jsx': [ '5.1.6' ],
+13 silly audit   superjson: [ '2.2.6' ],
+13 silly audit   'tailwind-merge': [ '2.6.1' ],
+13 silly audit   tslib: [ '2.8.1' ],
+13 silly audit   'use-callback-ref': [ '1.3.3' ],
+13 silly audit   'use-sidecar': [ '1.1.3' ],
+13 silly audit   zod: [ '3.25.76' ],
+13 silly audit   zustand: [ '5.0.15' ]
+13 silly audit }
+14 http fetch POST 200 https://registry.npmjs.org/-/npm/v1/security/advisories/bulk 416ms
+15 silly audit report {
+15 silly audit report   'follow-redirects': [
+15 silly audit report     {
+15 silly audit report       id: 1244003,
+15 silly audit report       url: 'https://github.com/advisories/GHSA-mrwp-f3q8-3g9p',
+15 silly audit report       title: 'follow-redirects: Cross-realm sensitiveHeaders arrays are discarded and custom credentials can follow redirects',
+15 silly audit report       severity: 'high',
+15 silly audit report       vulnerable_versions: '>=1.16.0 <=1.16.1',
+15 silly audit report       cwe: [Array],
+15 silly audit report       cvss: [Object]
+15 silly audit report     }
+15 silly audit report   ],
+15 silly audit report   next: [
+15 silly audit report     {
+15 silly audit report       id: 1117931,
+15 silly audit report       url: 'https://github.com/advisories/GHSA-8h8q-6873-q5fj',
+15 silly audit report       title: 'Next.js Vulnerable to Denial of Service with Server Components',
+15 silly audit report       severity: 'high',
+15 silly audit report       vulnerable_versions: '>=13.0.0 <15.5.16',
+15 silly audit report       cwe: [Array],
+15 silly audit report       cvss: [Object]
+15 silly audit report     },
+15 silly audit report     {
+15 silly audit report       id: 1101437,
+15 silly audit report       url: 'https://github.com/advisories/GHSA-7m27-7ghc-44w9',
+15 silly audit report       title: 'Next.js Allows a Denial of Service (DoS) with Server Actions',
+15 silly audit report       severity: 'moderate',
+15 silly audit report       vulnerable_versions: '>=15.0.0 <15.1.2',
+15 silly audit report       cwe: [Array],
+15 silly audit report       cvss: [Object]
+15 silly audit report     },
+15 silly audit report     {
+15 silly audit report       id: 1105462,
+15 silly audit report       url: 'https://github.com/advisories/GHSA-3h52-269p-cp9r',
+15 silly audit report       title: 'Information exposure in Next.js dev server due to lack of origin verification',
+15 silly audit report       severity: 'low',
+15 silly audit report       vulnerable_versions: '>=15.0.0 <15.2.2',
+15 silly audit report       cwe: [Array],
+15 silly audit report       cvss: [Object]
+15 silly audit report     },
+15 silly audit report     {
+15 silly audit report       id: 1105948,
+15 silly audit report       url: 'https://github.com/advisories/GHSA-67rr-84xm-4c7r',
+15 silly audit report       title: 'Next.JS vulnerability can lead to DoS via cache poisoning ',
+15 silly audit report       severity: 'high',
+15 silly audit report       vulnerable_versions: '>=15.0.4-canary.51 <15.1.8',
+15 silly audit report       cwe: [Array],
+15 silly audit report       cvss: [Object]
+15 silly audit report     },
+15 silly audit report     {
+15 silly audit report       id: 1111372,
+15 silly audit report       url: 'https://github.com/advisories/GHSA-9qr9-h5gf-34mp',
+15 silly audit report       title: 'Next.js is vulnerable to RCE in React flight protocol',
+15 silly audit report       severity: 'critical',
+15 silly audit report       vulnerable_versions: '>=14.3.0-canary.77 <15.0.5',
+15 silly audit report       cwe: [Array],
+15 silly audit report       cvss: [Object]
+15 silly audit report     },
+15 silly audit report     {
+15 silly audit report       id: 1111381,
+15 silly audit report       url: 'https://github.com/advisories/GHSA-w37m-7fhw-fmv9',
+15 silly audit report       title: 'Next Server Actions Source Code Exposure ',
+15 silly audit report       severity: 'moderate',
+15 silly audit report       vulnerable_versions: '>=15.0.0-canary.0 <15.0.6',
+15 silly audit report       cwe: [Array],
+15 silly audit report       cvss: [Object]
+15 silly audit report     },
+15 silly audit report     {
+15 silly audit report       id: 1111390,
+15 silly audit report       url: 'https://github.com/advisories/GHSA-mwv6-3258-q52c',
+15 silly audit report       title: 'Next Vulnerable to Denial of Service with Server Components',
+15 silly audit report       severity: 'high',
+15 silly audit report       vulnerable_versions: '>=15.0.0-canary.0 <15.0.6',
+15 silly audit report       cwe: [Array],
+15 silly audit report       cvss: [Object]
+15 silly audit report     },
+15 silly audit report     {
+15 silly audit report       id: 1107228,
+15 silly audit report       url: 'https://github.com/advisories/GHSA-g5qg-72qw-gw5v',
+15 silly audit report       title: 'Next.js Affected by Cache Key Confusion for Image Optimization API Routes',
+15 silly audit report       severity: 'moderate',
+15 silly audit report       vulnerable_versions: '>=15.0.0 <=15.4.4',
+15 silly audit report       cwe: [Array],
+15 silly audit report       cvss: [Object]
+15 silly audit report     },
+15 silly audit report     {
+15 silly audit report       id: 1107514,
+15 silly audit report       url: 'https://github.com/advisories/GHSA-xv57-4mr9-wg8v',
+15 silly audit report       title: 'Next.js Content Injection Vulnerability for Image Optimization',
+15 silly audit report       severity: 'moderate',
+15 silly audit report       vulnerable_versions: '>=15.0.0 <=15.4.4',
+15 silly audit report       cwe: [Array],
+15 silly audit report       cvss: [Object]
+15 silly audit report     },
+15 silly audit report     {
+15 silly audit report       id: 1107515,
+15 silly audit report       url: 'https://github.com/advisories/GHSA-4342-x723-ch2f',
+15 silly audit report       title: 'Next.js Improper Middleware Redirect Handling Leads to SSRF',
+15 silly audit report       severity: 'moderate',
+15 silly audit report       vulnerable_versions: '>=15.0.0-canary.0 <15.4.7',
+15 silly audit report       cwe: [Array],
+15 silly audit report       cvss: [Object]
+15 silly audit report     },
+15 silly audit report     {
+15 silly audit report       id: 1108410,
+15 silly audit report       url: 'https://github.com/advisories/GHSA-qpjv-v59x-3qc4',
+15 silly audit report       title: 'Next.js Race Condition to Cache Poisoning',
+15 silly audit report       severity: 'low',
+15 silly audit report       vulnerable_versions: '>=15.0.0 <15.1.6',
+15 silly audit report       cwe: [Array],
+15 silly audit report       cvss: [Object]
+15 silly audit report     },
+15 silly audit report     {
+15 silly audit report       id: 1118942,
+15 silly audit report       url: 'https://github.com/advisories/GHSA-3g8h-86w9-wvmq',
+15 silly audit report       title: "Next.js's Middleware / Proxy redirects can be cache-poisoned",
+15 silly audit report       severity: 'low',
+15 silly audit report       vulnerable_versions: '>=12.2.0 <15.5.16',
+15 silly audit report       cwe: [Array],
+15 silly audit report       cvss: [Object]
+15 silly audit report     },
+15 silly audit report     {
+15 silly audit report       id: 1118944,
+15 silly audit report       url: 'https://github.com/advisories/GHSA-ffhc-5mcf-pf4q',
+15 silly audit report       title: 'Next.js vulnerable to cross-site scripting in App Router applications using CSP nonces',
+15 silly audit report       severity: 'moderate',
+15 silly audit report       vulnerable_versions: '>=13.4.0 <15.5.16',
+15 silly audit report       cwe: [Array],
+15 silly audit report       cvss: [Object]
+15 silly audit report     },
+15 silly audit report     {
+15 silly audit report       id: 1118946,
+15 silly audit report       url: 'https://github.com/advisories/GHSA-vfv6-92ff-j949',
+15 silly audit report       title: 'Next.js vulnerable to cache poisoning via collisions in React Server Component cache-busting',
+15 silly audit report       severity: 'low',
+15 silly audit report       vulnerable_versions: '>=13.4.6 <15.5.16',
+15 silly audit report       cwe: [Array],
+15 silly audit report       cvss: [Object]
+15 silly audit report     },
+15 silly audit report     {
+15 silly audit report       id: 1118948,
+15 silly audit report       url: 'https://github.com/advisories/GHSA-gx5p-jg67-6x7h',
+15 silly audit report       title: 'Next.js has cross-site scripting in beforeInteractive scripts with untrusted input',
+15 silly audit report       severity: 'moderate',
+15 silly audit report       vulnerable_versions: '>=13.0.0 <15.5.16',
+15 silly audit report       cwe: [Array],
+15 silly audit report       cvss: [Object]
+15 silly audit report     },
+15 silly audit report     {
+15 silly audit report       id: 1118950,
+15 silly audit report       url: 'https://github.com/advisories/GHSA-mg66-mrh9-m8jx',
+15 silly audit report       title: 'Next.js vulnerable to Denial of Service via connection exhaustion in applications using Cache Components',
+15 silly audit report       severity: 'high',
+15 silly audit report       vulnerable_versions: '>=15.0.0 <15.5.16',
+15 silly audit report       cwe: [Array],
+15 silly audit report       cvss: [Object]
+15 silly audit report     },
+15 silly audit report     {
+15 silly audit report       id: 1118952,
+15 silly audit report       url: 'https://github.com/advisories/GHSA-h64f-5h5j-jqjh',
+15 silly audit report       title: 'Next.js has a Denial of Service in the Image Optimization API',
+15 silly audit report       severity: 'moderate',
+15 silly audit report       vulnerable_versions: '>=10.0.0 <15.5.16',
+15 silly audit report       cwe: [Array],
+15 silly audit report       cvss: [Object]
+15 silly audit report     },
+15 silly audit report     {
+15 silly audit report       id: 1118954,
+15 silly audit report       url: 'https://github.com/advisories/GHSA-c4j6-fc7j-m34r',
+15 silly audit report       title: 'Next.js vulnerable to server-side request forgery in applications using WebSocket upgrades',
+15 silly audit report       severity: 'high',
+15 silly audit report       vulnerable_versions: '>=13.4.13 <15.5.16',
+15 silly audit report       cwe: [Array],
+15 silly audit report       cvss: [Object]
+15 silly audit report     },
+15 silly audit report     {
+15 silly audit report       id: 1118958,
+15 silly audit report       url: 'https://github.com/advisories/GHSA-wfc6-r584-vfw7',
+15 silly audit report       title: 'Next.js vulnerable to cache poisoning in React Server Component responses',
+15 silly audit report       severity: 'moderate',
+15 silly audit report       vulnerable_versions: '>=14.2.0 <15.5.16',
+15 silly audit report       cwe: [Array],
+15 silly audit report       cvss: [Object]
+15 silly audit report     },
+15 silly audit report     {
+15 silly audit report       id: 1118962,
+15 silly audit report       url: 'https://github.com/advisories/GHSA-36qx-fr4f-26g5',
+15 silly audit report       title: 'Next.js has a Middleware / Proxy bypass in Pages Router applications using i18n',
+15 silly audit report       severity: 'high',
+15 silly audit report       vulnerable_versions: '>=12.2.0 <15.5.16',
+15 silly audit report       cwe: [Array],
+15 silly audit report       cvss: [Object]
+15 silly audit report     },
+15 silly audit report     {
+15 silly audit report       id: 1112593,
+15 silly audit report       url: 'https://github.com/advisories/GHSA-9g9p-9gw9-jx7f',
+15 silly audit report       title: 'Next.js self-hosted applications vulnerable to DoS via Image Optimizer remotePatterns configuration',
+15 silly audit report       severity: 'moderate',
+15 silly audit report       vulnerable_versions: '>=10.0.0 <15.5.10',
+15 silly audit report       cwe: [Array],
+15 silly audit report       cvss: [Object]
+15 silly audit report     },
+15 silly audit report     {
+15 silly audit report       id: 1112653,
+15 silly audit report       url: 'https://github.com/advisories/GHSA-h25m-26qc-wcjf',
+15 silly audit report       title: 'Next.js HTTP request deserialization can lead to DoS when using insecure React Server Components',
+15 silly audit report       severity: 'high',
+15 silly audit report       vulnerable_versions: '>=13.0.0 <15.0.8',
+15 silly audit report       cwe: [Array],
+15 silly audit report       cvss: [Object]
+15 silly audit report     },
+15 silly audit report     {
+15 silly audit report       id: 1113688,
+15 silly audit report       url: 'https://github.com/advisories/GHSA-f82v-jwr5-mffw',
+15 silly audit report       title: 'Authorization Bypass in Next.js Middleware',
+15 silly audit report       severity: 'critical',
+15 silly audit report       vulnerable_versions: '>=15.0.0 <15.2.3',
+15 silly audit report       cwe: [Array],
+15 silly audit report       cvss: [Object]
+15 silly audit report     },
+15 silly audit report     {
+15 silly audit report       id: 1114897,
+15 silly audit report       url: 'https://github.com/advisories/GHSA-ggv3-7p47-pfv8',
+15 silly audit report       title: 'Next.js: HTTP request smuggling in rewrites',
+15 silly audit report       severity: 'moderate',
+15 silly audit report       vulnerable_versions: '>=9.5.0 <15.5.13',
+15 silly audit report       cwe: [Array],
+15 silly audit report       cvss: [Object]
+15 silly audit report     },
+15 silly audit report     {
+15 silly audit report       id: 1114940,
+15 silly audit report       url: 'https://github.com/advisories/GHSA-3x4c-7xq6-9pq8',
+15 silly audit report       title: 'Next.js: Unbounded next/image disk cache growth can exhaust storage',
+15 silly audit report       severity: 'moderate',
+15 silly audit report       vulnerable_versions: '>=10.0.0 <15.5.14',
+15 silly audit report       cwe: [Array],
+15 silly audit report       cvss: [Object]
+15 silly audit report     },
+15 silly audit report     {
+15 silly audit report       id: 1116376,
+15 silly audit report       url: 'https://github.com/advisories/GHSA-q4gf-8mx6-v5v3',
+15 silly audit report       title: 'Next.js has a Denial of Service with Server Components',
+15 silly audit report       severity: 'high',
+15 silly audit report       vulnerable_versions: '>=13.0.0 <15.5.15',
+15 silly audit report       cwe: [Array],
+15 silly audit report       cvss: [Object]
+15 silly audit report     },
+15 silly audit report     {
+15 silly audit report       id: 1124185,
+15 silly audit report       url: 'https://github.com/advisories/GHSA-89xv-2m56-2m9x',
+15 silly audit report       title: 'Next.js: Server-Side Request Forgery in Server Actions on custom servers',
+15 silly audit report       severity: 'high',
+15 silly audit report       vulnerable_versions: '>=14.1.1 <15.5.21',
+15 silly audit report       cwe: [Array],
+15 silly audit report       cvss: [Object]
+15 silly audit report     },
+15 silly audit report     {
+15 silly audit report       id: 1124172,
+15 silly audit report       url: 'https://github.com/advisories/GHSA-m99w-x7hq-7vfj',
+15 silly audit report       title: 'Next.js: Denial of Service in App Router using Server Actions',
+15 silly audit report       severity: 'high',
+15 silly audit report       vulnerable_versions: '>=13.0.0 <15.5.21',
+15 silly audit report       cwe: [Array],
+15 silly audit report       cvss: [Object]
+15 silly audit report     },
+15 silly audit report     {
+15 silly audit report       id: 1124187,
+15 silly audit report       url: 'https://github.com/advisories/GHSA-68g3-v927-f742',
+15 silly audit report       title: 'Next.js: Cache confusion of response bodies for requests with bodies',
+15 silly audit report       severity: 'moderate',
+15 silly audit report       vulnerable_versions: '>=13.0.0 <15.5.21',
+15 silly audit report       cwe: [Array],
+15 silly audit report       cvss: [Object]
+15 silly audit report     },
+15 silly audit report     {
+15 silly audit report       id: 1124189,
+15 silly audit report       url: 'https://github.com/advisories/GHSA-4633-3j49-mh5q',
+15 silly audit report       title: 'Next.js: Cache confusion of response bodies for requests with bodies containing invalid UTF-8 byte sequences',
+15 silly audit report       severity: 'moderate',
+15 silly audit report       vulnerable_versions: '>=13.0.0 <15.5.21',
+15 silly audit report       cwe: [Array],
+15 silly audit report       cvss: [Object]
+15 silly audit report     },
+15 silly audit report     {
+15 silly audit report       id: 1124191,
+15 silly audit report       url: 'https://github.com/advisories/GHSA-4c39-4ccg-62r3',
+15 silly audit report       title: 'Next.js: Unbounded Server Action payload in Edge runtime',
+15 silly audit report       severity: 'moderate',
+15 silly audit report       vulnerable_versions: '>=13.0.0 <15.5.21',
+15 silly audit report       cwe: [Array],
+15 silly audit report       cvss: [Object]
+15 silly audit report     },
+15 silly audit report     {
+15 silly audit report       id: 1124193,
+15 silly audit report       url: 'https://github.com/advisories/GHSA-p9j2-gv94-2wf4',
+15 silly audit report       title: 'Next.js: Server-Side Request Forgery in rewrites via attacker-controlled destination hostname',
+15 silly audit report       severity: 'high',
+15 silly audit report       vulnerable_versions: '>=12.0.0 <15.5.21',
+15 silly audit report       cwe: [Array],
+15 silly audit report       cvss: [Object]
+15 silly audit report     },
+15 silly audit report     {
+15 silly audit report       id: 1124197,
+15 silly audit report       url: 'https://github.com/advisories/GHSA-955p-x3mx-jcvp',
+15 silly audit report       title: 'Next.js: Unauthenticated disclosure of internal Server Function endpoints',
+15 silly audit report       severity: 'moderate',
+15 silly audit report       vulnerable_versions: '>=13.0.0 <15.5.21',
+15 silly audit report       cwe: [Array],
+15 silly audit report       cvss: [Object]
+15 silly audit report     },
+15 silly audit report     {
+15 silly audit report       id: 1193677,
+15 silly audit report       url: 'https://github.com/advisories/GHSA-p293-qw3h-jr36',
+15 silly audit report       title: 'Next.js: Unauthenticated Remote Code Execution on windows-hosted servers',
+15 silly audit report       severity: 'critical',
+15 silly audit report       vulnerable_versions: '>=13.4.0 <15.5.24',
+15 silly audit report       cwe: [Array],
+15 silly audit report       cvss: [Object]
+15 silly audit report     },
+15 silly audit report     {
+15 silly audit report       id: 1193733,
+15 silly audit report       url: 'https://github.com/advisories/GHSA-2xp9-vwfh-vxw4',
+15 silly audit report       title: 'Next.js: Unauthenticated Remote Code Execution in Image Optimization API when AVIF files are used',
+15 silly audit report       severity: 'critical',
+15 silly audit report       vulnerable_versions: '>=10.0.0 <15.5.24',
+15 silly audit report       cwe: [Array],
+15 silly audit report       cvss: [Object]
+15 silly audit report     },
+15 silly audit report     {
+15 silly audit report       id: 1241494,
+15 silly audit report       url: 'https://github.com/advisories/GHSA-mcj8-r9mp-w47p',
+15 silly audit report       title: 'Next.js has cache poisoning in SSG/ISR rendering that leads to cross-user content substitution and persistent denial of service',
+15 silly audit report       severity: 'moderate',
+15 silly audit report       vulnerable_versions: '>=15.0.0 <15.5.27',
+15 silly audit report       cwe: [Array],
+15 silly audit report       cvss: [Object]
+15 silly audit report     },
+15 silly audit report     {
+15 silly audit report       id: 1241491,
+15 silly audit report       url: 'https://github.com/advisories/GHSA-4jqv-mc3x-m676',
+15 silly audit report       title: 'Next.js has cache poisoning of SSG and ISR pages in self-hosted applications',
+15 silly audit report       severity: 'moderate',
+15 silly audit report       vulnerable_versions: '>=15.0.0 <15.5.27',
+15 silly audit report       cwe: [Array],
+15 silly audit report       cvss: [Object]
+15 silly audit report     },
+15 silly audit report     {
+15 silly audit report       id: 1242819,
+15 silly audit report       url: 'https://github.com/advisories/GHSA-p3m5-59mp-jv5r',
+15 silly audit report       title: 'Next.js: Denial of Service in App Router using Server Actions',
+15 silly audit report       severity: 'high',
+15 silly audit report       vulnerable_versions: '>=13.0.0 <=15.5.27',
+15 silly audit report       cwe: [Array],
+15 silly audit report       cvss: [Object]
+15 silly audit report     },
+15 silly audit report     {
+15 silly audit report       id: 1242817,
+15 silly audit report       url: 'https://github.com/advisories/GHSA-2464-fhr4-w9xw',
+15 silly audit report       title: 'Next.js: Unauthenticated Remote Code Execution in Image Optimization API when SVG files are used',
+15 silly audit report       severity: 'critical',
+15 silly audit report       vulnerable_versions: '>=10.0.0 <=15.5.27',
+15 silly audit report       cwe: [Array],
+15 silly audit report       cvss: [Object]
+15 silly audit report     },
+15 silly audit report     {
+15 silly audit report       id: 1248079,
+15 silly audit report       url: 'https://github.com/advisories/GHSA-7qx7-33qx-rqx2',
+15 silly audit report       title: 'Next.js: SVG rejection bypass in the image optimization',
+15 silly audit report       severity: 'moderate',
+15 silly audit report       vulnerable_versions: '>=15.0.0 <=15.5.28',
+15 silly audit report       cwe: [Array],
+15 silly audit report       cvss: [Object]
+15 silly audit report     },
+15 silly audit report     {
+15 silly audit report       id: 1248081,
+15 silly audit report       url: 'https://github.com/advisories/GHSA-f3mh-rxg3-f5g2',
+15 silly audit report       title: 'Next.js: HttpOnly cookie exposure through internal response header on Next.js Edge runtime routes',
+15 silly audit report       severity: 'moderate',
+15 silly audit report       vulnerable_versions: '>=15.0.0 <=15.5.28',
+15 silly audit report       cwe: [Array],
+15 silly audit report       cvss: [Object]
+15 silly audit report     },
+15 silly audit report     {
+15 silly audit report       id: 1248082,
+15 silly audit report       url: 'https://github.com/advisories/GHSA-pc58-hwjq-p385',
+15 silly audit report       title: 'Next.js: Cross-client response injection and disclosure in self-hosted Next.js applications forwarding fetched responses',
+15 silly audit report       severity: 'moderate',
+15 silly audit report       vulnerable_versions: '<=15.5.28',
+15 silly audit report       cwe: [Array],
+15 silly audit report       cvss: [Object]
+15 silly audit report     }
+15 silly audit report   ],
+15 silly audit report   postcss: [
+15 silly audit report     {
+15 silly audit report       id: 1130709,
+15 silly audit report       url: 'https://github.com/advisories/GHSA-fxqj-rqcc-2cmp',
+15 silly audit report       title: 'PostCSS: incomplete fix of GHSA-6g55-p6wh-862q — attacker-controlled sourceMappingURL reads arbitrary .map files when `from` is unset',
+15 silly audit report       severity: 'moderate',
+15 silly audit report       vulnerable_versions: '<=8.5.22',
+15 silly audit report       cwe: [Array],
+15 silly audit report       cvss: [Object]
+15 silly audit report     },
+15 silly audit report     {
+15 silly audit report       id: 1117015,
+15 silly audit report       url: 'https://github.com/advisories/GHSA-qx2v-qp2m-jg93',
+15 silly audit report       title: 'PostCSS has XSS via Unescaped </style> in its CSS Stringify Output',
+15 silly audit report       severity: 'moderate',
+15 silly audit report       vulnerable_versions: '<8.5.10',
+15 silly audit report       cwe: [Array],
+15 silly audit report       cvss: [Object]
+15 silly audit report     },
+15 silly audit report     {
+15 silly audit report       id: 1124252,
+15 silly audit report       url: 'https://github.com/advisories/GHSA-6g55-p6wh-862q',
+15 silly audit report       title: 'PostCSS: Arbitrary file read and information disclosure via attacker-controlled sourceMappingURL in CSS comments',
+15 silly audit report       severity: 'high',
+15 silly audit report       vulnerable_versions: '<=8.5.11',
+15 silly audit report       cwe: [Array],
+15 silly audit report       cvss: [Object]
+15 silly audit report     },
+15 silly audit report     {
+15 silly audit report       id: 1139510,
+15 silly audit report       url: 'https://github.com/advisories/GHSA-r28c-9q8g-f849',
+15 silly audit report       title: 'PostCSS: Path Traversal in Previous Source Map Auto-Loading (sourceMappingURL) leads to Arbitrary .map File Disclosure',
+15 silly audit report       severity: 'high',
+15 silly audit report       vulnerable_versions: '<=8.5.17',
+15 silly audit report       cwe: [Array],
+15 silly audit report       cvss: [Object]
+15 silly audit report     }
+15 silly audit report   ],
+15 silly audit report   seroval: [
+15 silly audit report     {
+15 silly audit report       id: 1243609,
+15 silly audit report       url: 'https://github.com/advisories/GHSA-f86p-h4j2-7qgj',
+15 silly audit report       title: "Seroval: Code injection through a typed array's own constructor property",
+15 silly audit report       severity: 'moderate',
+15 silly audit report       vulnerable_versions: '>=1.6.0 <1.6.11',
+15 silly audit report       cwe: [Array],
+15 silly audit report       cvss: [Object]
+15 silly audit report     },
+15 silly audit report     {
+15 silly audit report       id: 1243611,
+15 silly audit report       url: 'https://github.com/advisories/GHSA-9wx9-5pv9-3349',
+15 silly audit report       title: 'Seroval: Script injection through RegExp sources in serialized output',
+15 silly audit report       severity: 'moderate',
+15 silly audit report       vulnerable_versions: '>=1.5.5 <1.6.10',
+15 silly audit report       cwe: [Array],
+15 silly audit report       cvss: [Object]
+15 silly audit report     }
+15 silly audit report   ],
+15 silly audit report   sharp: [
+15 silly audit report     {
+15 silly audit report       id: 1124066,
+15 silly audit report       url: 'https://github.com/advisories/GHSA-f88m-g3jw-g9cj',
+15 silly audit report       title: 'sharp inherited vulnerabilities in libvips: CVE-2026-33327, CVE-2026-33328, CVE-2026-35590, CVE-2026-35591',
+15 silly audit report       severity: 'high',
+15 silly audit report       vulnerable_versions: '<0.35.0',
+15 silly audit report       cwe: [Array],
+15 silly audit report       cvss: [Object]
+15 silly audit report     },
+15 silly audit report     {
+15 silly audit report       id: 1193725,
+15 silly audit report       url: 'https://github.com/advisories/GHSA-rgj7-g3m4-5g8c',
+15 silly audit report       title: 'sharp: Vulnerabilities in libheif: GHSA-g89c-p67h-r497 and GHSA-2jg2-4ch7-h545',
+15 silly audit report       severity: 'high',
+15 silly audit report       vulnerable_versions: '<0.35.4',
+15 silly audit report       cwe: [Array],
+15 silly audit report       cvss: [Object]
+15 silly audit report     },
+15 silly audit report     {
+15 silly audit report       id: 1241331,
+15 silly audit report       url: 'https://github.com/advisories/GHSA-wq5f-xc86-pv6w',
+15 silly audit report       title: 'sharp : Vulnerability in librsvg dependency CVE-2026-96889',
+15 silly audit report       severity: 'high',
+15 silly audit report       vulnerable_versions: '<0.35.5',
+15 silly audit report       cwe: [Array],
+15 silly audit report       cvss: [Object]
+15 silly audit report     }
+15 silly audit report   ],
+15 silly audit report   zod: [
+15 silly audit report     {
+15 silly audit report       id: 1243066,
+15 silly audit report       url: 'https://github.com/advisories/GHSA-mrhx-c7xc-m3w5',
+15 silly audit report       title: 'Zod can exhaust memory while validating oversized constrained collections',
+15 silly audit report       severity: 'high',
+15 silly audit report       vulnerable_versions: '<4.6.6',
+15 silly audit report       cwe: [Array],
+15 silly audit report       cvss: [Object]
+15 silly audit report     }
+15 silly audit report   ]
+15 silly audit report }
+16 silly packumentCache corgi:https://registry.npmjs.org/follow-redirects cache-miss
+17 silly packumentCache corgi:https://registry.npmjs.org/next cache-miss
+18 silly packumentCache corgi:https://registry.npmjs.org/postcss cache-miss
+19 silly packumentCache corgi:https://registry.npmjs.org/seroval cache-miss
+20 silly packumentCache corgi:https://registry.npmjs.org/sharp cache-miss
+21 silly packumentCache corgi:https://registry.npmjs.org/zod cache-miss
+22 http fetch GET 200 https://registry.npmjs.org/follow-redirects 101ms (cache miss)
+23 silly packumentCache corgi:https://registry.npmjs.org/follow-redirects set size:undefined disposed:false
+24 http fetch GET 200 https://registry.npmjs.org/seroval 217ms (cache miss)
+25 silly packumentCache corgi:https://registry.npmjs.org/seroval set size:undefined disposed:false
+26 http fetch GET 200 https://registry.npmjs.org/postcss 251ms (cache miss)
+27 silly packumentCache corgi:https://registry.npmjs.org/postcss set size:undefined disposed:false
+28 http fetch GET 200 https://registry.npmjs.org/sharp 380ms (cache miss)
+29 silly packumentCache corgi:https://registry.npmjs.org/sharp set size:undefined disposed:false
+30 http fetch GET 200 https://registry.npmjs.org/zod 446ms (cache miss)
+31 silly packumentCache corgi:https://registry.npmjs.org/zod set size:undefined disposed:false
+32 http fetch GET 200 https://registry.npmjs.org/next 992ms (cache miss)
+33 silly packumentCache corgi:https://registry.npmjs.org/next set size:undefined disposed:false
+34 silly packumentCache corgi:https://registry.npmjs.org/axios cache-miss
+35 http fetch GET 200 https://registry.npmjs.org/axios 80ms (cache miss)
+36 silly packumentCache corgi:https://registry.npmjs.org/axios set size:undefined disposed:false
+37 silly packumentCache corgi:https://registry.npmjs.org/seroval-plugins cache-miss
+38 silly packumentCache corgi:https://registry.npmjs.org/solid-js cache-miss
+39 http fetch GET 200 https://registry.npmjs.org/seroval-plugins 62ms (cache miss)
+40 silly packumentCache corgi:https://registry.npmjs.org/seroval-plugins set size:undefined disposed:false
+41 http fetch GET 200 https://registry.npmjs.org/solid-js 104ms (cache miss)
+42 silly packumentCache corgi:https://registry.npmjs.org/solid-js set size:undefined disposed:false
+43 verbose cwd C:\Users\User\Desktop\deshbroad\frontend
+44 verbose os Windows_NT 10.0.22621
+45 verbose node v24.19.0
+46 verbose npm  v11.17.0
+47 verbose exit 1
+48 verbose code 1

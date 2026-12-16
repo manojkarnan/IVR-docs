@@ -1,0 +1,1113 @@
+0 verbose cli C:\Program Files\nodejs\node.exe C:\Program Files\nodejs\node_modules\npm\bin\npm-cli.js
+1 info using npm@11.17.0
+2 info using node@v24.19.0
+3 silly config load:file:C:\Program Files\nodejs\node_modules\npm\npmrc
+4 silly config load:file:C:\Users\User\Desktop\deshbroad\frontend\.npmrc
+5 silly config load:file:C:\Users\User\.npmrc
+6 silly config load:file:C:\Users\User\AppData\Roaming\npm\etc\npmrc
+7 verbose title npm install next@15.5.29 react@19.1.10 react-dom@19.1.10 eslint-config-next@15.5.29
+8 verbose argv "install" "next@15.5.29" "react@19.1.10" "react-dom@19.1.10" "eslint-config-next@15.5.29" "--cache" ".npm-cache"
+9 verbose logfile logs-max:10 dir:C:\Users\User\Desktop\deshbroad\frontend\.npm-cache\_logs\2026-12-15T10_45_52_502Z-
+10 verbose logfile C:\Users\User\Desktop\deshbroad\frontend\.npm-cache\_logs\2026-12-15T10_45_52_502Z-debug-0.log
+11 silly logfile done cleaning log files
+12 silly packumentCache heap:2348810240 maxSize:587202560 maxEntrySize:293601280
+13 silly idealTree buildDeps
+14 silly fetch manifest next@15.5.29
+15 silly packumentCache full:https://registry.npmjs.org/next cache-miss
+16 http cache https://registry.npmjs.org/next 487ms (cache hit)
+17 silly packumentCache full:https://registry.npmjs.org/next set size:31706040 disposed:false
+18 silly fetch manifest @opentelemetry/api@^1.1.0
+19 silly packumentCache full:https://registry.npmjs.org/@opentelemetry%2fapi cache-miss
+20 http fetch GET 200 https://registry.npmjs.org/@opentelemetry%2fapi 344ms (cache miss)
+21 silly packumentCache full:https://registry.npmjs.org/@opentelemetry%2fapi set size:undefined disposed:false
+22 silly fetch manifest @playwright/test@^1.51.1
+23 silly packumentCache full:https://registry.npmjs.org/@playwright%2ftest cache-miss
+24 http fetch GET 200 https://registry.npmjs.org/@playwright%2ftest 1278ms (cache miss)
+25 silly packumentCache full:https://registry.npmjs.org/@playwright%2ftest set size:undefined disposed:false
+26 silly fetch manifest babel-plugin-react-compiler@*
+27 silly packumentCache full:https://registry.npmjs.org/babel-plugin-react-compiler cache-miss
+28 http fetch GET 200 https://registry.npmjs.org/babel-plugin-react-compiler 184ms (cache miss)
+29 silly packumentCache full:https://registry.npmjs.org/babel-plugin-react-compiler set size:undefined disposed:false
+30 silly fetch manifest react@19.1.10
+31 silly packumentCache full:https://registry.npmjs.org/react cache-miss
+32 http cache https://registry.npmjs.org/react 67ms (cache hit)
+33 silly packumentCache full:https://registry.npmjs.org/react set size:7213955 disposed:false
+34 silly fetch manifest react-dom@19.1.10
+35 silly packumentCache full:https://registry.npmjs.org/react-dom cache-miss
+36 http cache https://registry.npmjs.org/react-dom 113ms (cache hit)
+37 silly packumentCache full:https://registry.npmjs.org/react-dom set size:9768144 disposed:false
+38 silly fetch manifest sass@^1.3.0
+39 silly packumentCache full:https://registry.npmjs.org/sass cache-miss
+40 http fetch GET 200 https://registry.npmjs.org/sass 162ms (cache miss)
+41 silly packumentCache full:https://registry.npmjs.org/sass set size:undefined disposed:false
+42 silly fetch manifest eslint-config-next@15.5.29
+43 silly packumentCache full:https://registry.npmjs.org/eslint-config-next cache-miss
+44 http cache https://registry.npmjs.org/eslint-config-next 91ms (cache hit)
+45 silly packumentCache full:https://registry.npmjs.org/eslint-config-next set size:7665295 disposed:false
+46 silly fetch manifest eslint@^9.17.0
+47 silly packumentCache full:https://registry.npmjs.org/eslint cache-miss
+48 http fetch GET 200 https://registry.npmjs.org/eslint 204ms (cache miss)
+49 silly packumentCache full:https://registry.npmjs.org/eslint set size:undefined disposed:false
+50 silly fetch manifest jiti@*
+51 silly packumentCache full:https://registry.npmjs.org/jiti cache-miss
+52 http fetch GET 200 https://registry.npmjs.org/jiti 102ms (cache miss)
+53 silly packumentCache full:https://registry.npmjs.org/jiti set size:undefined disposed:false
+54 silly fetch manifest typescript@^5.7.2
+55 silly packumentCache full:https://registry.npmjs.org/typescript cache-miss
+56 http fetch GET 200 https://registry.npmjs.org/typescript 815ms (cache miss)
+57 silly packumentCache full:https://registry.npmjs.org/typescript set size:undefined disposed:false
+58 silly placeDep ROOT eslint-config-next@15.5.29 REPLACE for: leadflow-frontend@0.1.0 want: 15.5.29
+59 silly placeDep ROOT next@15.5.29 REPLACE for: leadflow-frontend@0.1.0 want: 15.5.29
+60 silly placeDep ROOT react@19.1.10 REPLACE for: leadflow-frontend@0.1.0 want: 19.1.10
+61 silly placeDep ROOT react-dom@19.1.10 REPLACE for: leadflow-frontend@0.1.0 want: 19.1.10
+62 silly fetch manifest @next/eslint-plugin-next@15.5.29
+63 silly packumentCache full:https://registry.npmjs.org/@next%2feslint-plugin-next cache-miss
+64 silly fetch manifest @next/env@15.5.29
+65 silly packumentCache full:https://registry.npmjs.org/@next%2fenv cache-miss
+66 silly fetch manifest @swc/helpers@0.5.15
+67 silly packumentCache full:https://registry.npmjs.org/@swc%2fhelpers cache-miss
+68 silly fetch manifest sharp@^0.34.3 || ^0.35.5
+69 silly packumentCache full:https://registry.npmjs.org/sharp cache-miss
+70 silly fetch manifest @next/swc-darwin-x64@15.5.29
+71 silly packumentCache full:https://registry.npmjs.org/@next%2fswc-darwin-x64 cache-miss
+72 silly fetch manifest @next/swc-darwin-arm64@15.5.29
+73 silly packumentCache full:https://registry.npmjs.org/@next%2fswc-darwin-arm64 cache-miss
+74 silly fetch manifest @next/swc-linux-x64-gnu@15.5.29
+75 silly packumentCache full:https://registry.npmjs.org/@next%2fswc-linux-x64-gnu cache-miss
+76 http fetch GET 200 https://registry.npmjs.org/@swc%2fhelpers 487ms (cache miss)
+77 silly packumentCache full:https://registry.npmjs.org/@swc%2fhelpers set size:undefined disposed:false
+78 silly fetch manifest @next/swc-linux-x64-musl@15.5.29
+79 silly packumentCache full:https://registry.npmjs.org/@next%2fswc-linux-x64-musl cache-miss
+80 http fetch GET 200 https://registry.npmjs.org/sharp 620ms (cache miss)
+81 silly packumentCache full:https://registry.npmjs.org/sharp set size:undefined disposed:false
+82 silly fetch manifest @next/swc-win32-x64-msvc@15.5.29
+83 silly packumentCache full:https://registry.npmjs.org/@next%2fswc-win32-x64-msvc cache-miss
+84 http fetch GET 200 https://registry.npmjs.org/@next%2feslint-plugin-next 1536ms (cache miss)
+85 silly packumentCache full:https://registry.npmjs.org/@next%2feslint-plugin-next set size:undefined disposed:false
+86 silly fetch manifest @next/swc-linux-arm64-gnu@15.5.29
+87 silly packumentCache full:https://registry.npmjs.org/@next%2fswc-linux-arm64-gnu cache-miss
+88 http fetch GET 200 https://registry.npmjs.org/@next%2fenv 1822ms (cache miss)
+89 silly packumentCache full:https://registry.npmjs.org/@next%2fenv set size:undefined disposed:false
+90 silly fetch manifest @next/swc-linux-arm64-musl@15.5.29
+91 silly packumentCache full:https://registry.npmjs.org/@next%2fswc-linux-arm64-musl cache-miss
+92 http fetch GET 200 https://registry.npmjs.org/@next%2fswc-darwin-x64 2239ms (cache miss)
+93 silly packumentCache full:https://registry.npmjs.org/@next%2fswc-darwin-x64 set size:undefined disposed:false
+94 silly fetch manifest @next/swc-win32-arm64-msvc@15.5.29
+95 silly packumentCache full:https://registry.npmjs.org/@next%2fswc-win32-arm64-msvc cache-miss
+96 http fetch GET 200 https://registry.npmjs.org/@next%2fswc-linux-x64-musl 2412ms (cache miss)
+97 silly packumentCache full:https://registry.npmjs.org/@next%2fswc-linux-x64-musl set size:undefined disposed:false
+98 silly fetch manifest scheduler@^0.26.0
+99 silly packumentCache full:https://registry.npmjs.org/scheduler cache-miss
+100 http fetch GET 200 https://registry.npmjs.org/@next%2fswc-darwin-arm64 3102ms (cache miss)
+101 silly packumentCache full:https://registry.npmjs.org/@next%2fswc-darwin-arm64 set size:undefined disposed:false
+102 http fetch GET 200 https://registry.npmjs.org/@next%2fswc-linux-x64-gnu 3246ms (cache miss)
+103 silly packumentCache full:https://registry.npmjs.org/@next%2fswc-linux-x64-gnu set size:undefined disposed:false
+104 http fetch GET 200 https://registry.npmjs.org/@next%2fswc-win32-x64-msvc 2723ms (cache miss)
+105 silly packumentCache full:https://registry.npmjs.org/@next%2fswc-win32-x64-msvc set size:undefined disposed:false
+106 http fetch GET 200 https://registry.npmjs.org/@next%2fswc-linux-arm64-gnu 1869ms (cache miss)
+107 silly packumentCache full:https://registry.npmjs.org/@next%2fswc-linux-arm64-gnu set size:undefined disposed:false
+108 http fetch GET 200 https://registry.npmjs.org/@next%2fswc-linux-arm64-musl 1707ms (cache miss)
+109 silly packumentCache full:https://registry.npmjs.org/@next%2fswc-linux-arm64-musl set size:undefined disposed:false
+110 http fetch GET 200 https://registry.npmjs.org/@next%2fswc-win32-arm64-msvc 1459ms (cache miss)
+111 silly packumentCache full:https://registry.npmjs.org/@next%2fswc-win32-arm64-msvc set size:undefined disposed:false
+112 http fetch GET 200 https://registry.npmjs.org/scheduler 959ms (cache miss)
+113 silly packumentCache full:https://registry.npmjs.org/scheduler set size:undefined disposed:false
+114 silly placeDep ROOT @next/eslint-plugin-next@15.5.29 OK for: eslint-config-next@15.5.29 want: 15.5.29
+115 silly fetch manifest fast-glob@3.3.1
+116 silly packumentCache full:https://registry.npmjs.org/fast-glob cache-miss
+117 http fetch GET 200 https://registry.npmjs.org/fast-glob 83ms (cache miss)
+118 silly packumentCache full:https://registry.npmjs.org/fast-glob set size:undefined disposed:false
+119 silly placeDep ROOT fast-glob@3.3.1 OK for: @next/eslint-plugin-next@15.5.29 want: 3.3.1
+120 silly fetch manifest glob-parent@^5.1.2
+121 silly packumentCache full:https://registry.npmjs.org/glob-parent cache-miss
+122 http fetch GET 200 https://registry.npmjs.org/glob-parent 65ms (cache miss)
+123 silly packumentCache full:https://registry.npmjs.org/glob-parent set size:undefined disposed:false
+124 silly placeDep node_modules/fast-glob glob-parent@5.1.2 OK for: fast-glob@3.3.1 want: ^5.1.2
+125 silly placeDep ROOT @next/env@15.5.29 OK for: next@15.5.29 want: 15.5.29
+126 silly placeDep ROOT @next/swc-darwin-arm64@15.5.29 OK for: next@15.5.29 want: 15.5.29
+127 silly placeDep ROOT @next/swc-darwin-x64@15.5.29 OK for: next@15.5.29 want: 15.5.29
+128 silly placeDep ROOT @next/swc-linux-arm64-gnu@15.5.29 OK for: next@15.5.29 want: 15.5.29
+129 silly placeDep ROOT @next/swc-linux-arm64-musl@15.5.29 OK for: next@15.5.29 want: 15.5.29
+130 silly placeDep ROOT @next/swc-linux-x64-gnu@15.5.29 OK for: next@15.5.29 want: 15.5.29
+131 silly placeDep ROOT @next/swc-linux-x64-musl@15.5.29 OK for: next@15.5.29 want: 15.5.29
+132 silly placeDep ROOT @next/swc-win32-arm64-msvc@15.5.29 OK for: next@15.5.29 want: 15.5.29
+133 silly placeDep ROOT @next/swc-win32-x64-msvc@15.5.29 OK for: next@15.5.29 want: 15.5.29
+134 silly placeDep node_modules/next @swc/helpers@0.5.15 OK for: next@15.5.29 want: 0.5.15
+135 silly placeDep ROOT sharp@0.35.6 OK for: next@15.5.29 want: ^0.34.3 || ^0.35.5
+136 silly fetch manifest semver@^7.8.6
+137 silly packumentCache full:https://registry.npmjs.org/semver cache-miss
+138 silly fetch manifest @img/colour@^1.1.0
+139 silly packumentCache full:https://registry.npmjs.org/@img%2fcolour cache-miss
+140 silly fetch manifest detect-libc@^2.1.2
+141 silly packumentCache full:https://registry.npmjs.org/detect-libc cache-miss
+142 silly fetch manifest @img/sharp-linux-arm@0.35.6
+143 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-linux-arm cache-miss
+144 silly fetch manifest @img/sharp-linux-x64@0.35.6
+145 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-linux-x64 cache-miss
+146 silly fetch manifest @img/sharp-win32-x64@0.35.6
+147 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-win32-x64 cache-miss
+148 silly fetch manifest @img/sharp-darwin-x64@0.35.6
+149 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-darwin-x64 cache-miss
+150 http fetch GET 200 https://registry.npmjs.org/detect-libc 66ms (cache miss)
+151 silly packumentCache full:https://registry.npmjs.org/detect-libc set size:undefined disposed:false
+152 silly fetch manifest @img/sharp-win32-ia32@0.35.6
+153 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-win32-ia32 cache-miss
+154 http fetch GET 200 https://registry.npmjs.org/@img%2fsharp-linux-x64 94ms (cache miss)
+155 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-linux-x64 set size:undefined disposed:false
+156 silly fetch manifest @img/sharp-linux-arm64@0.35.6
+157 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-linux-arm64 cache-miss
+158 http fetch GET 200 https://registry.npmjs.org/@img%2fcolour 107ms (cache miss)
+159 silly packumentCache full:https://registry.npmjs.org/@img%2fcolour set size:undefined disposed:false
+160 silly fetch manifest @img/sharp-linux-ppc64@0.35.6
+161 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-linux-ppc64 cache-miss
+162 http fetch GET 200 https://registry.npmjs.org/@img%2fsharp-darwin-x64 111ms (cache miss)
+163 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-darwin-x64 set size:undefined disposed:false
+164 silly fetch manifest @img/sharp-linux-s390x@0.35.6
+165 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-linux-s390x cache-miss
+166 http fetch GET 200 https://registry.npmjs.org/@img%2fsharp-linux-arm 118ms (cache miss)
+167 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-linux-arm set size:undefined disposed:false
+168 silly fetch manifest @img/sharp-win32-arm64@0.35.6
+169 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-win32-arm64 cache-miss
+170 http fetch GET 200 https://registry.npmjs.org/semver 149ms (cache miss)
+171 silly packumentCache full:https://registry.npmjs.org/semver set size:undefined disposed:false
+172 silly fetch manifest @img/sharp-darwin-arm64@0.35.6
+173 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-darwin-arm64 cache-miss
+174 http fetch GET 200 https://registry.npmjs.org/@img%2fsharp-win32-ia32 90ms (cache miss)
+175 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-win32-ia32 set size:undefined disposed:false
+176 silly fetch manifest @img/sharp-linux-riscv64@0.35.6
+177 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-linux-riscv64 cache-miss
+178 http fetch GET 200 https://registry.npmjs.org/@img%2fsharp-linux-ppc64 82ms (cache miss)
+179 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-linux-ppc64 set size:undefined disposed:false
+180 silly fetch manifest @img/sharp-linuxmusl-x64@0.35.6
+181 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-linuxmusl-x64 cache-miss
+182 http fetch GET 200 https://registry.npmjs.org/@img%2fsharp-linux-arm64 97ms (cache miss)
+183 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-linux-arm64 set size:undefined disposed:false
+184 silly fetch manifest @img/sharp-freebsd-wasm32@0.35.6
+185 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-freebsd-wasm32 cache-miss
+186 http fetch GET 200 https://registry.npmjs.org/@img%2fsharp-linux-s390x 103ms (cache miss)
+187 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-linux-s390x set size:undefined disposed:false
+188 silly fetch manifest @img/sharp-linuxmusl-arm64@0.35.6
+189 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-linuxmusl-arm64 cache-miss
+190 http fetch GET 200 https://registry.npmjs.org/@img%2fsharp-win32-arm64 106ms (cache miss)
+191 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-win32-arm64 set size:undefined disposed:false
+192 silly fetch manifest @img/sharp-libvips-linux-arm@1.3.5
+193 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-libvips-linux-arm cache-miss
+194 http fetch GET 200 https://registry.npmjs.org/@img%2fsharp-darwin-arm64 91ms (cache miss)
+195 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-darwin-arm64 set size:undefined disposed:false
+196 silly fetch manifest @img/sharp-libvips-linux-x64@1.3.5
+197 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-libvips-linux-x64 cache-miss
+198 http fetch GET 200 https://registry.npmjs.org/@img%2fsharp-linux-riscv64 97ms (cache miss)
+199 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-linux-riscv64 set size:undefined disposed:false
+200 silly fetch manifest @img/sharp-libvips-darwin-x64@1.3.5
+201 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-libvips-darwin-x64 cache-miss
+202 http fetch GET 200 https://registry.npmjs.org/@img%2fsharp-freebsd-wasm32 86ms (cache miss)
+203 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-freebsd-wasm32 set size:undefined disposed:false
+204 silly fetch manifest @img/sharp-libvips-linux-arm64@1.3.5
+205 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-libvips-linux-arm64 cache-miss
+206 http fetch GET 200 https://registry.npmjs.org/@img%2fsharp-linuxmusl-x64 106ms (cache miss)
+207 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-linuxmusl-x64 set size:undefined disposed:false
+208 silly fetch manifest @img/sharp-libvips-linux-ppc64@1.3.5
+209 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-libvips-linux-ppc64 cache-miss
+210 http fetch GET 200 https://registry.npmjs.org/@img%2fsharp-linuxmusl-arm64 96ms (cache miss)
+211 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-linuxmusl-arm64 set size:undefined disposed:false
+212 silly fetch manifest @img/sharp-libvips-linux-s390x@1.3.5
+213 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-libvips-linux-s390x cache-miss
+214 http fetch GET 200 https://registry.npmjs.org/@img%2fsharp-libvips-linux-arm 106ms (cache miss)
+215 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-libvips-linux-arm set size:undefined disposed:false
+216 silly fetch manifest @img/sharp-libvips-darwin-arm64@1.3.5
+217 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-libvips-darwin-arm64 cache-miss
+218 http fetch GET 200 https://registry.npmjs.org/@img%2fsharp-libvips-linux-x64 98ms (cache miss)
+219 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-libvips-linux-x64 set size:undefined disposed:false
+220 silly fetch manifest @img/sharp-webcontainers-wasm32@0.35.6
+221 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-webcontainers-wasm32 cache-miss
+222 http fetch GET 200 https://registry.npmjs.org/@img%2fsharp-win32-x64 370ms (cache miss)
+223 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-win32-x64 set size:undefined disposed:false
+224 silly fetch manifest @img/sharp-libvips-linux-riscv64@1.3.5
+225 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-libvips-linux-riscv64 cache-miss
+226 http fetch GET 200 https://registry.npmjs.org/@img%2fsharp-libvips-linux-arm64 83ms (cache miss)
+227 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-libvips-linux-arm64 set size:undefined disposed:false
+228 silly fetch manifest @img/sharp-libvips-linuxmusl-x64@1.3.5
+229 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-libvips-linuxmusl-x64 cache-miss
+230 http fetch GET 200 https://registry.npmjs.org/@img%2fsharp-libvips-darwin-x64 124ms (cache miss)
+231 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-libvips-darwin-x64 set size:undefined disposed:false
+232 silly fetch manifest @img/sharp-libvips-linuxmusl-arm64@1.3.5
+233 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-libvips-linuxmusl-arm64 cache-miss
+234 http fetch GET 200 https://registry.npmjs.org/@img%2fsharp-libvips-linux-ppc64 106ms (cache miss)
+235 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-libvips-linux-ppc64 set size:undefined disposed:false
+236 http fetch GET 200 https://registry.npmjs.org/@img%2fsharp-webcontainers-wasm32 77ms (cache miss)
+237 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-webcontainers-wasm32 set size:undefined disposed:false
+238 http fetch GET 200 https://registry.npmjs.org/@img%2fsharp-libvips-linux-riscv64 71ms (cache miss)
+239 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-libvips-linux-riscv64 set size:undefined disposed:false
+240 http fetch GET 200 https://registry.npmjs.org/@img%2fsharp-libvips-linuxmusl-arm64 78ms (cache miss)
+241 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-libvips-linuxmusl-arm64 set size:undefined disposed:false
+242 http fetch GET 200 https://registry.npmjs.org/@img%2fsharp-libvips-linuxmusl-x64 104ms (cache miss)
+243 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-libvips-linuxmusl-x64 set size:undefined disposed:false
+244 http fetch GET 200 https://registry.npmjs.org/@img%2fsharp-libvips-darwin-arm64 182ms (cache miss)
+245 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-libvips-darwin-arm64 set size:undefined disposed:false
+246 http fetch GET 200 https://registry.npmjs.org/@img%2fsharp-libvips-linux-s390x 252ms (cache miss)
+247 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-libvips-linux-s390x set size:undefined disposed:false
+248 silly placeDep ROOT scheduler@0.26.0 OK for: react-dom@19.1.10 want: ^0.26.0
+249 silly placeDep ROOT @img/colour@1.1.0 OK for: sharp@0.35.6 want: ^1.1.0
+250 silly placeDep ROOT @img/sharp-darwin-arm64@0.35.6 OK for: sharp@0.35.6 want: 0.35.6
+251 silly placeDep ROOT @img/sharp-darwin-x64@0.35.6 OK for: sharp@0.35.6 want: 0.35.6
+252 silly placeDep ROOT @img/sharp-freebsd-wasm32@0.35.6 OK for: sharp@0.35.6 want: 0.35.6
+253 silly placeDep ROOT @img/sharp-libvips-darwin-arm64@1.3.5 OK for: sharp@0.35.6 want: 1.3.5
+254 silly placeDep ROOT @img/sharp-libvips-darwin-x64@1.3.5 OK for: sharp@0.35.6 want: 1.3.5
+255 silly placeDep ROOT @img/sharp-libvips-linux-arm@1.3.5 OK for: sharp@0.35.6 want: 1.3.5
+256 silly placeDep ROOT @img/sharp-libvips-linux-arm64@1.3.5 OK for: sharp@0.35.6 want: 1.3.5
+257 silly placeDep ROOT @img/sharp-libvips-linux-ppc64@1.3.5 OK for: sharp@0.35.6 want: 1.3.5
+258 silly placeDep ROOT @img/sharp-libvips-linux-riscv64@1.3.5 OK for: sharp@0.35.6 want: 1.3.5
+259 silly placeDep ROOT @img/sharp-libvips-linux-s390x@1.3.5 OK for: sharp@0.35.6 want: 1.3.5
+260 silly placeDep ROOT @img/sharp-libvips-linux-x64@1.3.5 OK for: sharp@0.35.6 want: 1.3.5
+261 silly placeDep ROOT @img/sharp-libvips-linuxmusl-arm64@1.3.5 OK for: sharp@0.35.6 want: 1.3.5
+262 silly placeDep ROOT @img/sharp-libvips-linuxmusl-x64@1.3.5 OK for: sharp@0.35.6 want: 1.3.5
+263 silly placeDep ROOT @img/sharp-linux-arm@0.35.6 OK for: sharp@0.35.6 want: 0.35.6
+264 silly placeDep ROOT @img/sharp-linux-arm64@0.35.6 OK for: sharp@0.35.6 want: 0.35.6
+265 silly placeDep ROOT @img/sharp-linux-ppc64@0.35.6 OK for: sharp@0.35.6 want: 0.35.6
+266 silly placeDep ROOT @img/sharp-linux-riscv64@0.35.6 OK for: sharp@0.35.6 want: 0.35.6
+267 silly placeDep ROOT @img/sharp-linux-s390x@0.35.6 OK for: sharp@0.35.6 want: 0.35.6
+268 silly placeDep ROOT @img/sharp-linux-x64@0.35.6 OK for: sharp@0.35.6 want: 0.35.6
+269 silly placeDep ROOT @img/sharp-linuxmusl-arm64@0.35.6 OK for: sharp@0.35.6 want: 0.35.6
+270 silly placeDep ROOT @img/sharp-linuxmusl-x64@0.35.6 OK for: sharp@0.35.6 want: 0.35.6
+271 silly placeDep ROOT @img/sharp-webcontainers-wasm32@0.35.6 OK for: sharp@0.35.6 want: 0.35.6
+272 silly placeDep ROOT @img/sharp-win32-arm64@0.35.6 OK for: sharp@0.35.6 want: 0.35.6
+273 silly placeDep ROOT @img/sharp-win32-ia32@0.35.6 OK for: sharp@0.35.6 want: 0.35.6
+274 silly placeDep ROOT @img/sharp-win32-x64@0.35.6 OK for: sharp@0.35.6 want: 0.35.6
+275 silly placeDep ROOT detect-libc@2.1.2 OK for: sharp@0.35.6 want: ^2.1.2
+276 silly placeDep ROOT semver@7.8.6 REPLACE for: sharp@0.35.6 want: ^7.8.6
+277 silly fetch manifest @img/sharp-wasm32@0.35.6
+278 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-wasm32 cache-miss
+279 silly fetch manifest @img/sharp-wasm32@0.35.6
+280 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-wasm32 cache-miss
+281 http fetch GET 200 https://registry.npmjs.org/@img%2fsharp-wasm32 80ms (cache miss)
+282 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-wasm32 set size:undefined disposed:false
+283 http fetch GET 200 https://registry.npmjs.org/@img%2fsharp-wasm32 85ms (cache miss)
+284 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-wasm32 set size:undefined disposed:false
+285 silly placeDep ROOT @img/sharp-wasm32@0.35.6 OK for: @img/sharp-freebsd-wasm32@0.35.6 want: 0.35.6
+286 silly reify mark retired [
+286 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\@img\\sharp-win32-x64'
+286 silly reify ]
+287 silly reify mark retired [
+287 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\@next\\env'
+287 silly reify ]
+288 silly reify mark retired [
+288 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\@next\\eslint-plugin-next'
+288 silly reify ]
+289 silly reify mark retired [
+289 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\@next\\swc-win32-x64-msvc'
+289 silly reify ]
+290 silly reify mark retired [
+290 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\@swc\\counter'
+290 silly reify ]
+291 silly reify mark retired [
+291 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\busboy'
+291 silly reify ]
+292 silly reify mark retired [
+292 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\color'
+292 silly reify ]
+293 silly reify mark retired [
+293 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\color-string'
+293 silly reify ]
+294 silly reify mark retired [
+294 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\eslint-config-next'
+294 silly reify ]
+295 silly reify mark retired [
+295 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\is-arrayish'
+295 silly reify ]
+296 silly reify mark retired [
+296 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\next',
+296 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\.bin\\next',
+296 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\.bin\\next.cmd',
+296 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\.bin\\next.ps1'
+296 silly reify ]
+297 silly reify mark retired [
+297 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\react'
+297 silly reify ]
+298 silly reify mark retired [
+298 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\react-dom'
+298 silly reify ]
+299 silly reify mark retired [
+299 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\scheduler'
+299 silly reify ]
+300 silly reify mark retired [
+300 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\semver',
+300 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\.bin\\semver',
+300 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\.bin\\semver.cmd',
+300 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\.bin\\semver.ps1'
+300 silly reify ]
+301 silly reify mark retired [
+301 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\sharp'
+301 silly reify ]
+302 silly reify mark retired [
+302 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\simple-swizzle'
+302 silly reify ]
+303 silly reify mark retired [
+303 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\streamsearch'
+303 silly reify ]
+304 silly reify moves {
+304 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\@img\\sharp-win32-x64': 'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\@img\\.sharp-win32-x64-u3qeuQRN',
+304 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\@next\\env': 'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\@next\\.env-G15oG4ew',
+304 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\@next\\eslint-plugin-next': 'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\@next\\.eslint-plugin-next-YSfsvtB3',
+304 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\@next\\swc-win32-x64-msvc': 'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\@next\\.swc-win32-x64-msvc-Q0DUKBcA',
+304 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\@swc\\counter': 'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\@swc\\.counter-fc8fwT8h',
+304 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\busboy': 'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\.busboy-d8pb6JJu',
+304 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\color': 'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\.color-pqJKTaQi',
+304 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\color-string': 'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\.color-string-iTrp4QLA',
+304 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\eslint-config-next': 'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\.eslint-config-next-qjHcCTXj',
+304 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\is-arrayish': 'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\.is-arrayish-OTvCAwJA',
+304 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\next': 'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\.next-o5fJjNSU',
+304 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\.bin\\next': 'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\.bin\\.next-UAMLCTiE',
+304 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\.bin\\next.cmd': 'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\.bin\\.next.cmd-EMg5us7N',
+304 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\.bin\\next.ps1': 'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\.bin\\.next.ps1-4lCQr4cB',
+304 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\react': 'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\.react-DvpPKjqT',
+304 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\react-dom': 'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\.react-dom-c2XCzAs6',
+304 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\scheduler': 'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\.scheduler-tKYZ0lof',
+304 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\semver': 'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\.semver-x0tzTWN3',
+304 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\.bin\\semver': 'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\.bin\\.semver-TLu3FSSB',
+304 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\.bin\\semver.cmd': 'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\.bin\\.semver.cmd-1PCHsLYV',
+304 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\.bin\\semver.ps1': 'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\.bin\\.semver.ps1-BgzBojBL',
+304 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\sharp': 'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\.sharp-O5ZyyGI6',
+304 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\simple-swizzle': 'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\.simple-swizzle-3BXSeeSK',
+304 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\streamsearch': 'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\.streamsearch-2O2SNwDf'
+304 silly reify }
+305 silly audit bulk request {
+305 silly audit   '@alloc/quick-lru': [ '5.3.0' ],
+305 silly audit   '@corvu/utils': [ '0.4.2' ],
+305 silly audit   '@date-fns/tz': [ '1.5.0' ],
+305 silly audit   '@emnapi/core': [ '1.10.0' ],
+305 silly audit   '@emnapi/runtime': [ '1.11.3', '1.10.0' ],
+305 silly audit   '@emnapi/wasi-threads': [ '1.2.1' ],
+305 silly audit   '@eslint-community/eslint-utils': [ '4.10.1' ],
+305 silly audit   'eslint-visitor-keys': [ '3.4.3', '5.0.1', '4.2.1' ],
+305 silly audit   '@eslint-community/regexpp': [ '4.12.2' ],
+305 silly audit   '@eslint/config-array': [ '0.21.2' ],
+305 silly audit   '@eslint/config-helpers': [ '0.4.2' ],
+305 silly audit   '@eslint/core': [ '0.17.0' ],
+305 silly audit   '@eslint/eslintrc': [ '3.3.7' ],
+305 silly audit   '@eslint/js': [ '9.39.5' ],
+305 silly audit   '@eslint/object-schema': [ '2.1.7' ],
+305 silly audit   '@eslint/plugin-kit': [ '0.4.1' ],
+305 silly audit   '@floating-ui/core': [ '1.8.0' ],
+305 silly audit   '@floating-ui/dom': [ '1.8.0' ],
+305 silly audit   '@floating-ui/react-dom': [ '2.1.9' ],
+305 silly audit   '@floating-ui/utils': [ '0.2.12' ],
+305 silly audit   '@hookform/resolvers': [ '3.10.0' ],
+305 silly audit   '@humanfs/core': [ '0.19.2' ],
+305 silly audit   '@humanfs/node': [ '0.16.8' ],
+305 silly audit   '@humanfs/types': [ '0.15.0' ],
+305 silly audit   '@humanwhocodes/module-importer': [ '1.0.1' ],
+305 silly audit   '@humanwhocodes/retry': [ '0.4.3' ],
+305 silly audit   '@internationalized/number': [ '3.6.8' ],
+305 silly audit   '@jridgewell/gen-mapping': [ '0.3.13' ],
+305 silly audit   '@jridgewell/resolve-uri': [ '3.1.2' ],
+305 silly audit   '@jridgewell/sourcemap-codec': [ '1.6.0' ],
+305 silly audit   '@jridgewell/trace-mapping': [ '0.3.31' ],
+305 silly audit   '@kobalte/core': [ '0.13.14' ],
+305 silly audit   '@kobalte/utils': [ '0.9.2' ],
+305 silly audit   '@napi-rs/wasm-runtime': [ '1.2.5' ],
+305 silly audit   '@nodelib/fs.scandir': [ '2.1.5' ],
+305 silly audit   '@nodelib/fs.stat': [ '2.0.5' ],
+305 silly audit   '@nodelib/fs.walk': [ '1.2.8' ],
+305 silly audit   '@nolyfill/is-core-module': [ '1.0.39' ],
+305 silly audit   '@radix-ui/number': [ '1.1.3' ],
+305 silly audit   '@radix-ui/primitive': [ '1.1.7' ],
+305 silly audit   '@radix-ui/react-alert-dialog': [ '1.1.24' ],
+305 silly audit   '@radix-ui/react-arrow': [ '1.1.16' ],
+305 silly audit   '@radix-ui/react-avatar': [ '1.2.7' ],
+305 silly audit   '@radix-ui/react-collection': [ '1.1.16' ],
+305 silly audit   '@radix-ui/react-compose-refs': [ '1.1.5' ],
+305 silly audit   '@radix-ui/react-context': [ '1.2.2' ],
+305 silly audit   '@radix-ui/react-dialog': [ '1.2.0' ],
+305 silly audit   '@radix-ui/react-direction': [ '1.1.5' ],
+305 silly audit   '@radix-ui/react-dismissable-layer': [ '1.1.20' ],
+305 silly audit   '@radix-ui/react-dropdown-menu': [ '2.1.25' ],
+305 silly audit   '@radix-ui/react-focus-guards': [ '1.1.6' ],
+305 silly audit   '@radix-ui/react-focus-scope': [ '1.2.0' ],
+305 silly audit   '@radix-ui/react-id': [ '1.1.4' ],
+305 silly audit   '@radix-ui/react-label': [ '2.1.16' ],
+305 silly audit   '@radix-ui/react-menu': [ '2.1.25' ],
+305 silly audit   '@radix-ui/react-popover': [ '1.2.0' ],
+305 silly audit   '@radix-ui/react-popper': [ '1.3.8' ],
+305 silly audit   '@radix-ui/react-portal': [ '1.1.18' ],
+305 silly audit   '@radix-ui/react-presence': [ '1.1.11' ],
+305 silly audit   '@radix-ui/react-primitive': [ '2.1.11' ],
+305 silly audit   '@radix-ui/react-roving-focus': [ '1.1.20' ],
+305 silly audit   '@radix-ui/react-scroll-area': [ '1.3.0' ],
+305 silly audit   '@radix-ui/react-select': [ '2.3.8' ],
+305 silly audit   '@radix-ui/react-separator': [ '1.1.16' ],
+305 silly audit   '@radix-ui/react-slot': [ '1.4.0' ],
+305 silly audit   '@radix-ui/react-tabs': [ '1.1.22' ],
+305 silly audit   '@radix-ui/react-tooltip': [ '1.3.0' ],
+305 silly audit   '@radix-ui/react-use-callback-ref': [ '1.1.4' ],
+305 silly audit   '@radix-ui/react-use-controllable-state': [ '1.2.6' ],
+305 silly audit   '@radix-ui/react-use-effect-event': [ '0.0.5' ],
+305 silly audit   '@radix-ui/react-use-is-hydrated': [ '0.1.3' ],
+305 silly audit   '@radix-ui/react-use-layout-effect': [ '1.1.4' ],
+305 silly audit   '@radix-ui/react-use-previous': [ '1.1.4' ],
+305 silly audit   '@radix-ui/react-use-rect': [ '1.1.4' ],
+305 silly audit   '@radix-ui/react-use-size': [ '1.1.5' ],
+305 silly audit   '@radix-ui/react-visually-hidden': [ '1.2.12' ],
+305 silly audit   '@radix-ui/rect': [ '1.1.3' ],
+305 silly audit   '@rtsao/scc': [ '1.1.0' ],
+305 silly audit   '@rushstack/eslint-patch': [ '1.16.1' ],
+305 silly audit   '@solid-primitives/event-listener': [ '2.4.6' ],
+305 silly audit   '@solid-primitives/keyed': [ '1.5.3' ],
+305 silly audit   '@solid-primitives/map': [ '0.4.13' ],
+305 silly audit   '@solid-primitives/media': [ '2.3.6' ],
+305 silly audit   '@solid-primitives/props': [ '3.2.4' ],
+305 silly audit   '@solid-primitives/refs': [ '1.1.4' ],
+305 silly audit   '@solid-primitives/resize-observer': [ '2.2.0' ],
+305 silly audit   '@solid-primitives/rootless': [ '1.5.4' ],
+305 silly audit   '@solid-primitives/static-store': [ '0.1.4' ],
+305 silly audit   '@solid-primitives/storage': [ '1.3.11' ],
+305 silly audit   '@solid-primitives/transition-group': [ '1.1.2' ],
+305 silly audit   '@solid-primitives/trigger': [ '1.2.4' ],
+305 silly audit   '@solid-primitives/utils': [ '6.4.1' ],
+305 silly audit   '@swc/helpers': [ '0.5.23', '0.5.15' ],
+305 silly audit   '@tabby_ai/hijri-converter': [ '1.0.5' ],
+305 silly audit   '@tanstack/match-sorter-utils': [ '9.2.6' ],
+305 silly audit   '@tanstack/query-core': [ '5.104.1' ],
+305 silly audit   '@tanstack/query-devtools': [ '5.104.1' ],
+305 silly audit   '@tanstack/react-query': [ '5.104.1' ],
+305 silly audit   '@tanstack/react-query-devtools': [ '5.104.1' ],
+305 silly audit   '@tybys/wasm-util': [ '0.10.4' ],
+305 silly audit   '@types/estree': [ '1.0.9' ],
+305 silly audit   '@types/json-schema': [ '7.0.15' ],
+305 silly audit   '@types/json5': [ '0.0.29' ],
+305 silly audit   '@types/node': [ '22.20.5' ],
+305 silly audit   '@types/react': [ '19.3.0' ],
+305 silly audit   '@types/react-dom': [ '19.3.0' ],
+305 silly audit   '@typescript-eslint/eslint-plugin': [ '8.71.1' ],
+305 silly audit   ignore: [ '7.0.12', '5.3.2' ],
+305 silly audit   '@typescript-eslint/parser': [ '8.71.1' ],
+305 silly audit   '@typescript-eslint/project-service': [ '8.71.1' ],
+305 silly audit   '@typescript-eslint/scope-manager': [ '8.71.1' ],
+305 silly audit   '@typescript-eslint/tsconfig-utils': [ '8.71.1' ],
+305 silly audit   '@typescript-eslint/type-utils': [ '8.71.1' ],
+305 silly audit   '@typescript-eslint/types': [ '8.71.1' ],
+305 silly audit   '@typescript-eslint/typescript-estree': [ '8.71.1' ],
+305 silly audit   'balanced-match': [ '4.0.4', '1.0.2' ],
+305 silly audit   'brace-expansion': [ '5.0.12', '1.1.21' ],
+305 silly audit   minimatch: [ '10.2.6', '3.1.5' ],
+305 silly audit   '@typescript-eslint/utils': [ '8.71.1' ],
+305 silly audit   '@typescript-eslint/visitor-keys': [ '8.71.1' ],
+305 silly audit   '@unrs/resolver-binding-android-arm-eabi': [ '1.12.2' ],
+305 silly audit   '@unrs/resolver-binding-android-arm64': [ '1.12.2' ],
+305 silly audit   '@unrs/resolver-binding-darwin-arm64': [ '1.12.2' ],
+305 silly audit   '@unrs/resolver-binding-darwin-x64': [ '1.12.2' ],
+305 silly audit   '@unrs/resolver-binding-freebsd-x64': [ '1.12.2' ],
+305 silly audit   '@unrs/resolver-binding-linux-arm-gnueabihf': [ '1.12.2' ],
+305 silly audit   '@unrs/resolver-binding-linux-arm-musleabihf': [ '1.12.2' ],
+305 silly audit   '@unrs/resolver-binding-linux-arm64-gnu': [ '1.12.2' ],
+305 silly audit   '@unrs/resolver-binding-linux-arm64-musl': [ '1.12.2' ],
+305 silly audit   '@unrs/resolver-binding-linux-loong64-gnu': [ '1.12.2' ],
+305 silly audit   '@unrs/resolver-binding-linux-loong64-musl': [ '1.12.2' ],
+305 silly audit   '@unrs/resolver-binding-linux-ppc64-gnu': [ '1.12.2' ],
+305 silly audit   '@unrs/resolver-binding-linux-riscv64-gnu': [ '1.12.2' ],
+305 silly audit   '@unrs/resolver-binding-linux-riscv64-musl': [ '1.12.2' ],
+305 silly audit   '@unrs/resolver-binding-linux-s390x-gnu': [ '1.12.2' ],
+305 silly audit   '@unrs/resolver-binding-linux-x64-gnu': [ '1.12.2' ],
+305 silly audit   '@unrs/resolver-binding-linux-x64-musl': [ '1.12.2' ],
+305 silly audit   '@unrs/resolver-binding-openharmony-arm64': [ '1.12.2' ],
+305 silly audit   '@unrs/resolver-binding-wasm32-wasi': [ '1.12.2' ],
+305 silly audit   '@unrs/resolver-binding-win32-arm64-msvc': [ '1.12.2' ],
+305 silly audit   '@unrs/resolver-binding-win32-ia32-msvc': [ '1.12.2' ],
+305 silly audit   '@unrs/resolver-binding-win32-x64-msvc': [ '1.12.2' ],
+305 silly audit   acorn: [ '8.19.0' ],
+305 silly audit   'acorn-jsx': [ '5.3.2' ],
+305 silly audit   'agent-base': [ '6.0.2' ],
+305 silly audit   ajv: [ '6.15.0' ],
+305 silly audit   'ansi-styles': [ '4.3.0' ],
+305 silly audit   'any-promise': [ '1.3.0' ],
+305 silly audit   anymatch: [ '3.1.3' ],
+305 silly audit   arg: [ '5.0.2' ],
+305 silly audit   argparse: [ '2.0.1' ],
+305 silly audit   'aria-hidden': [ '1.2.6' ],
+305 silly audit   'aria-query': [ '5.3.2' ],
+305 silly audit   'array-buffer-byte-length': [ '1.0.2' ],
+305 silly audit   'array-includes': [ '3.2.0' ],
+305 silly audit   'array.prototype.findlast': [ '1.2.5' ],
+305 silly audit   'array.prototype.findlastindex': [ '1.2.6' ],
+305 silly audit   'array.prototype.flat': [ '1.3.3' ],
+305 silly audit   'array.prototype.flatmap': [ '1.3.3' ],
+305 silly audit   'array.prototype.tosorted': [ '1.1.4' ],
+305 silly audit   'arraybuffer.prototype.slice': [ '1.0.4' ],
+305 silly audit   'ast-types-flow': [ '0.0.8' ],
+305 silly audit   'async-function': [ '1.0.0' ],
+305 silly audit   asynckit: [ '0.4.0' ],
+305 silly audit   autoprefixer: [ '10.6.1' ],
+305 silly audit   'available-typed-arrays': [ '1.0.7' ],
+305 silly audit   'axe-core': [ '4.14.0' ],
+305 silly audit   axios: [ '1.20.0' ],
+305 silly audit   'axobject-query': [ '4.1.0' ],
+305 silly audit   'baseline-browser-mapping': [ '2.11.27' ],
+305 silly audit   'binary-extensions': [ '2.3.0' ],
+305 silly audit   braces: [ '3.0.3' ],
+305 silly audit   browserslist: [ '4.29.3' ],
+305 silly audit   'call-bind': [ '1.0.9' ],
+305 silly audit   'call-bind-apply-helpers': [ '1.0.2' ],
+305 silly audit   'call-bound': [ '1.0.4' ],
+305 silly audit   callsites: [ '3.1.0' ],
+305 silly audit   'camelcase-css': [ '2.0.1' ],
+305 silly audit   'caniuse-lite': [ '1.0.30001814' ],
+305 silly audit   chalk: [ '4.1.2' ],
+305 silly audit   chokidar: [ '3.6.0' ],
+305 silly audit   'glob-parent': [ '5.1.2', '6.0.2' ],
+305 silly audit   'class-variance-authority': [ '0.7.1' ],
+305 silly audit   'client-only': [ '0.0.1' ],
+305 silly audit   clsx: [ '2.1.1' ],
+305 silly audit   'color-convert': [ '2.0.1' ],
+305 silly audit   'color-name': [ '1.1.4' ],
+305 silly audit   'combined-stream': [ '1.0.8' ],
+305 silly audit   commander: [ '4.1.1' ],
+305 silly audit   'concat-map': [ '0.0.1' ],
+305 silly audit   'copy-anything': [ '4.1.5' ],
+305 silly audit   'cross-spawn': [ '7.0.6' ],
+305 silly audit   cssesc: [ '3.0.0' ],
+305 silly audit   csstype: [ '3.2.3' ],
+305 silly audit   'damerau-levenshtein': [ '1.0.8' ],
+305 silly audit   'data-view-buffer': [ '1.0.2' ],
+305 silly audit   'data-view-byte-length': [ '1.0.2' ],
+305 silly audit   'data-view-byte-offset': [ '1.0.1' ],
+305 silly audit   'date-fns': [ '4.4.0' ],
+305 silly audit   'date-fns-jalali': [ '4.1.0-0' ],
+305 silly audit   debug: [ '4.4.3', '3.2.7' ],
+305 silly audit   'deep-is': [ '0.1.4' ],
+305 silly audit   'define-data-property': [ '1.1.4' ],
+305 silly audit   'define-properties': [ '1.2.1' ],
+305 silly audit   'delayed-stream': [ '1.0.0' ],
+305 silly audit   'detect-node-es': [ '1.1.0' ],
+305 silly audit   didyoumean: [ '1.2.2' ],
+305 silly audit   dlv: [ '1.1.3' ],
+305 silly audit   doctrine: [ '2.1.0' ],
+305 silly audit   'dunder-proto': [ '1.0.1' ],
+305 silly audit   'electron-to-chromium': [ '1.5.449' ],
+305 silly audit   'emoji-regex': [ '9.2.2' ],
+305 silly audit   'es-abstract': [ '1.24.2' ],
+305 silly audit   'es-abstract-get': [ '1.0.0' ],
+305 silly audit   'es-define-property': [ '1.0.1' ],
+305 silly audit   'es-errors': [ '1.3.0' ],
+305 silly audit   'es-iterator-helpers': [ '1.4.0' ],
+305 silly audit   'es-object-atoms': [ '1.1.2' ],
+305 silly audit   'es-set-tostringtag': [ '2.1.0' ],
+305 silly audit   'es-shim-unscopables': [ '1.1.0' ],
+305 silly audit   'es-to-primitive': [ '1.3.4' ],
+305 silly audit   escalade: [ '3.2.0' ],
+305 silly audit   'escape-string-regexp': [ '4.0.0' ],
+305 silly audit   eslint: [ '9.39.5' ],
+305 silly audit   'eslint-import-resolver-node': [ '0.3.10' ],
+305 silly audit   'eslint-import-resolver-typescript': [ '3.10.1' ],
+305 silly audit   'eslint-module-utils': [ '2.14.0' ],
+305 silly audit   'eslint-plugin-import': [ '2.32.0' ],
+305 silly audit   semver: [ '6.3.1', '7.8.6' ],
+305 silly audit   'eslint-plugin-jsx-a11y': [ '6.10.2' ],
+305 silly audit   'eslint-plugin-react': [ '7.37.5' ],
+305 silly audit   'eslint-plugin-react-hooks': [ '5.2.0' ],
+305 silly audit   'eslint-scope': [ '8.4.0' ],
+305 silly audit   espree: [ '10.4.0' ],
+305 silly audit   esquery: [ '1.7.0' ],
+305 silly audit   esrecurse: [ '4.3.0' ],
+305 silly audit   estraverse: [ '5.3.0' ],
+305 silly audit   esutils: [ '2.0.3' ],
+305 silly audit   'fast-deep-equal': [ '3.1.3' ],
+305 silly audit   'fast-glob': [ '3.3.3', '3.3.1' ],
+305 silly audit   'fast-json-stable-stringify': [ '2.1.0' ],
+305 silly audit   'fast-levenshtein': [ '2.0.6' ],
+305 silly audit   fastq: [ '1.20.3' ],
+305 silly audit   'file-entry-cache': [ '8.0.0' ],
+305 silly audit   'fill-range': [ '7.1.1' ],
+305 silly audit   'find-up': [ '5.0.0' ],
+305 silly audit   'flat-cache': [ '4.0.1' ],
+305 silly audit   flatted: [ '3.4.4' ],
+305 silly audit   'follow-redirects': [ '1.16.1' ],
+305 silly audit   'for-each': [ '0.3.5' ],
+305 silly audit   'form-data': [ '4.0.6' ],
+305 silly audit   'fraction.js': [ '5.3.4' ],
+305 silly audit   'framer-motion': [ '14.14.0' ],
+305 silly audit   fsevents: [ '2.3.3' ],
+305 silly audit   'function-bind': [ '1.1.2' ],
+305 silly audit   'function.prototype.name': [ '1.2.0' ],
+305 silly audit   'functions-have-names': [ '1.2.3' ],
+305 silly audit   'generator-function': [ '2.0.1' ],
+305 silly audit   'get-intrinsic': [ '1.3.0' ],
+305 silly audit   'get-nonce': [ '1.0.1' ],
+305 silly audit   'get-proto': [ '1.0.1' ],
+305 silly audit   'get-symbol-description': [ '1.1.0' ],
+305 silly audit   'get-tsconfig': [ '4.14.3' ],
+305 silly audit   globals: [ '14.0.0' ],
+305 silly audit   globalthis: [ '1.0.4' ],
+305 silly audit   goober: [ '2.1.19' ],
+305 silly audit   gopd: [ '1.2.0' ],
+305 silly audit   'has-bigints': [ '1.1.0' ],
+305 silly audit   'has-flag': [ '4.0.0' ],
+305 silly audit   'has-property-descriptors': [ '1.0.2' ],
+305 silly audit   'has-proto': [ '1.2.0' ],
+305 silly audit   'has-symbols': [ '1.1.0' ],
+305 silly audit   'has-tostringtag': [ '1.0.2' ],
+305 silly audit   hasown: [ '2.0.4' ],
+305 silly audit   'https-proxy-agent': [ '5.0.1' ],
+305 silly audit   'import-fresh': [ '3.3.1' ],
+305 silly audit   imurmurhash: [ '0.1.4' ],
+305 silly audit   'internal-slot': [ '1.1.0' ],
+305 silly audit   'is-array-buffer': [ '3.0.5' ],
+305 silly audit   'is-async-function': [ '2.1.1' ],
+305 silly audit   'is-bigint': [ '1.1.0' ],
+305 silly audit   'is-binary-path': [ '2.1.0' ],
+305 silly audit   'is-boolean-object': [ '1.2.2' ],
+305 silly audit   'is-bun-module': [ '2.0.0' ],
+305 silly audit   'is-callable': [ '1.2.7' ],
+305 silly audit   'is-core-module': [ '2.17.0' ],
+305 silly audit   'is-data-view': [ '1.0.2' ],
+305 silly audit   'is-date-object': [ '1.1.0' ],
+305 silly audit   'is-document.all': [ '1.0.0' ],
+305 silly audit   'is-extglob': [ '2.1.1' ],
+305 silly audit   'is-finalizationregistry': [ '1.1.1' ],
+305 silly audit   'is-generator-function': [ '1.1.2' ],
+305 silly audit   'is-glob': [ '4.0.3' ],
+305 silly audit   'is-map': [ '2.0.3' ],
+305 silly audit   'is-negative-zero': [ '2.0.3' ],
+305 silly audit   'is-number': [ '7.0.0' ],
+305 silly audit   'is-number-object': [ '1.1.1' ],
+305 silly audit   'is-regex': [ '1.2.1' ],
+305 silly audit   'is-set': [ '2.0.3' ],
+305 silly audit   'is-shared-array-buffer': [ '1.0.4' ],
+305 silly audit   'is-string': [ '1.1.1' ],
+305 silly audit   'is-symbol': [ '1.1.1' ],
+305 silly audit   'is-typed-array': [ '1.1.15' ],
+305 silly audit   'is-weakmap': [ '2.0.2' ],
+305 silly audit   'is-weakref': [ '1.1.1' ],
+305 silly audit   'is-weakset': [ '2.0.4' ],
+305 silly audit   isarray: [ '2.0.5' ],
+305 silly audit   isexe: [ '2.0.0' ],
+305 silly audit   'iterator.prototype': [ '1.1.5' ],
+305 silly audit   jiti: [ '1.21.7' ],
+305 silly audit   'js-tokens': [ '4.0.0' ],
+305 silly audit   'js-yaml': [ '4.3.2' ],
+305 silly audit   'json-buffer': [ '3.0.1' ],
+305 silly audit   'json-schema-traverse': [ '0.4.1' ],
+305 silly audit   'json-stable-stringify-without-jsonify': [ '1.0.1' ],
+305 silly audit   json5: [ '1.0.2' ],
+305 silly audit   'jsx-ast-utils': [ '3.3.5' ],
+305 silly audit   keyv: [ '4.5.4' ],
+305 silly audit   'language-subtag-registry': [ '0.3.23' ],
+305 silly audit   'language-tags': [ '1.0.9' ],
+305 silly audit   levn: [ '0.4.1' ],
+305 silly audit   lilconfig: [ '3.1.3' ],
+305 silly audit   'lines-and-columns': [ '1.2.4' ],
+305 silly audit   'locate-path': [ '6.0.0' ],
+305 silly audit   'lodash.merge': [ '4.6.2' ],
+305 silly audit   'loose-envify': [ '1.4.0' ],
+305 silly audit   'lucide-react': [ '0.469.0' ],
+305 silly audit   'math-intrinsics': [ '1.1.0' ],
+305 silly audit   merge2: [ '1.4.1' ],
+305 silly audit   micromatch: [ '4.0.8' ],
+305 silly audit   'mime-db': [ '1.52.0' ],
+305 silly audit   'mime-types': [ '2.1.35' ],
+305 silly audit   minimist: [ '1.2.8' ],
+305 silly audit   motion: [ '14.14.0' ],
+305 silly audit   'motion-dom': [ '14.14.0' ],
+305 silly audit   'motion-utils': [ '14.7.0' ],
+305 silly audit   ms: [ '2.1.3' ],
+305 silly audit   mz: [ '2.7.0' ],
+305 silly audit   nanoid: [ '3.3.20' ],
+305 silly audit   'napi-postinstall': [ '0.3.4' ],
+305 silly audit   'natural-compare': [ '1.4.0' ],
+305 silly audit   postcss: [ '8.5.29', '8.4.31' ],
+305 silly audit   'node-exports-info': [ '1.6.2' ],
+305 silly audit   'node-releases': [ '2.0.57' ],
+305 silly audit   'normalize-path': [ '3.0.0' ],
+305 silly audit   'object-assign': [ '4.1.1' ],
+305 silly audit   'object-hash': [ '3.0.0' ],
+305 silly audit   'object-inspect': [ '1.13.4' ],
+305 silly audit   'object-keys': [ '1.1.1' ],
+305 silly audit   'object.assign': [ '4.1.7' ],
+305 silly audit   'object.entries': [ '1.1.9' ],
+305 silly audit   'object.fromentries': [ '2.0.8' ],
+305 silly audit   'object.groupby': [ '1.0.3' ],
+305 silly audit   'object.values': [ '1.2.1' ],
+305 silly audit   optionator: [ '0.9.4' ],
+305 silly audit   'own-keys': [ '1.0.2' ],
+305 silly audit   'p-limit': [ '3.1.0' ],
+305 silly audit   'p-locate': [ '5.0.0' ],
+305 silly audit   'parent-module': [ '1.0.1' ],
+305 silly audit   'path-exists': [ '4.0.0' ],
+305 silly audit   'path-key': [ '3.1.1' ],
+305 silly audit   'path-parse': [ '1.0.7' ],
+305 silly audit   picocolors: [ '1.1.1' ],
+305 silly audit   picomatch: [ '2.3.2', '4.0.7' ],
+305 silly audit   pirates: [ '4.0.7' ],
+305 silly audit   'possible-typed-array-names': [ '1.1.0' ],
+305 silly audit   'postcss-import': [ '15.1.0' ],
+305 silly audit   resolve: [ '1.22.13', '2.0.0-next.7' ],
+305 silly audit   'postcss-js': [ '4.1.0' ],
+305 silly audit   'postcss-load-config': [ '6.0.1' ],
+305 silly audit   'postcss-nested': [ '6.2.0' ],
+305 silly audit   'postcss-selector-parser': [ '6.1.4' ],
+305 silly audit   'postcss-value-parser': [ '4.2.0' ],
+305 silly audit   'prelude-ls': [ '1.2.1' ],
+305 silly audit   'prop-types': [ '15.8.1' ],
+305 silly audit   'proxy-from-env': [ '2.1.0' ],
+305 silly audit   punycode: [ '2.3.1' ],
+305 silly audit   'queue-microtask': [ '1.2.3' ],
+305 silly audit   'react-day-picker': [ '9.14.0' ],
+305 silly audit   'react-hook-form': [ '7.89.0' ],
+305 silly audit   'react-is': [ '16.13.1' ],
+305 silly audit   'react-remove-scroll': [ '2.7.2' ],
+305 silly audit   'react-remove-scroll-bar': [ '2.3.8' ],
+305 silly audit   'react-style-singleton': [ '2.2.3' ],
+305 silly audit   'read-cache': [ '1.0.2' ],
+305 silly audit   readdirp: [ '3.6.0' ],
+305 silly audit   'reflect.getprototypeof': [ '1.0.10' ],
+305 silly audit   'regexp.prototype.flags': [ '1.5.4' ],
+305 silly audit   'remove-accents': [ '0.5.0' ],
+305 silly audit   'resolve-from': [ '4.0.0' ],
+305 silly audit   'resolve-pkg-maps': [ '1.0.0' ],
+305 silly audit   reusify: [ '1.1.0' ],
+305 silly audit   'run-parallel': [ '1.2.0' ],
+305 silly audit   'safe-array-concat': [ '1.1.4' ],
+305 silly audit   'safe-push-apply': [ '1.0.0' ],
+305 silly audit   'safe-regex-test': [ '1.1.0' ],
+305 silly audit   seroval: [ '1.6.8' ],
+305 silly audit   'seroval-plugins': [ '1.6.8' ],
+305 silly audit   'set-function-length': [ '1.2.2' ],
+305 silly audit   'set-function-name': [ '2.0.2' ],
+305 silly audit   'set-proto': [ '1.0.0' ],
+305 silly audit   'shebang-command': [ '2.0.0' ],
+305 silly audit   'shebang-regex': [ '3.0.0' ],
+305 silly audit   'side-channel': [ '1.1.1' ],
+305 silly audit   'side-channel-list': [ '1.0.1' ],
+305 silly audit   'side-channel-map': [ '1.0.1' ],
+305 silly audit   'side-channel-weakmap': [ '1.0.2' ],
+305 silly audit   'solid-js': [ '1.9.16' ],
+305 silly audit   'solid-presence': [ '0.2.0' ],
+305 silly audit   'solid-prevent-scroll': [ '0.1.11' ],
+305 silly audit   'solid-transition-group': [ '0.2.3' ],
+305 silly audit   sonner: [ '1.7.4' ],
+305 silly audit   'source-map-js': [ '1.2.2' ],
+305 silly audit   'stable-hash': [ '0.0.5' ],
+305 silly audit   'stop-iteration-iterator': [ '1.1.0' ],
+305 silly audit   'string.prototype.includes': [ '2.0.1' ],
+305 silly audit   'string.prototype.matchall': [ '4.1.0' ],
+305 silly audit   'string.prototype.repeat': [ '1.0.0' ],
+305 silly audit   'string.prototype.trim': [ '1.2.11' ],
+305 silly audit   'string.prototype.trimend': [ '1.0.10' ],
+305 silly audit   'string.prototype.trimstart': [ '1.0.8' ],
+305 silly audit   'strip-bom': [ '3.0.0' ],
+305 silly audit   'strip-json-comments': [ '3.1.1' ],
+305 silly audit   'styled-jsx': [ '5.1.6' ],
+305 silly audit   sucrase: [ '3.35.1' ],
+305 silly audit   superjson: [ '2.2.6' ],
+305 silly audit   'supports-color': [ '7.2.0' ],
+305 silly audit   'supports-preserve-symlinks-flag': [ '1.0.0' ],
+305 silly audit   'tailwind-merge': [ '2.6.1' ],
+305 silly audit   tailwindcss: [ '3.4.19' ],
+305 silly audit   thenify: [ '3.3.1' ],
+305 silly audit   'thenify-all': [ '1.6.0' ],
+305 silly audit   tinyglobby: [ '0.2.17' ],
+305 silly audit   fdir: [ '6.5.0' ],
+305 silly audit   'to-regex-range': [ '5.0.1' ],
+305 silly audit   'ts-api-utils': [ '2.5.0' ],
+305 silly audit   'ts-interface-checker': [ '0.1.13' ],
+305 silly audit   'tsconfig-paths': [ '3.15.0' ],
+305 silly audit   tslib: [ '2.8.1' ],
+305 silly audit   'type-check': [ '0.4.0' ],
+305 silly audit   'typed-array-buffer': [ '1.0.3' ],
+305 silly audit   'typed-array-byte-length': [ '1.0.3' ],
+305 silly audit   'typed-array-byte-offset': [ '1.0.5' ],
+305 silly audit   'typed-array-length': [ '1.0.8' ],
+305 silly audit   typescript: [ '5.9.3' ],
+305 silly audit   'unbox-primitive': [ '1.1.0' ],
+305 silly audit   'undici-types': [ '6.21.0' ],
+305 silly audit   'unrs-resolver': [ '1.12.2' ],
+305 silly audit   'update-browserslist-db': [ '1.3.3' ],
+305 silly audit   'uri-js': [ '4.4.1' ],
+305 silly audit   'use-callback-ref': [ '1.3.3' ],
+305 silly audit   'use-sidecar': [ '1.1.3' ],
+305 silly audit   'util-deprecate': [ '1.0.2' ],
+305 silly audit   which: [ '2.0.2' ],
+305 silly audit   'which-boxed-primitive': [ '1.1.1' ],
+305 silly audit   'which-builtin-type': [ '1.2.1' ],
+305 silly audit   'which-collection': [ '1.0.2' ],
+305 silly audit   'which-typed-array': [ '1.1.24' ],
+305 silly audit   'word-wrap': [ '1.2.5' ],
+305 silly audit   'yocto-queue': [ '0.1.0' ],
+305 silly audit   zod: [ '3.25.76' ],
+305 silly audit   zustand: [ '5.0.15' ],
+305 silly audit   'eslint-config-next': [ '15.5.29' ],
+305 silly audit   next: [ '15.5.29' ],
+305 silly audit   react: [ '19.1.10' ],
+305 silly audit   'react-dom': [ '19.1.10' ],
+305 silly audit   '@next/eslint-plugin-next': [ '15.5.29' ],
+305 silly audit   '@next/env': [ '15.5.29' ],
+305 silly audit   '@next/swc-darwin-arm64': [ '15.5.29' ],
+305 silly audit   '@next/swc-darwin-x64': [ '15.5.29' ],
+305 silly audit   '@next/swc-linux-arm64-gnu': [ '15.5.29' ],
+305 silly audit   '@next/swc-linux-arm64-musl': [ '15.5.29' ],
+305 silly audit   '@next/swc-linux-x64-gnu': [ '15.5.29' ],
+305 silly audit   '@next/swc-linux-x64-musl': [ '15.5.29' ],
+305 silly audit   '@next/swc-win32-arm64-msvc': [ '15.5.29' ],
+305 silly audit   '@next/swc-win32-x64-msvc': [ '15.5.29' ],
+305 silly audit   sharp: [ '0.35.6' ],
+305 silly audit   scheduler: [ '0.26.0' ],
+305 silly audit   '@img/colour': [ '1.1.0' ],
+305 silly audit   '@img/sharp-darwin-arm64': [ '0.35.6' ],
+305 silly audit   '@img/sharp-darwin-x64': [ '0.35.6' ],
+305 silly audit   '@img/sharp-freebsd-wasm32': [ '0.35.6' ],
+305 silly audit   '@img/sharp-libvips-darwin-arm64': [ '1.3.5' ],
+305 silly audit   '@img/sharp-libvips-darwin-x64': [ '1.3.5' ],
+305 silly audit   '@img/sharp-libvips-linux-arm': [ '1.3.5' ],
+305 silly audit   '@img/sharp-libvips-linux-arm64': [ '1.3.5' ],
+305 silly audit   '@img/sharp-libvips-linux-ppc64': [ '1.3.5' ],
+305 silly audit   '@img/sharp-libvips-linux-riscv64': [ '1.3.5' ],
+305 silly audit   '@img/sharp-libvips-linux-s390x': [ '1.3.5' ],
+305 silly audit   '@img/sharp-libvips-linux-x64': [ '1.3.5' ],
+305 silly audit   '@img/sharp-libvips-linuxmusl-arm64': [ '1.3.5' ],
+305 silly audit   '@img/sharp-libvips-linuxmusl-x64': [ '1.3.5' ],
+305 silly audit   '@img/sharp-linux-arm': [ '0.35.6' ],
+305 silly audit   '@img/sharp-linux-arm64': [ '0.35.6' ],
+305 silly audit   '@img/sharp-linux-ppc64': [ '0.35.6' ],
+305 silly audit   '@img/sharp-linux-riscv64': [ '0.35.6' ],
+305 silly audit   '@img/sharp-linux-s390x': [ '0.35.6' ],
+305 silly audit   '@img/sharp-linux-x64': [ '0.35.6' ],
+305 silly audit   '@img/sharp-linuxmusl-arm64': [ '0.35.6' ],
+305 silly audit   '@img/sharp-linuxmusl-x64': [ '0.35.6' ],
+305 silly audit   '@img/sharp-webcontainers-wasm32': [ '0.35.6' ],
+305 silly audit   '@img/sharp-win32-arm64': [ '0.35.6' ],
+305 silly audit   '@img/sharp-win32-ia32': [ '0.35.6' ],
+305 silly audit   '@img/sharp-win32-x64': [ '0.35.6' ],
+305 silly audit   'detect-libc': [ '2.1.2' ],
+305 silly audit   '@img/sharp-wasm32': [ '0.35.6' ]
+305 silly audit }
+306 http cache @img/colour@https://registry.npmjs.org/@img/colour/-/colour-1.1.0.tgz 1ms (cache hit)
+307 http cache semver@https://registry.npmjs.org/semver/-/semver-7.8.6.tgz 0ms (cache hit)
+308 http cache scheduler@https://registry.npmjs.org/scheduler/-/scheduler-0.26.0.tgz 0ms (cache hit)
+309 http cache sharp@https://registry.npmjs.org/sharp/-/sharp-0.35.6.tgz 1ms (cache hit)
+310 http cache react-dom@https://registry.npmjs.org/react-dom/-/react-dom-19.1.10.tgz 1ms (cache hit)
+311 http cache react@https://registry.npmjs.org/react/-/react-19.1.10.tgz 0ms (cache hit)
+312 http cache @next/swc-win32-x64-msvc@https://registry.npmjs.org/@next/swc-win32-x64-msvc/-/swc-win32-x64-msvc-15.5.29.tgz 0ms (cache hit)
+313 http cache eslint-config-next@https://registry.npmjs.org/eslint-config-next/-/eslint-config-next-15.5.29.tgz 0ms (cache hit)
+314 http cache @next/env@https://registry.npmjs.org/@next/env/-/env-15.5.29.tgz 0ms (cache hit)
+315 http cache next@https://registry.npmjs.org/next/-/next-15.5.29.tgz 0ms (cache hit)
+316 http cache @img/sharp-win32-x64@https://registry.npmjs.org/@img/sharp-win32-x64/-/sharp-win32-x64-0.35.6.tgz 0ms (cache hit)
+317 http cache @next/eslint-plugin-next@https://registry.npmjs.org/@next/eslint-plugin-next/-/eslint-plugin-next-15.5.29.tgz 0ms (cache hit)
+318 silly tarball no local data for @img/colour@https://registry.npmjs.org/@img/colour/-/colour-1.1.0.tgz. Extracting by manifest.
+319 http cache @swc/helpers@https://registry.npmjs.org/@swc/helpers/-/helpers-0.5.15.tgz 0ms (cache hit)
+320 silly tarball no local data for semver@https://registry.npmjs.org/semver/-/semver-7.8.6.tgz. Extracting by manifest.
+321 silly tarball no local data for scheduler@https://registry.npmjs.org/scheduler/-/scheduler-0.26.0.tgz. Extracting by manifest.
+322 silly tarball no local data for sharp@https://registry.npmjs.org/sharp/-/sharp-0.35.6.tgz. Extracting by manifest.
+323 silly tarball no local data for react-dom@https://registry.npmjs.org/react-dom/-/react-dom-19.1.10.tgz. Extracting by manifest.
+324 silly tarball no local data for react@https://registry.npmjs.org/react/-/react-19.1.10.tgz. Extracting by manifest.
+325 silly tarball no local data for @next/swc-win32-x64-msvc@https://registry.npmjs.org/@next/swc-win32-x64-msvc/-/swc-win32-x64-msvc-15.5.29.tgz. Extracting by manifest.
+326 silly tarball no local data for eslint-config-next@https://registry.npmjs.org/eslint-config-next/-/eslint-config-next-15.5.29.tgz. Extracting by manifest.
+327 silly tarball no local data for @next/env@https://registry.npmjs.org/@next/env/-/env-15.5.29.tgz. Extracting by manifest.
+328 silly tarball no local data for next@https://registry.npmjs.org/next/-/next-15.5.29.tgz. Extracting by manifest.
+329 silly tarball no local data for @img/sharp-win32-x64@https://registry.npmjs.org/@img/sharp-win32-x64/-/sharp-win32-x64-0.35.6.tgz. Extracting by manifest.
+330 silly tarball no local data for @next/eslint-plugin-next@https://registry.npmjs.org/@next/eslint-plugin-next/-/eslint-plugin-next-15.5.29.tgz. Extracting by manifest.
+331 silly tarball no local data for @swc/helpers@https://registry.npmjs.org/@swc/helpers/-/helpers-0.5.15.tgz. Extracting by manifest.
+332 http fetch GET 200 https://registry.npmjs.org/scheduler/-/scheduler-0.26.0.tgz 266ms (cache miss)
+333 http fetch GET 200 https://registry.npmjs.org/@img/colour/-/colour-1.1.0.tgz 293ms (cache miss)
+334 http fetch GET 200 https://registry.npmjs.org/react/-/react-19.1.10.tgz 442ms (cache miss)
+335 http fetch POST 200 https://registry.npmjs.org/-/npm/v1/security/advisories/bulk 656ms
+336 silly audit report {
+336 silly audit report   minimatch: [
+336 silly audit report     {
+336 silly audit report       id: 1244623,
+336 silly audit report       url: 'https://github.com/advisories/GHSA-g3hv-75wg-m249',
+336 silly audit report       title: 'minimatch has potential denial of service via globparts amplification',
+336 silly audit report       severity: 'moderate',
+336 silly audit report       vulnerable_versions: '>=7.0.0 <11.0.1',
+336 silly audit report       cwe: [Array],
+336 silly audit report       cvss: [Object]
+336 silly audit report     },
+336 silly audit report     {
+336 silly audit report       id: 1251034,
+336 silly audit report       url: 'https://github.com/advisories/GHSA-c859-jr93-m5j4',
+336 silly audit report       title: 'minimatch: minimatch.escape() output matches more or less than the literal input',
+336 silly audit report       severity: 'moderate',
+336 silly audit report       vulnerable_versions: '>=7.4.0 <=11.0.7',
+336 silly audit report       cwe: [Array],
+336 silly audit report       cvss: [Object]
+336 silly audit report     }
+336 silly audit report   ],
+336 silly audit report   'cross-spawn': [
+336 silly audit report     {
+336 silly audit report       id: 1250823,
+336 silly audit report       url: 'https://github.com/advisories/GHSA-ghv9-86vm-4v8m',
+336 silly audit report       title: 'cross-spawn: Command injection on Windows when spawning batch files',
+336 silly audit report       severity: 'critical',
+336 silly audit report       vulnerable_versions: '>=7.0.0 <7.1.0',
+336 silly audit report       cwe: [Array],
+336 silly audit report       cvss: [Object]
+336 silly audit report     },
+336 silly audit report     {
+336 silly audit report       id: 1251546,
+336 silly audit report       url: 'https://github.com/advisories/GHSA-m6qr-m48x-3xhh',
+336 silly audit report       title: 'cross-spawn: Argument injection on Windows via backslashes before a double quote',
+336 silly audit report       severity: 'high',
+336 silly audit report       vulnerable_versions: '>=7.0.4 <7.1.0',
+336 silly audit report       cwe: [Array],
+336 silly audit report       cvss: [Object]
+336 silly audit report     },
+336 silly audit report     {
+336 silly audit report       id: 1251581,
+336 silly audit report       url: 'https://github.com/advisories/GHSA-w3gc-668g-rf8f',
+336 silly audit report       title: 'cross-spawn: Command injection on Windows when the command is not a plain program name or path',
+336 silly audit report       severity: 'high',
+336 silly audit report       vulnerable_versions: '>=7.0.0 <7.1.1',
+336 silly audit report       cwe: [Array],
+336 silly audit report       cvss: [Object]
+336 silly audit report     }
+336 silly audit report   ],
+336 silly audit report   'follow-redirects': [
+336 silly audit report     {
+336 silly audit report       id: 1244003,
+336 silly audit report       url: 'https://github.com/advisories/GHSA-mrwp-f3q8-3g9p',
+336 silly audit report       title: 'follow-redirects: Cross-realm sensitiveHeaders arrays are discarded and custom credentials can follow redirects',
+336 silly audit report       severity: 'high',
+336 silly audit report       vulnerable_versions: '>=1.16.0 <=1.16.1',
+336 silly audit report       cwe: [Array],
+336 silly audit report       cvss: [Object]
+336 silly audit report     }
+336 silly audit report   ],
+336 silly audit report   postcss: [
+336 silly audit report     {
+336 silly audit report       id: 1130709,
+336 silly audit report       url: 'https://github.com/advisories/GHSA-fxqj-rqcc-2cmp',
+336 silly audit report       title: 'PostCSS: incomplete fix of GHSA-6g55-p6wh-862q — attacker-controlled sourceMappingURL reads arbitrary .map files when `from` is unset',
+336 silly audit report       severity: 'moderate',
+336 silly audit report       vulnerable_versions: '<=8.5.22',
+336 silly audit report       cwe: [Array],
+336 silly audit report       cvss: [Object]
+336 silly audit report     },
+336 silly audit report     {
+336 silly audit report       id: 1117015,
+336 silly audit report       url: 'https://github.com/advisories/GHSA-qx2v-qp2m-jg93',
+336 silly audit report       title: 'PostCSS has XSS via Unescaped </style> in its CSS Stringify Output',
+336 silly audit report       severity: 'moderate',
+336 silly audit report       vulnerable_versions: '<8.5.10',
+336 silly audit report       cwe: [Array],
+336 silly audit report       cvss: [Object]
+336 silly audit report     },
+336 silly audit report     {
+336 silly audit report       id: 1124252,
+336 silly audit report       url: 'https://github.com/advisories/GHSA-6g55-p6wh-862q',
+336 silly audit report       title: 'PostCSS: Arbitrary file read and information disclosure via attacker-controlled sourceMappingURL in CSS comments',
+336 silly audit report       severity: 'high',
+336 silly audit report       vulnerable_versions: '<=8.5.11',
+336 silly audit report       cwe: [Array],
+336 silly audit report       cvss: [Object]
+336 silly audit report     },
+336 silly audit report     {
+336 silly audit report       id: 1139510,
+336 silly audit report       url: 'https://github.com/advisories/GHSA-r28c-9q8g-f849',
+336 silly audit report       title: 'PostCSS: Path Traversal in Previous Source Map Auto-Loading (sourceMappingURL) leads to Arbitrary .map File Disclosure',
+336 silly audit report       severity: 'high',
+336 silly audit report       vulnerable_versions: '<=8.5.17',
+336 silly audit report       cwe: [Array],
+336 silly audit report       cvss: [Object]
+336 silly audit report     }
+336 silly audit report   ],
+336 silly audit report   'postcss-selector-parser': [
+336 silly audit report     {
+336 silly audit report       id: 1243379,
+336 silly audit report       url: 'https://github.com/advisories/GHSA-rj75-hqrm-r3gf',
+336 silly audit report       title: 'PostCSS: Quadratic complexity in flat selector parsing allows CPU exhaustion',
+336 silly audit report       severity: 'moderate',
+336 silly audit report       vulnerable_versions: '<6.1.5',
+336 silly audit report       cwe: [Array],
+336 silly audit report       cvss: [Object]
+336 silly audit report     }
+336 silly audit report   ],
+336 silly audit report   seroval: [
+336 silly audit report     {
+336 silly audit report       id: 1243609,
+336 silly audit report       url: 'https://github.com/advisories/GHSA-f86p-h4j2-7qgj',
+336 silly audit report       title: "Seroval: Code injection through a typed array's own constructor property",
+336 silly audit report       severity: 'moderate',
+336 silly audit report       vulnerable_versions: '>=1.6.0 <1.6.11',
+336 silly audit report       cwe: [Array],
+336 silly audit report       cvss: [Object]
+336 silly audit report     },
+336 silly audit report     {
+336 silly audit report       id: 1243611,
+336 silly audit report       url: 'https://github.com/advisories/GHSA-9wx9-5pv9-3349',
+336 silly audit report       title: 'Seroval: Script injection through RegExp sources in serialized output',
+336 silly audit report       severity: 'moderate',
+336 silly audit report       vulnerable_versions: '>=1.5.5 <1.6.10',
+336 silly audit report       cwe: [Array],
+336 silly audit report       cvss: [Object]
+336 silly audit report     }
+336 silly audit report   ],
+336 silly audit report   zod: [
+336 silly audit report     {
+336 silly audit report       id: 1243066,
+336 silly audit report       url: 'https://github.com/advisories/GHSA-mrhx-c7xc-m3w5',
+336 silly audit report       title: 'Zod can exhaust memory while validating oversized constrained collections',
+336 silly audit report       severity: 'high',
+336 silly audit report       vulnerable_versions: '<4.6.6',
+336 silly audit report       cwe: [Array],
+336 silly audit report       cvss: [Object]
+336 silly audit report     }
+336 silly audit report   ]
+336 silly audit report }
+337 silly packumentCache corgi:https://registry.npmjs.org/minimatch cache-miss
+338 silly packumentCache corgi:https://registry.npmjs.org/cross-spawn cache-miss
+339 silly packumentCache corgi:https://registry.npmjs.org/follow-redirects cache-miss
+340 silly packumentCache corgi:https://registry.npmjs.org/postcss cache-miss
+341 silly packumentCache corgi:https://registry.npmjs.org/postcss-selector-parser cache-miss
+342 silly packumentCache corgi:https://registry.npmjs.org/seroval cache-miss
+343 silly packumentCache corgi:https://registry.npmjs.org/zod cache-miss
+344 http fetch GET 200 https://registry.npmjs.org/@next/env/-/env-15.5.29.tgz 685ms (cache miss)
+345 http cache https://registry.npmjs.org/postcss 100ms (cache hit)
+346 silly packumentCache corgi:https://registry.npmjs.org/postcss set size:364653 disposed:false
+347 http cache https://registry.npmjs.org/seroval 115ms (cache hit)
+348 silly packumentCache corgi:https://registry.npmjs.org/seroval set size:125952 disposed:false
+349 http cache https://registry.npmjs.org/zod 124ms (cache hit)
+350 silly packumentCache corgi:https://registry.npmjs.org/zod set size:1153467 disposed:false
+351 http cache https://registry.npmjs.org/follow-redirects 167ms (cache hit)
+352 silly packumentCache corgi:https://registry.npmjs.org/follow-redirects set size:91464 disposed:false
+353 http fetch GET 200 https://registry.npmjs.org/semver/-/semver-7.8.6.tgz 839ms (cache miss)
+354 http fetch GET 200 https://registry.npmjs.org/postcss-selector-parser 232ms (cache miss)
+355 silly packumentCache corgi:https://registry.npmjs.org/postcss-selector-parser set size:undefined disposed:false
+356 http fetch GET 200 https://registry.npmjs.org/cross-spawn 247ms (cache miss)
+357 silly packumentCache corgi:https://registry.npmjs.org/cross-spawn set size:undefined disposed:false
+358 http fetch GET 200 https://registry.npmjs.org/minimatch 295ms (cache miss)
+359 silly packumentCache corgi:https://registry.npmjs.org/minimatch set size:undefined disposed:false
+360 silly packumentCache corgi:https://registry.npmjs.org/@typescript-eslint%2ftypescript-estree cache-miss
+361 http fetch GET 200 https://registry.npmjs.org/sharp/-/sharp-0.35.6.tgz 958ms (cache miss)
+362 http fetch GET 200 https://registry.npmjs.org/@next/eslint-plugin-next/-/eslint-plugin-next-15.5.29.tgz 1265ms (cache miss)
+363 http fetch GET 200 https://registry.npmjs.org/react-dom/-/react-dom-19.1.10.tgz 1283ms (cache miss)
+364 http fetch GET 200 https://registry.npmjs.org/eslint-config-next/-/eslint-config-next-15.5.29.tgz 2222ms (cache miss)
+365 http fetch GET 200 https://registry.npmjs.org/@swc/helpers/-/helpers-0.5.15.tgz 2893ms (cache miss)
+366 http fetch GET 200 https://registry.npmjs.org/@typescript-eslint%2ftypescript-estree 3418ms (cache miss)
+367 silly packumentCache corgi:https://registry.npmjs.org/@typescript-eslint%2ftypescript-estree set size:undefined disposed:false
+368 silly packumentCache corgi:https://registry.npmjs.org/eslint cache-miss
+369 http fetch GET 200 https://registry.npmjs.org/eslint 147ms (cache miss)
+370 silly packumentCache corgi:https://registry.npmjs.org/eslint set size:undefined disposed:false
+371 silly packumentCache corgi:https://registry.npmjs.org/axios cache-miss
+372 http cache https://registry.npmjs.org/axios 19ms (cache hit)
+373 silly packumentCache corgi:https://registry.npmjs.org/axios set size:312818 disposed:false
+374 silly packumentCache corgi:https://registry.npmjs.org/next cache-miss
+375 http cache https://registry.npmjs.org/next 132ms (cache hit)
+376 silly packumentCache corgi:https://registry.npmjs.org/next set size:25832446 disposed:false
+377 silly packumentCache corgi:https://registry.npmjs.org/postcss-nested cache-miss
+378 silly packumentCache corgi:https://registry.npmjs.org/tailwindcss cache-miss
+379 http fetch GET 200 https://registry.npmjs.org/postcss-nested 72ms (cache miss)
+380 silly packumentCache corgi:https://registry.npmjs.org/postcss-nested set size:undefined disposed:false
+381 http fetch GET 200 https://registry.npmjs.org/tailwindcss 1540ms (cache miss)
+382 silly packumentCache corgi:https://registry.npmjs.org/tailwindcss set size:undefined disposed:false
+383 silly packumentCache corgi:https://registry.npmjs.org/seroval-plugins cache-miss
+384 silly packumentCache corgi:https://registry.npmjs.org/solid-js cache-miss
+385 http cache https://registry.npmjs.org/seroval-plugins 64ms (cache hit)
+386 silly packumentCache corgi:https://registry.npmjs.org/seroval-plugins set size:46159 disposed:false
+387 http cache https://registry.npmjs.org/solid-js 75ms (cache hit)
+388 silly packumentCache corgi:https://registry.npmjs.org/solid-js set size:751066 disposed:false
+389 silly packumentCache corgi:https://registry.npmjs.org/@typescript-eslint%2fparser cache-miss
+390 silly packumentCache corgi:https://registry.npmjs.org/@typescript-eslint%2ftype-utils cache-miss
+391 silly packumentCache corgi:https://registry.npmjs.org/@typescript-eslint%2futils cache-miss
+392 http fetch GET 200 https://registry.npmjs.org/@typescript-eslint%2ftype-utils 1329ms (cache miss)
+393 silly packumentCache corgi:https://registry.npmjs.org/@typescript-eslint%2ftype-utils set size:undefined disposed:false
+394 http fetch GET 200 https://registry.npmjs.org/@typescript-eslint%2futils 67245ms (cache miss)
+395 silly packumentCache corgi:https://registry.npmjs.org/@typescript-eslint%2futils set size:undefined disposed:false
+396 http fetch GET 200 https://registry.npmjs.org/@typescript-eslint%2fparser 81560ms (cache miss)
+397 silly packumentCache corgi:https://registry.npmjs.org/@typescript-eslint%2fparser set size:undefined disposed:false

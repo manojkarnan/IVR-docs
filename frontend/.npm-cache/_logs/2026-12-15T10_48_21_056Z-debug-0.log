@@ -1,0 +1,368 @@
+0 verbose cli C:\Program Files\nodejs\node.exe C:\Program Files\nodejs\node_modules\npm\bin\npm-cli.js
+1 info using npm@11.17.0
+2 info using node@v24.19.0
+3 silly config load:file:C:\Program Files\nodejs\node_modules\npm\npmrc
+4 silly config load:file:C:\Users\User\Desktop\deshbroad\frontend\.npmrc
+5 silly config load:file:C:\Users\User\.npmrc
+6 silly config load:file:C:\Users\User\AppData\Roaming\npm\etc\npmrc
+7 verbose title npm install next@15.5.29 react@19.1.10 react-dom@19.1.10 eslint-config-next@15.5.29
+8 verbose argv "install" "next@15.5.29" "react@19.1.10" "react-dom@19.1.10" "eslint-config-next@15.5.29" "--cache" ".npm-cache" "--no-audit" "--no-fund" "--ignore-scripts" "--loglevel" "verbose"
+9 verbose logfile logs-max:10 dir:C:\Users\User\Desktop\deshbroad\frontend\.npm-cache\_logs\2026-12-15T10_48_21_056Z-
+10 verbose logfile C:\Users\User\Desktop\deshbroad\frontend\.npm-cache\_logs\2026-12-15T10_48_21_056Z-debug-0.log
+11 silly logfile done cleaning log files
+12 silly packumentCache heap:2348810240 maxSize:587202560 maxEntrySize:293601280
+13 silly idealTree buildDeps
+14 silly fetch manifest next@15.5.29
+15 silly packumentCache full:https://registry.npmjs.org/next cache-miss
+16 verbose shrinkwrap failed to load node_modules/.package-lock.json out of date, updated: node_modules
+17 http cache https://registry.npmjs.org/next 285ms (cache hit)
+18 silly packumentCache full:https://registry.npmjs.org/next set size:31706040 disposed:false
+19 silly fetch manifest @opentelemetry/api@^1.1.0
+20 silly packumentCache full:https://registry.npmjs.org/@opentelemetry%2fapi cache-miss
+21 http cache https://registry.npmjs.org/@opentelemetry%2fapi 2059ms (cache hit)
+22 silly packumentCache full:https://registry.npmjs.org/@opentelemetry%2fapi set size:283794 disposed:false
+23 silly fetch manifest @playwright/test@^1.51.1
+24 silly packumentCache full:https://registry.npmjs.org/@playwright%2ftest cache-miss
+25 http cache https://registry.npmjs.org/@playwright%2ftest 73ms (cache hit)
+26 silly packumentCache full:https://registry.npmjs.org/@playwright%2ftest set size:9868260 disposed:false
+27 silly fetch manifest babel-plugin-react-compiler@*
+28 silly packumentCache full:https://registry.npmjs.org/babel-plugin-react-compiler cache-miss
+29 http cache https://registry.npmjs.org/babel-plugin-react-compiler 23ms (cache hit)
+30 silly packumentCache full:https://registry.npmjs.org/babel-plugin-react-compiler set size:1356999 disposed:false
+31 silly fetch manifest react@19.1.10
+32 silly packumentCache full:https://registry.npmjs.org/react cache-miss
+33 http cache https://registry.npmjs.org/react 45ms (cache hit)
+34 silly packumentCache full:https://registry.npmjs.org/react set size:7213955 disposed:false
+35 silly fetch manifest react-dom@19.1.10
+36 silly packumentCache full:https://registry.npmjs.org/react-dom cache-miss
+37 http cache https://registry.npmjs.org/react-dom 73ms (cache hit)
+38 silly packumentCache full:https://registry.npmjs.org/react-dom set size:9768144 disposed:false
+39 silly fetch manifest sass@^1.3.0
+40 silly packumentCache full:https://registry.npmjs.org/sass cache-miss
+41 http cache https://registry.npmjs.org/sass 27ms (cache hit)
+42 silly packumentCache full:https://registry.npmjs.org/sass set size:777188 disposed:false
+43 silly fetch manifest eslint-config-next@15.5.29
+44 silly packumentCache full:https://registry.npmjs.org/eslint-config-next cache-miss
+45 http cache https://registry.npmjs.org/eslint-config-next 64ms (cache hit)
+46 silly packumentCache full:https://registry.npmjs.org/eslint-config-next set size:7665295 disposed:false
+47 silly fetch manifest eslint@^9.17.0
+48 silly packumentCache full:https://registry.npmjs.org/eslint cache-miss
+49 http cache https://registry.npmjs.org/eslint 103ms (cache hit)
+50 silly packumentCache full:https://registry.npmjs.org/eslint set size:2129894 disposed:false
+51 silly fetch manifest jiti@*
+52 silly packumentCache full:https://registry.npmjs.org/jiti cache-miss
+53 http cache https://registry.npmjs.org/jiti 34ms (cache hit)
+54 silly packumentCache full:https://registry.npmjs.org/jiti set size:387989 disposed:false
+55 silly fetch manifest typescript@^5.7.2
+56 silly packumentCache full:https://registry.npmjs.org/typescript cache-miss
+57 http cache https://registry.npmjs.org/typescript 106ms (cache hit)
+58 silly packumentCache full:https://registry.npmjs.org/typescript set size:16064003 disposed:false
+59 silly placeDep ROOT eslint-config-next@15.5.29 REPLACE for: leadflow-frontend@0.1.0 want: 15.5.29
+60 silly placeDep ROOT next@15.5.29 REPLACE for: leadflow-frontend@0.1.0 want: 15.5.29
+61 silly placeDep ROOT react@19.1.10 REPLACE for: leadflow-frontend@0.1.0 want: 19.1.10
+62 silly placeDep ROOT react-dom@19.1.10 REPLACE for: leadflow-frontend@0.1.0 want: 19.1.10
+63 silly fetch manifest @next/eslint-plugin-next@15.5.29
+64 silly packumentCache full:https://registry.npmjs.org/@next%2feslint-plugin-next cache-miss
+65 silly fetch manifest @next/env@15.5.29
+66 silly packumentCache full:https://registry.npmjs.org/@next%2fenv cache-miss
+67 silly fetch manifest @swc/helpers@0.5.15
+68 silly packumentCache full:https://registry.npmjs.org/@swc%2fhelpers cache-miss
+69 silly fetch manifest sharp@^0.34.3 || ^0.35.5
+70 silly packumentCache full:https://registry.npmjs.org/sharp cache-miss
+71 silly fetch manifest @next/swc-darwin-x64@15.5.29
+72 silly packumentCache full:https://registry.npmjs.org/@next%2fswc-darwin-x64 cache-miss
+73 silly fetch manifest @next/swc-darwin-arm64@15.5.29
+74 silly packumentCache full:https://registry.npmjs.org/@next%2fswc-darwin-arm64 cache-miss
+75 silly fetch manifest @next/swc-linux-x64-gnu@15.5.29
+76 silly packumentCache full:https://registry.npmjs.org/@next%2fswc-linux-x64-gnu cache-miss
+77 http cache https://registry.npmjs.org/@next%2fenv 99ms (cache hit)
+78 silly packumentCache full:https://registry.npmjs.org/@next%2fenv set size:8032964 disposed:false
+79 silly fetch manifest @next/swc-linux-x64-musl@15.5.29
+80 silly packumentCache full:https://registry.npmjs.org/@next%2fswc-linux-x64-musl cache-miss
+81 http cache https://registry.npmjs.org/@swc%2fhelpers 251ms (cache hit)
+82 silly packumentCache full:https://registry.npmjs.org/@swc%2fhelpers set size:799747 disposed:false
+83 silly fetch manifest @next/swc-win32-x64-msvc@15.5.29
+84 silly packumentCache full:https://registry.npmjs.org/@next%2fswc-win32-x64-msvc cache-miss
+85 http cache https://registry.npmjs.org/@next%2feslint-plugin-next 297ms (cache hit)
+86 silly packumentCache full:https://registry.npmjs.org/@next%2feslint-plugin-next set size:7528554 disposed:false
+87 silly fetch manifest @next/swc-linux-arm64-gnu@15.5.29
+88 silly packumentCache full:https://registry.npmjs.org/@next%2fswc-linux-arm64-gnu cache-miss
+89 http cache https://registry.npmjs.org/sharp 377ms (cache hit)
+90 silly packumentCache full:https://registry.npmjs.org/sharp set size:1270786 disposed:false
+91 silly fetch manifest @next/swc-linux-arm64-musl@15.5.29
+92 silly packumentCache full:https://registry.npmjs.org/@next%2fswc-linux-arm64-musl cache-miss
+93 http cache https://registry.npmjs.org/@next%2fswc-linux-x64-gnu 415ms (cache hit)
+94 silly packumentCache full:https://registry.npmjs.org/@next%2fswc-linux-x64-gnu set size:5977720 disposed:false
+95 silly fetch manifest @next/swc-win32-arm64-msvc@15.5.29
+96 silly packumentCache full:https://registry.npmjs.org/@next%2fswc-win32-arm64-msvc cache-miss
+97 http cache https://registry.npmjs.org/@next%2fswc-darwin-x64 486ms (cache hit)
+98 silly packumentCache full:https://registry.npmjs.org/@next%2fswc-darwin-x64 set size:5856447 disposed:false
+99 silly fetch manifest scheduler@^0.26.0
+100 silly packumentCache full:https://registry.npmjs.org/scheduler cache-miss
+101 http cache https://registry.npmjs.org/@next%2fswc-darwin-arm64 572ms (cache hit)
+102 silly packumentCache full:https://registry.npmjs.org/@next%2fswc-darwin-arm64 set size:5920024 disposed:false
+103 http cache https://registry.npmjs.org/@next%2fswc-win32-x64-msvc 469ms (cache hit)
+104 silly packumentCache full:https://registry.npmjs.org/@next%2fswc-win32-x64-msvc set size:5946875 disposed:false
+105 http cache https://registry.npmjs.org/@next%2fswc-linux-x64-musl 570ms (cache hit)
+106 silly packumentCache full:https://registry.npmjs.org/@next%2fswc-linux-x64-musl set size:5733880 disposed:false
+107 http cache https://registry.npmjs.org/@next%2fswc-linux-arm64-gnu 503ms (cache hit)
+108 silly packumentCache full:https://registry.npmjs.org/@next%2fswc-linux-arm64-gnu set size:5785109 disposed:false
+109 http cache https://registry.npmjs.org/@next%2fswc-linux-arm64-musl 536ms (cache hit)
+110 silly packumentCache full:https://registry.npmjs.org/@next%2fswc-linux-arm64-musl set size:5806008 disposed:false
+111 http cache https://registry.npmjs.org/@next%2fswc-win32-arm64-msvc 579ms (cache hit)
+112 silly packumentCache full:https://registry.npmjs.org/@next%2fswc-win32-arm64-msvc set size:5765036 disposed:false
+113 http cache https://registry.npmjs.org/scheduler 577ms (cache hit)
+114 silly packumentCache full:https://registry.npmjs.org/scheduler set size:5946290 disposed:false
+115 silly placeDep ROOT @next/eslint-plugin-next@15.5.29 OK for: eslint-config-next@15.5.29 want: 15.5.29
+116 silly fetch manifest fast-glob@3.3.1
+117 silly packumentCache full:https://registry.npmjs.org/fast-glob cache-miss
+118 http cache https://registry.npmjs.org/fast-glob 18ms (cache hit)
+119 silly packumentCache full:https://registry.npmjs.org/fast-glob set size:220556 disposed:false
+120 silly placeDep ROOT fast-glob@3.3.1 OK for: @next/eslint-plugin-next@15.5.29 want: 3.3.1
+121 silly fetch manifest glob-parent@^5.1.2
+122 silly packumentCache full:https://registry.npmjs.org/glob-parent cache-miss
+123 http cache https://registry.npmjs.org/glob-parent 19ms (cache hit)
+124 silly packumentCache full:https://registry.npmjs.org/glob-parent set size:43931 disposed:false
+125 silly placeDep node_modules/fast-glob glob-parent@5.1.2 OK for: fast-glob@3.3.1 want: ^5.1.2
+126 silly placeDep ROOT @next/env@15.5.29 OK for: next@15.5.29 want: 15.5.29
+127 silly placeDep ROOT @next/swc-darwin-arm64@15.5.29 OK for: next@15.5.29 want: 15.5.29
+128 silly placeDep ROOT @next/swc-darwin-x64@15.5.29 OK for: next@15.5.29 want: 15.5.29
+129 silly placeDep ROOT @next/swc-linux-arm64-gnu@15.5.29 OK for: next@15.5.29 want: 15.5.29
+130 silly placeDep ROOT @next/swc-linux-arm64-musl@15.5.29 OK for: next@15.5.29 want: 15.5.29
+131 silly placeDep ROOT @next/swc-linux-x64-gnu@15.5.29 OK for: next@15.5.29 want: 15.5.29
+132 silly placeDep ROOT @next/swc-linux-x64-musl@15.5.29 OK for: next@15.5.29 want: 15.5.29
+133 silly placeDep ROOT @next/swc-win32-arm64-msvc@15.5.29 OK for: next@15.5.29 want: 15.5.29
+134 silly placeDep ROOT @next/swc-win32-x64-msvc@15.5.29 OK for: next@15.5.29 want: 15.5.29
+135 silly placeDep node_modules/next @swc/helpers@0.5.15 OK for: next@15.5.29 want: 0.5.15
+136 silly placeDep ROOT sharp@0.35.6 OK for: next@15.5.29 want: ^0.34.3 || ^0.35.5
+137 silly fetch manifest semver@^7.8.6
+138 silly packumentCache full:https://registry.npmjs.org/semver cache-miss
+139 silly fetch manifest @img/colour@^1.1.0
+140 silly packumentCache full:https://registry.npmjs.org/@img%2fcolour cache-miss
+141 silly fetch manifest detect-libc@^2.1.2
+142 silly packumentCache full:https://registry.npmjs.org/detect-libc cache-miss
+143 silly fetch manifest @img/sharp-linux-arm@0.35.6
+144 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-linux-arm cache-miss
+145 silly fetch manifest @img/sharp-linux-x64@0.35.6
+146 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-linux-x64 cache-miss
+147 silly fetch manifest @img/sharp-win32-x64@0.35.6
+148 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-win32-x64 cache-miss
+149 silly fetch manifest @img/sharp-darwin-x64@0.35.6
+150 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-darwin-x64 cache-miss
+151 http cache https://registry.npmjs.org/detect-libc 33ms (cache hit)
+152 silly packumentCache full:https://registry.npmjs.org/detect-libc set size:47861 disposed:false
+153 silly fetch manifest @img/sharp-win32-ia32@0.35.6
+154 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-win32-ia32 cache-miss
+155 http cache https://registry.npmjs.org/semver 51ms (cache hit)
+156 silly packumentCache full:https://registry.npmjs.org/semver set size:227320 disposed:false
+157 silly fetch manifest @img/sharp-linux-arm64@0.35.6
+158 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-linux-arm64 cache-miss
+159 http cache https://registry.npmjs.org/@img%2fsharp-linux-arm 62ms (cache hit)
+160 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-linux-arm set size:118346 disposed:false
+161 silly fetch manifest @img/sharp-linux-ppc64@0.35.6
+162 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-linux-ppc64 cache-miss
+163 http cache https://registry.npmjs.org/@img%2fcolour 74ms (cache hit)
+164 silly packumentCache full:https://registry.npmjs.org/@img%2fcolour set size:9701 disposed:false
+165 silly fetch manifest @img/sharp-linux-s390x@0.35.6
+166 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-linux-s390x cache-miss
+167 http cache https://registry.npmjs.org/@img%2fsharp-darwin-x64 70ms (cache hit)
+168 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-darwin-x64 set size:119728 disposed:false
+169 silly fetch manifest @img/sharp-win32-arm64@0.35.6
+170 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-win32-arm64 cache-miss
+171 http cache https://registry.npmjs.org/@img%2fsharp-win32-x64 76ms (cache hit)
+172 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-win32-x64 set size:118644 disposed:false
+173 silly fetch manifest @img/sharp-darwin-arm64@0.35.6
+174 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-darwin-arm64 cache-miss
+175 http cache https://registry.npmjs.org/@img%2fsharp-linux-x64 86ms (cache hit)
+176 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-linux-x64 set size:117788 disposed:false
+177 silly fetch manifest @img/sharp-linux-riscv64@0.35.6
+178 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-linux-riscv64 cache-miss
+179 http cache https://registry.npmjs.org/@img%2fsharp-win32-ia32 84ms (cache hit)
+180 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-win32-ia32 set size:119748 disposed:false
+181 silly fetch manifest @img/sharp-linuxmusl-x64@0.35.6
+182 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-linuxmusl-x64 cache-miss
+183 http cache https://registry.npmjs.org/@img%2fsharp-linux-arm64 75ms (cache hit)
+184 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-linux-arm64 set size:119299 disposed:false
+185 silly fetch manifest @img/sharp-freebsd-wasm32@0.35.6
+186 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-freebsd-wasm32 cache-miss
+187 http cache https://registry.npmjs.org/@img%2fsharp-linux-ppc64 70ms (cache hit)
+188 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-linux-ppc64 set size:83876 disposed:false
+189 silly fetch manifest @img/sharp-linuxmusl-arm64@0.35.6
+190 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-linuxmusl-arm64 cache-miss
+191 http cache https://registry.npmjs.org/@img%2fsharp-win32-arm64 66ms (cache hit)
+192 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-win32-arm64 set size:78754 disposed:false
+193 silly fetch manifest @img/sharp-libvips-linux-arm@1.3.5
+194 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-libvips-linux-arm cache-miss
+195 http cache https://registry.npmjs.org/@img%2fsharp-linux-s390x 81ms (cache hit)
+196 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-linux-s390x set size:117141 disposed:false
+197 silly fetch manifest @img/sharp-libvips-linux-x64@1.3.5
+198 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-libvips-linux-x64 cache-miss
+199 http cache https://registry.npmjs.org/@img%2fsharp-linux-riscv64 65ms (cache hit)
+200 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-linux-riscv64 set size:61574 disposed:false
+201 silly fetch manifest @img/sharp-libvips-darwin-x64@1.3.5
+202 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-libvips-darwin-x64 cache-miss
+203 http cache https://registry.npmjs.org/@img%2fsharp-darwin-arm64 76ms (cache hit)
+204 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-darwin-arm64 set size:121284 disposed:false
+205 silly fetch manifest @img/sharp-libvips-linux-arm64@1.3.5
+206 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-libvips-linux-arm64 cache-miss
+207 http cache https://registry.npmjs.org/@img%2fsharp-linuxmusl-x64 66ms (cache hit)
+208 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-linuxmusl-x64 set size:119600 disposed:false
+209 silly fetch manifest @img/sharp-libvips-linux-ppc64@1.3.5
+210 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-libvips-linux-ppc64 cache-miss
+211 http cache https://registry.npmjs.org/@img%2fsharp-freebsd-wasm32 83ms (cache hit)
+212 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-freebsd-wasm32 set size:58878 disposed:false
+213 silly fetch manifest @img/sharp-libvips-linux-s390x@1.3.5
+214 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-libvips-linux-s390x cache-miss
+215 http cache https://registry.npmjs.org/@img%2fsharp-linuxmusl-arm64 86ms (cache hit)
+216 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-linuxmusl-arm64 set size:121114 disposed:false
+217 silly fetch manifest @img/sharp-libvips-darwin-arm64@1.3.5
+218 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-libvips-darwin-arm64 cache-miss
+219 http cache https://registry.npmjs.org/@img%2fsharp-libvips-linux-arm 91ms (cache hit)
+220 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-libvips-linux-arm set size:108881 disposed:false
+221 silly fetch manifest @img/sharp-webcontainers-wasm32@0.35.6
+222 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-webcontainers-wasm32 cache-miss
+223 http cache https://registry.npmjs.org/@img%2fsharp-libvips-linux-arm64 74ms (cache hit)
+224 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-libvips-linux-arm64 set size:104016 disposed:false
+225 silly fetch manifest @img/sharp-libvips-linux-riscv64@1.3.5
+226 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-libvips-linux-riscv64 cache-miss
+227 http cache https://registry.npmjs.org/@img%2fsharp-libvips-linux-x64 96ms (cache hit)
+228 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-libvips-linux-x64 set size:102590 disposed:false
+229 silly fetch manifest @img/sharp-libvips-linuxmusl-x64@1.3.5
+230 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-libvips-linuxmusl-x64 cache-miss
+231 http cache https://registry.npmjs.org/@img%2fsharp-libvips-darwin-x64 97ms (cache hit)
+232 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-libvips-darwin-x64 set size:98990 disposed:false
+233 silly fetch manifest @img/sharp-libvips-linuxmusl-arm64@1.3.5
+234 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-libvips-linuxmusl-arm64 cache-miss
+235 http cache https://registry.npmjs.org/@img%2fsharp-libvips-linux-ppc64 95ms (cache hit)
+236 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-libvips-linux-ppc64 set size:89039 disposed:false
+237 http cache https://registry.npmjs.org/@img%2fsharp-libvips-darwin-arm64 81ms (cache hit)
+238 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-libvips-darwin-arm64 set size:100090 disposed:false
+239 http cache https://registry.npmjs.org/@img%2fsharp-libvips-linux-s390x 93ms (cache hit)
+240 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-libvips-linux-s390x set size:97987 disposed:false
+241 http cache https://registry.npmjs.org/@img%2fsharp-libvips-linux-riscv64 75ms (cache hit)
+242 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-libvips-linux-riscv64 set size:75432 disposed:false
+243 http cache https://registry.npmjs.org/@img%2fsharp-webcontainers-wasm32 88ms (cache hit)
+244 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-webcontainers-wasm32 set size:58225 disposed:false
+245 http cache https://registry.npmjs.org/@img%2fsharp-libvips-linuxmusl-x64 80ms (cache hit)
+246 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-libvips-linuxmusl-x64 set size:100144 disposed:false
+247 http cache https://registry.npmjs.org/@img%2fsharp-libvips-linuxmusl-arm64 83ms (cache hit)
+248 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-libvips-linuxmusl-arm64 set size:103413 disposed:false
+249 silly placeDep ROOT scheduler@0.26.0 OK for: react-dom@19.1.10 want: ^0.26.0
+250 silly placeDep ROOT @img/colour@1.1.0 OK for: sharp@0.35.6 want: ^1.1.0
+251 silly placeDep ROOT @img/sharp-darwin-arm64@0.35.6 OK for: sharp@0.35.6 want: 0.35.6
+252 silly placeDep ROOT @img/sharp-darwin-x64@0.35.6 OK for: sharp@0.35.6 want: 0.35.6
+253 silly placeDep ROOT @img/sharp-freebsd-wasm32@0.35.6 OK for: sharp@0.35.6 want: 0.35.6
+254 silly placeDep ROOT @img/sharp-libvips-darwin-arm64@1.3.5 OK for: sharp@0.35.6 want: 1.3.5
+255 silly placeDep ROOT @img/sharp-libvips-darwin-x64@1.3.5 OK for: sharp@0.35.6 want: 1.3.5
+256 silly placeDep ROOT @img/sharp-libvips-linux-arm@1.3.5 OK for: sharp@0.35.6 want: 1.3.5
+257 silly placeDep ROOT @img/sharp-libvips-linux-arm64@1.3.5 OK for: sharp@0.35.6 want: 1.3.5
+258 silly placeDep ROOT @img/sharp-libvips-linux-ppc64@1.3.5 OK for: sharp@0.35.6 want: 1.3.5
+259 silly placeDep ROOT @img/sharp-libvips-linux-riscv64@1.3.5 OK for: sharp@0.35.6 want: 1.3.5
+260 silly placeDep ROOT @img/sharp-libvips-linux-s390x@1.3.5 OK for: sharp@0.35.6 want: 1.3.5
+261 silly placeDep ROOT @img/sharp-libvips-linux-x64@1.3.5 OK for: sharp@0.35.6 want: 1.3.5
+262 silly placeDep ROOT @img/sharp-libvips-linuxmusl-arm64@1.3.5 OK for: sharp@0.35.6 want: 1.3.5
+263 silly placeDep ROOT @img/sharp-libvips-linuxmusl-x64@1.3.5 OK for: sharp@0.35.6 want: 1.3.5
+264 silly placeDep ROOT @img/sharp-linux-arm@0.35.6 OK for: sharp@0.35.6 want: 0.35.6
+265 silly placeDep ROOT @img/sharp-linux-arm64@0.35.6 OK for: sharp@0.35.6 want: 0.35.6
+266 silly placeDep ROOT @img/sharp-linux-ppc64@0.35.6 OK for: sharp@0.35.6 want: 0.35.6
+267 silly placeDep ROOT @img/sharp-linux-riscv64@0.35.6 OK for: sharp@0.35.6 want: 0.35.6
+268 silly placeDep ROOT @img/sharp-linux-s390x@0.35.6 OK for: sharp@0.35.6 want: 0.35.6
+269 silly placeDep ROOT @img/sharp-linux-x64@0.35.6 OK for: sharp@0.35.6 want: 0.35.6
+270 silly placeDep ROOT @img/sharp-linuxmusl-arm64@0.35.6 OK for: sharp@0.35.6 want: 0.35.6
+271 silly placeDep ROOT @img/sharp-linuxmusl-x64@0.35.6 OK for: sharp@0.35.6 want: 0.35.6
+272 silly placeDep ROOT @img/sharp-webcontainers-wasm32@0.35.6 OK for: sharp@0.35.6 want: 0.35.6
+273 silly placeDep ROOT @img/sharp-win32-arm64@0.35.6 OK for: sharp@0.35.6 want: 0.35.6
+274 silly placeDep ROOT @img/sharp-win32-ia32@0.35.6 OK for: sharp@0.35.6 want: 0.35.6
+275 silly placeDep ROOT @img/sharp-win32-x64@0.35.6 OK for: sharp@0.35.6 want: 0.35.6
+276 silly placeDep ROOT detect-libc@2.1.2 OK for: sharp@0.35.6 want: ^2.1.2
+277 silly placeDep ROOT semver@7.8.6 REPLACE for: sharp@0.35.6 want: ^7.8.6
+278 silly fetch manifest @img/sharp-wasm32@0.35.6
+279 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-wasm32 cache-miss
+280 silly fetch manifest @img/sharp-wasm32@0.35.6
+281 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-wasm32 cache-miss
+282 http cache https://registry.npmjs.org/@img%2fsharp-wasm32 21ms (cache hit)
+283 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-wasm32 set size:114452 disposed:false
+284 http cache https://registry.npmjs.org/@img%2fsharp-wasm32 25ms (cache hit)
+285 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-wasm32 set size:114452 disposed:false
+286 silly packumentCache full:https://registry.npmjs.org/@img%2fsharp-wasm32 dispose
+287 silly placeDep ROOT @img/sharp-wasm32@0.35.6 OK for: @img/sharp-freebsd-wasm32@0.35.6 want: 0.35.6
+288 silly reify mark retired [ 'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\next' ]
+289 silly reify mark retired [
+289 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\@img\\sharp-win32-x64'
+289 silly reify ]
+290 silly reify mark retired [
+290 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\eslint-config-next'
+290 silly reify ]
+291 silly reify mark retired [
+291 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\react'
+291 silly reify ]
+292 silly reify mark retired [
+292 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\react-dom'
+292 silly reify ]
+293 silly reify mark retired [
+293 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\scheduler'
+293 silly reify ]
+294 silly reify mark retired [
+294 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\semver',
+294 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\.bin\\semver',
+294 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\.bin\\semver.cmd',
+294 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\.bin\\semver.ps1'
+294 silly reify ]
+295 silly reify mark retired [
+295 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\sharp'
+295 silly reify ]
+296 silly reify mark retired [
+296 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\@img\\colour'
+296 silly reify ]
+297 silly reify mark retired [
+297 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\@next\\swc-win32-x64-msvc'
+297 silly reify ]
+298 silly reify mark retired [
+298 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\@next\\env'
+298 silly reify ]
+299 silly reify mark retired [
+299 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\@next\\eslint-plugin-next'
+299 silly reify ]
+300 silly reify moves {
+300 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\next': 'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\.next-o5fJjNSU',
+300 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\@img\\sharp-win32-x64': 'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\@img\\.sharp-win32-x64-u3qeuQRN',
+300 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\eslint-config-next': 'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\.eslint-config-next-qjHcCTXj',
+300 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\react': 'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\.react-DvpPKjqT',
+300 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\react-dom': 'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\.react-dom-c2XCzAs6',
+300 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\scheduler': 'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\.scheduler-tKYZ0lof',
+300 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\semver': 'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\.semver-x0tzTWN3',
+300 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\.bin\\semver': 'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\.bin\\.semver-TLu3FSSB',
+300 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\.bin\\semver.cmd': 'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\.bin\\.semver.cmd-1PCHsLYV',
+300 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\.bin\\semver.ps1': 'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\.bin\\.semver.ps1-BgzBojBL',
+300 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\sharp': 'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\.sharp-O5ZyyGI6',
+300 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\@img\\colour': 'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\@img\\.colour-UiTmBdKc',
+300 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\@next\\swc-win32-x64-msvc': 'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\@next\\.swc-win32-x64-msvc-Q0DUKBcA',
+300 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\@next\\env': 'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\@next\\.env-G15oG4ew',
+300 silly reify   'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\@next\\eslint-plugin-next': 'C:\\Users\\User\\Desktop\\deshbroad\\frontend\\node_modules\\@next\\.eslint-plugin-next-YSfsvtB3'
+300 silly reify }
+301 verbose stack Error: EBUSY: resource busy or locked, copyfile 'C:\Users\User\Desktop\deshbroad\frontend\node_modules\@next\swc-win32-x64-msvc\next-swc.win32-x64-msvc.node' -> 'C:\Users\User\Desktop\deshbroad\frontend\node_modules\@next\.swc-win32-x64-msvc-Q0DUKBcA\next-swc.win32-x64-msvc.node'
+301 verbose stack     at async Object.copyFile (node:internal/fs/promises:679:10)
+301 verbose stack     at async moveFile (C:\Program Files\nodejs\node_modules\npm\node_modules\@npmcli\fs\lib\move-file.js:42:9)
+301 verbose stack     at async Promise.all (index 0)
+301 verbose stack     at async moveFile (C:\Program Files\nodejs\node_modules\npm\node_modules\@npmcli\fs\lib\move-file.js:36:9)
+301 verbose stack     at async Promise.allSettled (index 12)
+301 verbose stack     at async #reifyPackages (C:\Program Files\nodejs\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:322:11)
+301 verbose stack     at async Arborist.reify (C:\Program Files\nodejs\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:128:5)
+301 verbose stack     at async Install.exec (C:\Program Files\nodejs\node_modules\npm\lib\commands\install.js:158:5)
+301 verbose stack     at async Npm.exec (C:\Program Files\nodejs\node_modules\npm\lib\npm.js:193:9)
+301 verbose stack     at async module.exports (C:\Program Files\nodejs\node_modules\npm\lib\cli\entry.js:67:5)
+302 error code EBUSY
+303 error syscall copyfile
+304 error path C:\Users\User\Desktop\deshbroad\frontend\node_modules\@next\swc-win32-x64-msvc\next-swc.win32-x64-msvc.node
+305 error dest C:\Users\User\Desktop\deshbroad\frontend\node_modules\@next\.swc-win32-x64-msvc-Q0DUKBcA\next-swc.win32-x64-msvc.node
+306 error errno -4082
+307 error EBUSY: resource busy or locked, copyfile 'C:\Users\User\Desktop\deshbroad\frontend\node_modules\@next\swc-win32-x64-msvc\next-swc.win32-x64-msvc.node' -> 'C:\Users\User\Desktop\deshbroad\frontend\node_modules\@next\.swc-win32-x64-msvc-Q0DUKBcA\next-swc.win32-x64-msvc.node'
+308 silly unfinished npm timer reify 1797331703732
+309 silly unfinished npm timer reify:retireShallow 1797331711884
+310 verbose cwd C:\Users\User\Desktop\deshbroad\frontend
+311 verbose os Windows_NT 10.0.22621
+312 verbose node v24.19.0
+313 verbose npm  v11.17.0
+314 verbose exit -4082
+315 verbose code -4082
+316 error A complete log of this run can be found in: C:\Users\User\Desktop\deshbroad\frontend\.npm-cache\_logs\2026-12-15T10_48_21_056Z-debug-0.log

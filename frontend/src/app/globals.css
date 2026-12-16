@@ -1,0 +1,279 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Modern Minimal Light Canvas & Surfaces */
+    --background: 210 40% 98%;       /* #f8fafc */
+    --foreground: 222 47% 11%;       /* #0f172a */
+
+    --card: 0 0% 100%;               /* #ffffff */
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    /* Primary: Deep Slate (#0f172a) */
+    --primary: 222 47% 11%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary / Alt Surface (#f9fafb) */
+    --secondary: 210 20% 98%;
+    --secondary-foreground: 217 19% 27%; /* #374151 */
+
+    /* Muted (#f3f4f6) */
+    --muted: 220 14% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    /* Accent (#f3f4f6) */
+    --accent: 220 14% 96%;
+    --accent-foreground: 222 47% 11%;
+
+    /* Destructive */
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Hairline Border (#e5e7eb) */
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 222 47% 11%;
+
+    --radius: 0.625rem;
+
+    /* Sidebar */
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 217 19% 27%;
+    --sidebar-primary: 222 47% 11%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 14% 96%;
+    --sidebar-accent-foreground: 217 19% 27%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 222 47% 11%;
+  }
+
+  .dark {
+    --background: 0 0% 2%;
+    --foreground: 0 0% 96%;
+    --card: 0 0% 6%;
+    --card-foreground: 0 0% 96%;
+    --popover: 0 0% 6%;
+    --popover-foreground: 0 0% 96%;
+    --primary: 0 0% 100%;
+    --primary-foreground: 0 0% 4%;
+    --secondary: 0 0% 10%;
+    --secondary-foreground: 0 0% 96%;
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 60%;
+    --accent: 0 0% 12%;
+    --accent-foreground: 0 0% 96%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 96%;
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
+    --ring: 0 0% 80%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    background-color: #f8fafc;
+    color: #111827;
+    @apply antialiased selection:bg-[#0f172a] selection:text-white;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.5;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    text-rendering: optimizeLegibility;
+  }
+
+  table tbody tr {
+    contain: layout style;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.025em;
+    color: #0f172a;
+    @apply font-semibold;
+  }
+}
+
+@layer utilities {
+  .font-mono-tech {
+    font-family: 'Space Mono', monospace;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.14s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform, opacity;
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 4px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  /* Custom scrollbar */
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    @apply bg-slate-300/80 hover:bg-slate-400 rounded-full transition-colors duration-100;
+  }
+
+  /* Crisp GPU-composited Top Bar (no expensive per-frame blur repaints at 480Hz) */
+  .glass-header {
+    background: rgba(255, 255, 255, 0.96);
+    transform: translateZ(0);
+    contain: layout style;
+  }
+
+  .glass-card {
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid #e5e7eb;
+    transform: translateZ(0);
+    contain: layout style;
+  }
+
+  /* Modern Minimal Surface Card (Matched to Payroll .card) */
+  .saas-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.03);
+    contain: layout style;
+    transition: box-shadow 0.15s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Payroll-matched Topbar */
+  .crm-topbar {
+    background: rgba(255, 255, 255, 0.86);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  /* Payroll-matched Stat Card */
+  .crm-stat-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.03);
+    transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .crm-stat-card:hover {
+    transform: translate3d(0, -2px, 0);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  }
+
+  /* Payroll-matched Form Inputs & Selects */
+  .crm-input,
+  .crm-select {
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    color: #111827;
+    font-size: 0.85rem;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .crm-input:focus,
+  .crm-select:focus {
+    border-color: #0f172a;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.08);
+  }
+
+  /* Payroll-matched Table Wrapper */
+  .crm-table-wrap {
+    overflow-x: auto;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    background: #ffffff;
+  }
+
+  table:not(#transaction-register-card table) th,
+  table:not(#transaction-register-card table) td,
+  table:not(#transaction-register-card table) tr {
+    border: none !important;
+  }
+
+  /* Keep dark login underline inputs transparent/dark even when Chrome/Edge autofills credentials */
+  .login-dark-input {
+    color-scheme: dark;
+  }
+
+  .login-dark-input:-webkit-autofill,
+  .login-dark-input:-webkit-autofill:hover,
+  .login-dark-input:-webkit-autofill:focus,
+  .login-dark-input:-webkit-autofill:active,
+  .login-dark-input:autofill {
+    -webkit-text-fill-color: #ffffff !important;
+    color: #ffffff !important;
+    caret-color: #ffffff !important;
+    -webkit-box-shadow: 0 0 0 1000px #080808 inset !important;
+    box-shadow: 0 0 0 1000px #080808 inset !important;
+    background-color: transparent !important;
+    background-clip: content-box !important;
+    transition: background-color 999999s ease-in-out 0s, color 999999s ease-in-out 0s;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .printable-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+}
+
+/* Sonner toast close button neatly positioned inside the right side of the box */
+[data-sonner-toast] {
+  padding-right: 36px !important;
+}
+
+[data-sonner-toast] [data-close-button] {
+  left: auto !important;
+  right: 10px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  border: none !important;
+  background: transparent !important;
+  color: #64748b !important;
+  width: 24px !important;
+  height: 24px !important;
+  border-radius: 6px !important;
+}
+
+[data-sonner-toast] [data-close-button]:hover {
+  background: #f3f4f6 !important;
+  color: #0f172a !important;
+}

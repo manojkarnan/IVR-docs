@@ -1,0 +1,32 @@
+# Environment & secrets
+.env
+.env.*
+backend/.env
+backend/.env.*
+!*.env.example
+!.env.example
+!backend/.env.example
+
+# Private keys (keep public AWS CA bundle global-bundle.pem tracked)
+*.key
+*.p12
+*.pfx
+
+# Local SQLite databases & backups
+*.db
+*.db-shm
+*.db-wal
+security-backups/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Node / Next.js
+node_modules/
+frontend/.next/
+frontend/out/
+npm-debug.log*
