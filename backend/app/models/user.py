@@ -9,7 +9,9 @@ from app.db.base import Base
 
 class UserRole(str, enum.Enum):
     admin = "admin"
+    manager = "manager"
     user = "user"
+    viewer = "viewer"
 
 
 class User(Base):

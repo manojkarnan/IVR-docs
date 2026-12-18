@@ -38,6 +38,7 @@ def _check_rate_limit(identifier: str):
             raise HTTPException(
                 status_code=status.HTTP_429_TOO_MANY_REQUESTS,
                 detail=f"Too many failed login attempts. Account temporarily locked for security. Please try again after {LOCKOUT_MINUTES} minutes.",
+                headers={"Retry-After": str(LOCKOUT_MINUTES * 60)},
             )
 
 
