@@ -1,4 +1,5 @@
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Request, status
+from pydantic import ValidationError
 from sqlalchemy.orm import Session
 from app.core.dependencies import get_db, get_current_user
 from app.models.user import User
@@ -25,9 +26,54 @@ def register():
     )
 
 
-@router.post("/login", response_model=TokenResponse)
-def login(data: LoginRequest, db: Session = Depends(get_db)):
-    """Login and return access + refresh tokens."""
+@router.post(
+    "/login",
+    response_model=TokenResponse,
+    openapi_extra={
+        "requestBody": {
+            "required": True,
+            "content": {
+                "application/json": {
+                    "schema": LoginRequest.model_json_schema(),
+                },
+                "application/x-www-form-urlencoded": {
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "username": {"type": "string"},
+                            "password": {"type": "string", "format": "password"},
+                        },
+                        "required": ["username", "password"],
+                    }
+                },
+            },
+        }
+    },
+)
+async def login(request: Request, db: Session = Depends(get_db)):
+    """Login via JSON (frontend) or OAuth2 form-urlencoded (Swagger UI) and return tokens."""
+    content_type = (request.headers.get("content-type") or "").lower()
+    if "application/x-www-form-urlencoded" in content_type or "multipart/form-data" in content_type:
+        form = await request.form()
+        raw_payload = {
+            "email": form.get("username") or form.get("email"),
+            "password": form.get("password"),
+        }
+    else:
+        try:
+            raw_payload = await request.json()
+        except Exception:
+            raise HTTPException(
+                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                detail="Input should be a valid JSON object or form-urlencoded body",
+            )
+    try:
+        data = LoginRequest.model_validate(raw_payload)
+    except ValidationError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail=exc.errors(),
+        )
     return auth_service.login(db, data)
 
 
