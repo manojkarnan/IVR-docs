@@ -26,6 +26,8 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
           <input
             ref={ref}
             id={inputId}
+            aria-invalid={error ? "true" : undefined}
+            aria-describedby={error && inputId ? `${inputId}-error` : undefined}
             className={cn(
               "w-full h-9 rounded-lg border border-[#d1d5db] bg-white px-3 py-2 text-[13.5px] text-[#111827]",
               "placeholder:text-[#9ca3af]",
@@ -38,7 +40,11 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
             {...props}
           />
         </div>
-        {error && <p className="text-xs text-destructive">{error}</p>}
+        {error && (
+          <p id={inputId ? `${inputId}-error` : undefined} role="alert" className="text-xs text-destructive">
+            {error}
+          </p>
+        )}
       </div>
     );
   }
@@ -63,6 +69,8 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
         <textarea
           ref={ref}
           id={inputId}
+          aria-invalid={error ? "true" : undefined}
+          aria-describedby={error && inputId ? `${inputId}-error` : undefined}
           className={cn(
             "w-full rounded-lg border border-[#d1d5db] bg-white px-3 py-2 text-[13.5px] text-[#111827]",
             "placeholder:text-[#9ca3af] resize-none",
@@ -73,7 +81,11 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
           )}
           {...props}
         />
-        {error && <p className="text-xs text-destructive">{error}</p>}
+        {error && (
+          <p id={inputId ? `${inputId}-error` : undefined} role="alert" className="text-xs text-destructive">
+            {error}
+          </p>
+        )}
       </div>
     );
   }
@@ -99,6 +111,8 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
         <select
           ref={ref}
           id={inputId}
+          aria-invalid={error ? "true" : undefined}
+          aria-describedby={error && inputId ? `${inputId}-error` : undefined}
           className={cn(
             "w-full h-9 rounded-lg border border-input bg-background px-3 py-2 text-sm",
             "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
@@ -111,7 +125,11 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
           {placeholder && <option value="">{placeholder}</option>}
           {children}
         </select>
-        {error && <p className="text-xs text-destructive">{error}</p>}
+        {error && (
+          <p id={inputId ? `${inputId}-error` : undefined} role="alert" className="text-xs text-destructive">
+            {error}
+          </p>
+        )}
       </div>
     );
   }

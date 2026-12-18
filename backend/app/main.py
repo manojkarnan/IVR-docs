@@ -182,20 +182,18 @@ def _ensure_performance_indexes():
 
 
 def _allow_schema_init() -> bool:
-    """Allow idempotent schema creation/seeding on startup."""
+    """Allow idempotent schema creation/seeding on startup (skip heavy DDL in Vercel serverless)."""
+    import os
+    if os.environ.get("VERCEL") and os.environ.get("AUTO_SCHEMA_INIT") != "1":
+        return False
     return engine.dialect.name in ("sqlite", "postgresql")
-
-
-# Run initial table creation & migration on module load when permitted
-if _allow_schema_init():
-    Base.metadata.create_all(bind=engine)
-    _migrate_notification_sent_column()
-    _ensure_performance_indexes()
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Startup — create tables & seed only when schema initialization is explicitly allowed
+    import os
+
+    # Startup — create tables & seed once when schema initialization is enabled
     if _allow_schema_init():
         Base.metadata.create_all(bind=engine)
         _migrate_notification_sent_column()
@@ -207,18 +205,20 @@ async def lifespan(app: FastAPI):
         finally:
             db.close()
 
-    # Start the background follow-up reminder scheduler
-    from app.services.scheduler import follow_up_scheduler_loop
-    scheduler_task = asyncio.create_task(follow_up_scheduler_loop())
+    # Background scheduler only runs cleanly in persistent server processes (not serverless)
+    scheduler_task = None
+    if not os.environ.get("VERCEL"):
+        from app.services.scheduler import follow_up_scheduler_loop
+        scheduler_task = asyncio.create_task(follow_up_scheduler_loop())
 
     yield
 
-    # Shutdown — cancel the scheduler
-    scheduler_task.cancel()
-    try:
-        await scheduler_task
-    except asyncio.CancelledError:
-        pass
+    if scheduler_task is not None:
+        scheduler_task.cancel()
+        try:
+            await scheduler_task
+        except asyncio.CancelledError:
+            pass
 
 
 settings.validate_production_secrets()
@@ -232,6 +232,15 @@ app = FastAPI(
     openapi_url="/api/openapi.json",
     lifespan=lifespan,
 )
+
+# Security & compression headers
+@app.middleware("http")
+async def add_security_headers(request: Request, call_next):
+    response = await call_next(request)
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+    return response
+
 
 # GZip compression for JSON responses (>= 500 bytes)
 app.add_middleware(GZipMiddleware, minimum_size=500)
@@ -248,7 +257,15 @@ app.add_middleware(
 
 @app.exception_handler(Exception)
 async def global_exception_handler(request: Request, exc: Exception):
-    logging.getLogger("leadflow").exception("Unhandled server error on %s %s", request.method, request.url.path)
+    from app.core.logging_utils import log_structured_event
+    log_structured_event(
+        logging.ERROR,
+        "unhandled_server_error",
+        method=request.method,
+        path=request.url.path,
+        status_code=500,
+        error_type=type(exc).__name__,
+    )
     return JSONResponse(
         status_code=500,
         content={"detail": "An internal server error occurred. Please try again later."},

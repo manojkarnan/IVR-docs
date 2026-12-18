@@ -1,10 +1,10 @@
 "use client";
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
+import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
 import { toast } from "sonner";
 import Link from "next/link";
 import {
@@ -31,24 +31,24 @@ import { Input, Textarea, Select } from "@/components/ui/input";
 import { useAuthStore } from "@/store/authStore";
 import api from "@/lib/api";
 import type { Status } from "@/lib/types";
-import { processDocumentFile, type ProcessedDocument } from "@/lib/documentUtils";
+import type { ProcessedDocument } from "@/lib/documentUtils";
+import {
+  clientFormSchema,
+  normalizeIndianPhone,
+  type ClientFormValues,
+} from "@/lib/validation/clientSchema";
 
-const schema = z.object({
-  name: z.string().min(1, "Client or Lead name is required"),
-  phone: z.string().min(1, "Phone number is required"),
-  email: z.string().email("Invalid email address").optional().or(z.literal("")),
-  application_no: z.string().optional(),
-  reference_no: z.string().optional(),
-  pin_code: z.string().optional(),
-  address: z.string().optional(),
-  eb_consumer_number: z.string().optional(),
-  lead_source: z.string().optional(),
-  priority: z.enum(["low", "medium", "high", "urgent"]).default("medium"),
-  current_status_id: z.string().optional(),
-  notes: z.string().optional(),
-});
+const DocumentPreviewModal = dynamic(
+  () => import("@/components/clients/DocumentPreviewModal"),
+  { ssr: false }
+);
 
-type FormData = z.infer<typeof schema>;
+function generateIdempotencyKey(): string {
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+    return crypto.randomUUID();
+  }
+  return `client-${Date.now()}-${Math.random().toString(36).slice(2, 11)}`;
+}
 
 interface DocUploadState {
   aadhaar_card: ProcessedDocument | null;
@@ -82,6 +82,9 @@ export default function NewClientPage() {
   const photoInputRef = useRef<HTMLInputElement>(null);
   const otherDocsInputRef = useRef<HTMLInputElement>(null);
 
+  const idempotencyKeyRef = useRef<string | null>(null);
+  const allowNavigationRef = useRef(false);
+
   // Fetch available statuses (Client execution pipeline)
   const { data: statuses } = useQuery<Status[]>({
     queryKey: ["statuses", "client"],
@@ -90,14 +93,17 @@ export default function NewClientPage() {
       return data;
     },
     staleTime: 60_000,
+    enabled: !!user,
   });
 
   const {
     register,
     handleSubmit,
-    formState: { errors, isSubmitting },
-  } = useForm<FormData>({
-    resolver: zodResolver(schema),
+    setFocus,
+    watch,
+    formState: { errors, isSubmitting, isDirty },
+  } = useForm<ClientFormValues>({
+    resolver: zodResolver(clientFormSchema),
     defaultValues: {
       name: "",
       phone: "",
@@ -114,12 +120,38 @@ export default function NewClientPage() {
     },
   });
 
-  // Handle document file processing
+  const hasUploadedDocs =
+    Boolean(docs.aadhaar_card || docs.pan_card || docs.bank_passbook || docs.passport_photo) ||
+    otherDocs.length > 0;
+
+  // Reset idempotency key when form values change so legitimate edits get a new key
+  useEffect(() => {
+    const sub = watch(() => {
+      idempotencyKeyRef.current = null;
+    });
+    return () => sub.unsubscribe();
+  }, [watch]);
+
+  // Warn user on tab close / reload if unsaved form edits or uploaded docs exist
+  useEffect(() => {
+    const shouldWarn = (isDirty || hasUploadedDocs) && !allowNavigationRef.current;
+    if (!shouldWarn) return;
+    const onBeforeUnload = (e: BeforeUnloadEvent) => {
+      e.preventDefault();
+      e.returnValue = "";
+    };
+    window.addEventListener("beforeunload", onBeforeUnload);
+    return () => window.removeEventListener("beforeunload", onBeforeUnload);
+  }, [isDirty, hasUploadedDocs]);
+
+  // Handle document file processing (lazy-loaded documentUtils)
   const handleFileUpload = async (key: keyof DocUploadState, file: File | undefined) => {
     if (!file) return;
 
     setUploadingDoc(key);
+    idempotencyKeyRef.current = null;
     try {
+      const { processDocumentFile } = await import("@/lib/documentUtils");
       const processed = await processDocumentFile(file);
       setDocs((prev) => ({ ...prev, [key]: processed }));
       toast.success(
@@ -128,7 +160,6 @@ export default function NewClientPage() {
         })`
       );
     } catch (err: any) {
-      console.error(err);
       toast.error(err.message || "Failed to process document file");
     } finally {
       setUploadingDoc(null);
@@ -136,13 +167,16 @@ export default function NewClientPage() {
   };
 
   const removeDoc = (key: keyof DocUploadState) => {
+    idempotencyKeyRef.current = null;
     setDocs((prev) => ({ ...prev, [key]: null }));
   };
 
   const handleOtherDocsUpload = async (files: FileList | null) => {
     if (!files || files.length === 0) return;
     setUploadingDoc("other_docs");
+    idempotencyKeyRef.current = null;
     try {
+      const { processDocumentFile } = await import("@/lib/documentUtils");
       const processedList: ProcessedDocument[] = [];
       for (const file of Array.from(files)) {
         const processed = await processDocumentFile(file);
@@ -151,7 +185,6 @@ export default function NewClientPage() {
       setOtherDocs((prev) => [...prev, ...processedList]);
       toast.success(`${processedList.length} document(s) added to Other Doc`);
     } catch (err: any) {
-      console.error(err);
       toast.error(err.message || "Failed to process document file(s)");
     } finally {
       setUploadingDoc(null);
@@ -159,18 +192,22 @@ export default function NewClientPage() {
   };
 
   const removeOtherDoc = (index: number) => {
+    idempotencyKeyRef.current = null;
     setOtherDocs((prev) => prev.filter((_, i) => i !== index));
   };
 
   const createMutation = useMutation({
-    mutationFn: async (values: FormData) => {
+    mutationFn: async (values: ClientFormValues) => {
+      if (!idempotencyKeyRef.current) {
+        idempotencyKeyRef.current = generateIdempotencyKey();
+      }
       const payload: Record<string, any> = {
         name: values.name.trim(),
-        phone: values.phone.trim(),
+        phone: normalizeIndianPhone(values.phone) ?? values.phone.trim(),
         priority: values.priority,
       };
 
-      if (values.email?.trim()) payload.email = values.email.trim();
+      if (values.email?.trim()) payload.email = values.email.trim().toLowerCase();
       if (values.application_no?.trim()) payload.application_no = values.application_no.trim();
       if (values.reference_no?.trim()) payload.reference_no = values.reference_no.trim();
       if (values.pin_code?.trim()) payload.pin_code = values.pin_code.trim();
@@ -193,16 +230,27 @@ export default function NewClientPage() {
         payload.branch = selectedBranch;
       }
 
-      const { data } = await api.post("/clients", payload);
+      const { data } = await api.post("/clients", payload, {
+        headers: {
+          "Idempotency-Key": idempotencyKeyRef.current,
+        },
+      });
       return data;
     },
-    onSuccess: (data) => {
+    onSuccess: async (data) => {
+      allowNavigationRef.current = true;
       toast.success(`Client "${data.name}" created successfully!`);
-      queryClient.invalidateQueries({ queryKey: ["clients"] });
-      queryClient.invalidateQueries({ queryKey: ["dashboard-stats"] });
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ["clients"] }),
+        queryClient.invalidateQueries({ queryKey: ["dashboard-stats"] }),
+      ]);
       router.push("/clients");
     },
     onError: (err: any) => {
+      const status = err?.response?.status;
+      if (status && status >= 400 && status < 500) {
+        idempotencyKeyRef.current = null;
+      }
       const detail = err?.response?.data?.detail;
       let msg = "Failed to create client";
       if (typeof detail === "string") {
@@ -218,14 +266,19 @@ export default function NewClientPage() {
     },
   });
 
-  const onSubmit = (values: FormData) => {
+  const onSubmit = (values: ClientFormValues) => {
+    if (createMutation.isPending || uploadingDoc !== null) return;
     createMutation.mutate(values);
   };
 
   const onInvalid = (fieldErrors: any) => {
-    const firstError = Object.values(fieldErrors)[0] as any;
-    if (firstError?.message) {
-      toast.error(firstError.message);
+    const keys = Object.keys(fieldErrors) as Array<keyof ClientFormValues>;
+    if (keys.length > 0) {
+      setFocus(keys[0]);
+      const firstError = fieldErrors[keys[0]];
+      if (firstError?.message) {
+        toast.error(firstError.message);
+      }
     }
   };
 
@@ -281,7 +334,7 @@ export default function NewClientPage() {
           </div>
 
           {/* Form */}
-          <div className="flex-1 overflow-y-auto p-6 max-w-4xl mx-auto w-full space-y-6">
+          <div className="flex-1 overflow-y-auto p-4 sm:p-6 max-w-4xl mx-auto w-full space-y-6">
             <form onSubmit={handleSubmit(onSubmit, onInvalid)} className="space-y-6">
               {/* Primary Contact Information */}
               <Card>
@@ -352,15 +405,12 @@ export default function NewClientPage() {
                     />
                   </div>
 
-                  <div className="flex flex-col gap-1.5">
-                    <label className="text-sm font-medium text-foreground">Address</label>
-                    <textarea
-                      rows={2}
-                      className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                      {...register("address")}
-                    />
-                    {errors.address && <p className="text-xs text-destructive">{errors.address.message}</p>}
-                  </div>
+                  <Textarea
+                    label="Address"
+                    rows={2}
+                    error={errors.address?.message}
+                    {...register("address")}
+                  />
                 </CardContent>
               </Card>
 
@@ -615,13 +665,14 @@ export default function NewClientPage() {
 
                   {user?.role === "admin" || user?.branch === "both" ? (
                     <div className="pt-2 border-t border-border">
-                      <label className="text-xs font-medium text-foreground mb-1 block">
+                      <label htmlFor="assigned_branch" className="text-xs font-medium text-foreground mb-1 block">
                         Assigned Branch
                       </label>
                       <select
+                        id="assigned_branch"
                         value={selectedBranch}
                         onChange={(e) => setSelectedBranch(e.target.value)}
-                        className="w-full md:w-64 h-9 rounded-lg border border-input bg-background px-3 text-xs focus:ring-1 focus:ring-ring font-medium"
+                        className="w-full sm:w-64 h-9 rounded-lg border border-input bg-background px-3 text-xs focus:ring-1 focus:ring-ring font-medium"
                       >
                         <option value="chennai">Chennai Branch</option>
                         <option value="hosur">Hosur Branch</option>
@@ -656,7 +707,7 @@ export default function NewClientPage() {
               </Card>
 
               {/* Form Action Buttons */}
-              <div className="flex items-center justify-end gap-3 pt-2">
+              <div className="flex flex-wrap items-center justify-end gap-3 pt-2">
                 <Link href="/clients">
                   <Button variant="outline" type="button">
                     Cancel
@@ -664,6 +715,12 @@ export default function NewClientPage() {
                 </Link>
                 <Button
                   type="submit"
+                  disabled={
+                    createMutation.isPending ||
+                    isSubmitting ||
+                    uploadingDoc !== null ||
+                    user?.role === "viewer"
+                  }
                   loading={createMutation.isPending || isSubmitting}
                   className="bg-[#0f172a] hover:bg-[#111827] text-white"
                 >
@@ -675,36 +732,13 @@ export default function NewClientPage() {
         </main>
       </div>
 
-      {/* Full preview modal */}
+      {/* Full preview modal (lazy-loaded) */}
       {previewModalImg && (
-        <div
-          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
-          onClick={() => setPreviewModalImg(null)}
-        >
-          <div
-            className="relative bg-background rounded-xl p-4 max-w-3xl max-h-[90vh] overflow-hidden flex flex-col"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center justify-between pb-3 border-b border-border mb-3">
-              <h3 className="font-semibold text-sm">{previewModalImg.title} Preview</h3>
-              <button
-                type="button"
-                onClick={() => setPreviewModalImg(null)}
-                className="p-1 rounded-md hover:bg-muted"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-            <div className="overflow-auto flex items-center justify-center">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={previewModalImg.url}
-                alt={previewModalImg.title}
-                className="max-h-[75vh] w-auto object-contain rounded"
-              />
-            </div>
-          </div>
-        </div>
+        <DocumentPreviewModal
+          url={previewModalImg.url}
+          title={previewModalImg.title}
+          onClose={() => setPreviewModalImg(null)}
+        />
       )}
     </RequireAuth>
   );

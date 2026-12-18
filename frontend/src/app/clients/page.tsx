@@ -118,6 +118,7 @@ export default function ClientsPage() {
     },
     placeholderData: keepPreviousData,
     staleTime: 20_000,
+    refetchOnMount: true,
   });
 
   const handleResetFilters = () => {
