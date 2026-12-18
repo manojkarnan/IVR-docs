@@ -42,7 +42,7 @@ let cachedCollapsed: boolean | null = null;
 export default function Sidebar() {
   const pathname = usePathname();
   const router = useRouter();
-  const { user, clearAuth, setUser, initFromStorage } = useAuthStore();
+  const { user, isAuthenticated, clearAuth, setUser, initFromStorage } = useAuthStore();
   const [open, setOpen] = useState(false);
   const [collapsed, setCollapsed] = useState<boolean>(() => cachedCollapsed ?? false);
   const [enableTransition, setEnableTransition] = useState(false);
@@ -103,22 +103,11 @@ export default function Sidebar() {
       }
       return res.data;
     },
-    enabled: typeof window !== "undefined" && !!sessionStorage.getItem("access_token"),
+    enabled: isAuthenticated,
     staleTime: 5 * 60_000,
   });
 
-  const localUser = (() => {
-    if (user) return user;
-    if (typeof window !== "undefined") {
-      try {
-        const stored = sessionStorage.getItem("user");
-        if (stored) return JSON.parse(stored);
-      } catch { }
-    }
-    return null;
-  })();
-
-  const currentUser = meData ?? localUser;
+  const currentUser = meData ?? user;
 
   // Notifications unread count
   const { data: unreadData } = useQuery<{ count: number }>({

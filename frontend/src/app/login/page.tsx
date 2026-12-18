@@ -181,7 +181,7 @@ export default function LoginPage() {
         password: values.password,
       });
 
-      setAuth(data.user, data.access_token, data.refresh_token);
+      setAuth(data.user);
 
       const params =
         typeof window !== "undefined" ? new URLSearchParams(window.location.search) : null;
