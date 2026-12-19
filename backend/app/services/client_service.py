@@ -57,6 +57,9 @@ class ClientService:
         if data.current_status_id:
             self.get_status_or_404(db, data.current_status_id)
 
+        from app.models.activity import Activity
+        from sqlalchemy.exc import IntegrityError
+
         client = client_repo.create(
             db,
             data,
@@ -65,29 +68,39 @@ class ClientService:
             is_admin=is_admin,
             role=role,
             idempotency_key=clean_ikey,
+            commit=False,
         )
 
-        # Auto-log activity without leaking PII into server logs
-        activity_repo.log(
-            db,
-            client_id=client.id,
-            activity_type=ActivityType.client_created,
-            title="Client created",
-            description=f"{client.name} was added to the system ({client.branch.capitalize()} Branch)",
-            user_id=user_id,
+        # Queue initial activity & status history in the same single transaction
+        db.add(
+            Activity(
+                client_id=client.id,
+                user_id=user_id,
+                type=ActivityType.client_created,
+                title="Client created",
+                description=f"{client.name} was added to the system ({client.branch.capitalize()} Branch)",
+            )
         )
 
         if data.current_status_id:
-            history = StatusHistory(
-                client_id=client.id,
-                from_status_id=None,
-                to_status_id=data.current_status_id,
-                changed_by=user_id,
-                notes="Initial status",
+            db.add(
+                StatusHistory(
+                    client_id=client.id,
+                    from_status_id=None,
+                    to_status_id=data.current_status_id,
+                    changed_by=user_id,
+                    notes="Initial status",
+                )
             )
-            db.add(history)
 
-        db.commit()
+        try:
+            db.commit()
+        except IntegrityError:
+            db.rollback()
+            raise HTTPException(
+                status_code=status.HTTP_409_CONFLICT,
+                detail="Client already exists with this phone number or email address",
+            )
         db.refresh(client)
 
         log_structured_event(

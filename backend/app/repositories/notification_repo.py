@@ -2,6 +2,8 @@ from typing import List, Optional
 from uuid import UUID
 from datetime import datetime, timezone
 from sqlalchemy.orm import Session, joinedload
+from app.models.client import Client
+from app.models.follow_up import FollowUp
 from app.models.notification import Notification, NotificationType
 
 
@@ -9,7 +11,16 @@ class NotificationRepository:
     def get_for_user(self, db: Session, user_id: UUID, page: int = 1, page_size: int = 20) -> List[Notification]:
         return (
             db.query(Notification)
-            .options(joinedload(Notification.client), joinedload(Notification.follow_up))
+            .options(
+                joinedload(Notification.client).load_only(Client.id, Client.name, Client.phone),
+                joinedload(Notification.follow_up).load_only(
+                    FollowUp.id,
+                    FollowUp.title,
+                    FollowUp.follow_up_date,
+                    FollowUp.follow_up_time,
+                    FollowUp.status,
+                ),
+            )
             .filter(Notification.user_id == user_id)
             .order_by(Notification.is_read.asc(), Notification.created_at.desc())
             .offset((page - 1) * page_size)

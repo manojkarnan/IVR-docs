@@ -231,19 +231,18 @@ export default function NewClientPage() {
       }
 
       const { data } = await api.post("/clients", payload, {
+        timeout: 30000,
         headers: {
           "Idempotency-Key": idempotencyKeyRef.current,
         },
       });
       return data;
     },
-    onSuccess: async (data) => {
+    onSuccess: (data) => {
       allowNavigationRef.current = true;
       toast.success(`Client "${data.name}" created successfully!`);
-      await Promise.all([
-        queryClient.invalidateQueries({ queryKey: ["clients"] }),
-        queryClient.invalidateQueries({ queryKey: ["dashboard-stats"] }),
-      ]);
+      void queryClient.invalidateQueries({ queryKey: ["clients"] });
+      void queryClient.invalidateQueries({ queryKey: ["dashboard-stats"] });
       router.push("/clients");
     },
     onError: (err: any) => {

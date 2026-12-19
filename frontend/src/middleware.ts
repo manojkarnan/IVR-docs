@@ -49,6 +49,23 @@ async function fetchWithTimeout(
   }
 }
 
+function isUnexpiredAccessJwt(token: string): boolean {
+  try {
+    const parts = token.split(".");
+    if (parts.length !== 3) return false;
+    const b64 = parts[1].replace(/-/g, "+").replace(/_/g, "/");
+    const padded = b64 + "=".repeat((4 - (b64.length % 4)) % 4);
+    const payload = JSON.parse(atob(padded)) as { exp?: number; type?: string };
+    return (
+      payload.type === "access" &&
+      typeof payload.exp === "number" &&
+      payload.exp * 1000 > Date.now() + 5000
+    );
+  } catch {
+    return false;
+  }
+}
+
 export async function middleware(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
 
@@ -105,18 +122,11 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(loginUrl);
   }
 
-  try {
-    if (accessCookie) {
-      const meRes = await fetchWithTimeout(`${backendOrigin}/api/v1/auth/me`, {
-        method: "GET",
-        headers: { cookie: cookieHeader },
-        cache: "no-store",
-      });
-      if (meRes.ok) {
-        return NextResponse.next();
-      }
-    }
+  if (accessCookie && isUnexpiredAccessJwt(accessCookie)) {
+    return NextResponse.next();
+  }
 
+  try {
     if (refreshCookie) {
       const refreshRes = await fetchWithTimeout(
         `${backendOrigin}/api/v1/auth/refresh`,
@@ -140,8 +150,6 @@ export async function middleware(request: NextRequest) {
       }
     }
   } catch {
-    // Allow client-side RequireAuth error/retry UI if backend is unreachable transiently,
-    // except when no cookies exist at all (handled above).
     if (accessCookie || refreshCookie) {
       return NextResponse.next();
     }

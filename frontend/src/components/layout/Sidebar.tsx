@@ -103,7 +103,7 @@ export default function Sidebar() {
       }
       return res.data;
     },
-    enabled: isAuthenticated,
+    enabled: isAuthenticated && !user,
     staleTime: 5 * 60_000,
   });
 

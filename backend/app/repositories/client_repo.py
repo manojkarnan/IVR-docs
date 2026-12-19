@@ -9,6 +9,8 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, joinedload, load_only
 
 from app.models.client import Client, LeadSource, Priority
+from app.models.status import Status
+from app.models.user import User
 from app.schemas.client import ClientCreate, ClientUpdate
 
 _IDEMPOTENCY_LOCK = threading.Lock()
@@ -132,35 +134,37 @@ class ClientRepository:
         phone: Optional[str],
         email: Optional[str],
     ) -> Optional[str]:
-        """Return conflict field ('phone' or 'email') if an active client already uses it in the branch."""
+        """Return conflict field ('phone' or 'email') in a single round-trip if an active client matches."""
+        conditions = []
+        national_10 = phone[-10:] if (phone and len(phone) >= 10) else phone
         if phone:
-            national_10 = phone[-10:] if len(phone) >= 10 else phone
-            dup_phone = (
-                db.query(Client.id)
-                .filter(
-                    Client.deleted_at.is_(None),
-                    Client.branch == target_branch,
-                    or_(Client.phone == phone, Client.phone == national_10),
-                )
-                .first()
-            )
-            if dup_phone:
-                return "phone"
+            conditions.append(Client.phone == phone)
+            if national_10 and national_10 != phone:
+                conditions.append(Client.phone == national_10)
+        clean_email = email.strip().lower() if email else None
+        if clean_email:
+            conditions.append(func.lower(Client.email) == clean_email)
 
-        if email:
-            dup_email = (
-                db.query(Client.id)
-                .filter(
-                    Client.deleted_at.is_(None),
-                    Client.branch == target_branch,
-                    func.lower(Client.email) == email.strip().lower(),
-                )
-                .first()
-            )
-            if dup_email:
-                return "email"
+        if not conditions:
+            return None
 
-        return None
+        row = (
+            db.query(Client.phone, Client.email)
+            .filter(
+                Client.deleted_at.is_(None),
+                Client.branch == target_branch,
+                or_(*conditions),
+            )
+            .first()
+        )
+        if not row:
+            return None
+        row_phone, row_email = row
+        if phone and row_phone in (phone, national_10):
+            return "phone"
+        if clean_email and row_email and row_email.strip().lower() == clean_email:
+            return "email"
+        return "phone"
 
     def get_list(
         self,
@@ -200,8 +204,19 @@ class ClientRepository:
                     Client.created_at,
                     Client.updated_at,
                 ),
-                joinedload(Client.current_status),
-                joinedload(Client.assigned_employee),
+                joinedload(Client.current_status).load_only(
+                    Status.id,
+                    Status.name,
+                    Status.slug,
+                    Status.color,
+                    Status.order_index,
+                    Status.is_system,
+                ),
+                joinedload(Client.assigned_employee).load_only(
+                    User.id,
+                    User.name,
+                    User.branch,
+                ),
             )
             .filter(Client.deleted_at.is_(None))
         )
@@ -238,14 +253,10 @@ class ClientRepository:
         if lead_source:
             query = query.filter(Client.lead_source == lead_source)
 
-        total = query.count()
-
         if sort_by == "name":
             sort_expr = func.lower(Client.name)
             order_primary = asc(sort_expr) if sort_dir == "asc" else desc(sort_expr)
         elif sort_by == "status":
-            from app.models.status import Status
-
             query = query.outerjoin(Status, Client.current_status_id == Status.id)
             sort_expr = func.lower(Status.name)
             order_primary = asc(sort_expr).nulls_last() if sort_dir == "asc" else desc(sort_expr).nulls_last()
@@ -267,12 +278,19 @@ class ClientRepository:
             sort_col = getattr(Client, sort_by, Client.created_at)
             order_primary = asc(sort_col) if sort_dir == "asc" else desc(sort_col)
 
-        items = (
-            query.order_by(order_primary, Client.id.asc())
+        rows = (
+            query.add_columns(func.count(Client.id).over().label("_total_count"))
+            .order_by(order_primary, Client.id.asc())
             .offset((page - 1) * page_size)
             .limit(page_size)
             .all()
         )
+        if rows:
+            items = [row[0] for row in rows]
+            total = int(rows[0][1] or len(items))
+        else:
+            items = []
+            total = query.count() if page > 1 else 0
         return items, total
 
     @staticmethod
@@ -304,6 +322,7 @@ class ClientRepository:
         is_admin: bool = False,
         role: Optional[str] = None,
         idempotency_key: Optional[str] = None,
+        commit: bool = True,
     ) -> Client:
         effective_role = self._effective_role(is_admin, role)
         target_branch = self.resolve_target_branch(data.branch, branch, effective_role)
@@ -333,14 +352,15 @@ class ClientRepository:
                     text("UPDATE clients SET idempotency_key = :ikey WHERE id = :cid"),
                     {"ikey": idempotency_key, "cid": str(client.id)},
                 )
-            db.commit()
+            if commit:
+                db.commit()
+                db.refresh(client)
         except IntegrityError:
             db.rollback()
             raise HTTPException(
                 status_code=status.HTTP_409_CONFLICT,
                 detail="Client already exists with this phone number or email address",
             )
-        db.refresh(client)
         if idempotency_key:
             _remember_idempotency_key(user_id, idempotency_key, client.id)
         return client
