@@ -6,13 +6,21 @@ _db_url = settings.active_database_url()
 _is_sqlite = _db_url.startswith("sqlite")
 _is_sqlite_memory = _is_sqlite and ":memory:" in _db_url
 
+import os
+_on_vercel = bool(os.environ.get("VERCEL"))
 _pool_kwargs = (
     {}
     if _is_sqlite_memory
     else (
         {"pool_size": 50, "max_overflow": 50, "pool_timeout": 30, "pool_recycle": 1800, "pool_pre_ping": True}
         if _is_sqlite
-        else {"pool_size": 3, "max_overflow": 2, "pool_timeout": 15, "pool_recycle": 120, "pool_pre_ping": False}
+        else {
+            "pool_size": 5 if _on_vercel else 10,
+            "max_overflow": 5 if _on_vercel else 10,
+            "pool_timeout": 15,
+            "pool_recycle": 120,
+            "pool_pre_ping": False,
+        }
     )
 )
 

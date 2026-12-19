@@ -14,6 +14,7 @@ from app.core.dependencies import (
     REFRESH_COOKIE_NAME,
     get_current_user,
     get_db,
+    invalidate_user_cache,
 )
 from app.core.logging_utils import log_structured_event
 from app.core.rate_limit import enforce_ip_rate_limit
@@ -219,7 +220,10 @@ def logout(
     db: Session = Depends(get_db),
 ):
     """Invalidate the current user's refresh token and clear HttpOnly auth cookies."""
-    auth_service.logout(db, current_user)
+    db_user = db.query(User).filter(User.id == current_user.id).first()
+    if db_user:
+        auth_service.logout(db, db_user)
+    invalidate_user_cache(current_user.id)
     _clear_auth_cookies(request, response)
 
 
@@ -236,10 +240,14 @@ def update_me(
     db: Session = Depends(get_db),
 ):
     """Update current user's profile."""
+    db_user = db.query(User).filter(User.id == current_user.id).first()
+    if not db_user:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User not found")
     if data.name:
-        current_user.name = data.name
+        db_user.name = data.name
     if data.avatar_url is not None:
-        current_user.avatar_url = data.avatar_url
+        db_user.avatar_url = data.avatar_url
     db.commit()
-    db.refresh(current_user)
-    return current_user
+    db.refresh(db_user)
+    invalidate_user_cache(current_user.id)
+    return db_user

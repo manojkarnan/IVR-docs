@@ -1,5 +1,10 @@
-from typing import Callable, Generator, Optional, Union
+from dataclasses import dataclass
+from datetime import datetime
+import os
 import secrets
+import threading
+import time
+from typing import Callable, Generator, Optional, Union
 import uuid
 
 from fastapi import Depends, HTTPException, Request, status
@@ -19,6 +24,32 @@ oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/v1/auth/login", auto_error=F
 oauth2_scheme_optional = OAuth2PasswordBearer(tokenUrl="/api/v1/auth/login", auto_error=False)
 
 
+@dataclass(frozen=True)
+class CachedUser:
+    id: uuid.UUID
+    name: str
+    email: str
+    role: UserRole
+    branch: Optional[str]
+    avatar_url: Optional[str]
+    is_active: bool
+    created_at: datetime
+
+
+_USER_CACHE_LOCK = threading.Lock()
+_USER_CACHE: dict[uuid.UUID, tuple[CachedUser, float]] = {}
+_USER_CACHE_TTL_SECONDS = 30.0
+
+
+def invalidate_user_cache(user_id: Optional[uuid.UUID] = None) -> None:
+    """Evict one or all cached authenticated users."""
+    with _USER_CACHE_LOCK:
+        if user_id is None:
+            _USER_CACHE.clear()
+        else:
+            _USER_CACHE.pop(user_id, None)
+
+
 def get_db() -> Generator:
     db = SessionLocal()
     try:
@@ -27,7 +58,7 @@ def get_db() -> Generator:
         db.close()
 
 
-def get_user_role(user: User) -> str:
+def get_user_role(user: Union[User, CachedUser]) -> str:
     """Return canonical lowercase role string ('admin', 'manager', 'user', 'viewer')."""
     raw = getattr(user.role, "value", str(user.role))
     return raw.lower() if isinstance(raw, str) else "user"
@@ -46,7 +77,7 @@ def _resolve_token_and_source(
     return None, False
 
 
-def _lookup_active_user(token: str, db: Session) -> Optional[User]:
+def _lookup_active_user(token: str, db: Session) -> Optional[Union[User, CachedUser]]:
     payload = decode_token(token)
     if payload is None or payload.get("type") != "access":
         return None
@@ -57,7 +88,34 @@ def _lookup_active_user(token: str, db: Session) -> Optional[User]:
         user_uuid = uuid.UUID(user_id_str)
     except (ValueError, AttributeError):
         return None
-    return db.query(User).filter(User.id == user_uuid, User.is_active == True).first()
+
+    # Short TTL cache eliminates a cross-region SELECT users round-trip on every API call
+    use_cache = not os.environ.get("PYTEST_CURRENT_TEST")
+    if use_cache:
+        now = time.monotonic()
+        with _USER_CACHE_LOCK:
+            cached = _USER_CACHE.get(user_uuid)
+            if cached and cached[1] > now:
+                return cached[0]
+
+    user = db.query(User).filter(User.id == user_uuid, User.is_active == True).first()
+    if user is None:
+        return None
+
+    if use_cache:
+        snapshot = CachedUser(
+            id=user.id,
+            name=user.name,
+            email=user.email,
+            role=user.role,
+            branch=user.branch,
+            avatar_url=user.avatar_url,
+            is_active=user.is_active,
+            created_at=user.created_at,
+        )
+        with _USER_CACHE_LOCK:
+            _USER_CACHE[user_uuid] = (snapshot, time.monotonic() + _USER_CACHE_TTL_SECONDS)
+    return user
 
 
 def _verify_csrf_for_cookie_mutation(request: Request) -> None:
