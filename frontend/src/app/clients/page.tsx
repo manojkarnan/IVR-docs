@@ -35,13 +35,13 @@ import {
 function getStatusSelectStyle(hasStatus: boolean) {
   if (!hasStatus) {
     return {
-      select: "bg-white text-[#374151] border-[#e5e7eb] hover:border-[#0f172a] hover:text-[#0f172a]",
-      chevron: "text-slate-500",
+      select: "bg-[#f3f4f6] text-[#6b7280] border-[#e5e7eb] hover:bg-[#e5e7eb]/70",
+      chevron: "text-slate-400",
     };
   }
   return {
-    select: "bg-[#e0f2fe] text-[#0369a1] border-[#bae6fd] hover:bg-[#bae6fd]/70",
-    chevron: "text-[#0369a1]",
+    select: "bg-[#0f172a] text-white border-[#0f172a] hover:bg-[#1e293b] shadow-xs",
+    chevron: "text-white/80",
   };
 }
 
