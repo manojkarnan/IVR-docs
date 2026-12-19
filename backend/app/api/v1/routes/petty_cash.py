@@ -16,6 +16,9 @@ from fastapi import (
     status as http_status,
 )
 from sqlalchemy.orm import Session
+from starlette.concurrency import run_in_threadpool
+
+from app.db.session import SessionLocal
 
 from app.core.dependencies import (
     get_current_active_admin,
@@ -146,7 +149,6 @@ def update_account_opening_balance(
 async def import_petty_cash_excel(
     file: UploadFile = File(...),
     admin: User = Depends(get_current_active_admin),
-    db: Session = Depends(get_db),
 ):
     """Import transactions from an Excel (.xlsx) petty cash workbook (admin only, duplicate-safe)."""
     filename = file.filename or "petty_cash.xlsx"
@@ -161,13 +163,18 @@ async def import_petty_cash_excel(
             status_code=http_status.HTTP_400_BAD_REQUEST,
             detail="Uploaded file is empty.",
         )
+
+    def _run_import():
+        with SessionLocal() as thread_db:
+            return petty_cash_service.import_workbook_bytes(
+                thread_db,
+                content,
+                filename,
+                imported_by=admin.id,
+            )
+
     try:
-        return petty_cash_service.import_workbook_bytes(
-            db,
-            content,
-            filename,
-            imported_by=admin.id,
-        )
+        return await run_in_threadpool(_run_import)
     except HTTPException:
         raise
     except Exception as exc:

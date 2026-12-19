@@ -179,8 +179,7 @@ export default function ClientDetailPage({ params }: { params: Promise<{ id: str
       const res = await api.get(`/clients/${clientId}`);
       return res.data;
     },
-    staleTime: 0,
-    refetchOnMount: "always",
+    staleTime: 15_000,
   });
 
   // Fetch statuses for dropdown (Client execution pipeline)
@@ -190,6 +189,7 @@ export default function ClientDetailPage({ params }: { params: Promise<{ id: str
       const res = await api.get("/statuses/?category=client");
       return res.data;
     },
+    staleTime: 5 * 60_000,
   });
 
   // Fetch client follow-ups
@@ -199,6 +199,7 @@ export default function ClientDetailPage({ params }: { params: Promise<{ id: str
       const res = await api.get(`/clients/${clientId}/follow-ups`);
       return res.data;
     },
+    staleTime: 15_000,
   });
 
   // Fetch client activities
@@ -208,8 +209,7 @@ export default function ClientDetailPage({ params }: { params: Promise<{ id: str
       const res = await api.get(`/clients/${clientId}/activities`);
       return res.data;
     },
-    staleTime: 0,
-    refetchOnMount: "always",
+    staleTime: 15_000,
   });
 
   // Mutation: Change Status

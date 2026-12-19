@@ -55,7 +55,7 @@ export default function ClientsPage() {
   const [snoReversed, setSnoReversed] = useState(false);
   const [page, setPage] = useState(1);
   const [exporting, setExporting] = useState(false);
-  const pageSize = 15;
+  const pageSize = 25;
 
   const handleSort = (col: "sno" | "name" | "branch" | "status" | "date") => {
     setActiveSortCol(col);
@@ -95,7 +95,7 @@ export default function ClientsPage() {
       const { data } = await api.get("/statuses/?category=client");
       return data;
     },
-    staleTime: 60_000,
+    staleTime: 5 * 60_000,
   });
 
   // Fetch clients
@@ -103,8 +103,8 @@ export default function ClientsPage() {
     queryKey: ["clients", page, search, statusId, priority, sortBy, sortDir],
     queryFn: async () => {
       const params = new URLSearchParams({
-        page: page.toString(),
-        page_size: pageSize.toString(),
+        limit: pageSize.toString(),
+        offset: ((page - 1) * pageSize).toString(),
         is_lead: "false",
         sort_by: sortBy,
         sort_dir: sortDir,
@@ -117,8 +117,7 @@ export default function ClientsPage() {
       return res.data;
     },
     placeholderData: keepPreviousData,
-    staleTime: 20_000,
-    refetchOnMount: true,
+    staleTime: 30_000,
   });
 
   const handleResetFilters = () => {

@@ -1,13 +1,19 @@
 from typing import List, Any, Dict, Optional
 from uuid import UUID
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, joinedload
 from app.models.activity import Activity, ActivityType
+from app.models.client import Client
+from app.models.user import User
 
 
 class ActivityRepository:
     def get_for_client(self, db: Session, client_id: UUID, limit: int = 50) -> List[Activity]:
         return (
             db.query(Activity)
+            .options(
+                joinedload(Activity.user).load_only(User.id, User.name, User.branch),
+                joinedload(Activity.client).load_only(Client.id, Client.branch),
+            )
             .filter(Activity.client_id == client_id)
             .order_by(Activity.created_at.desc())
             .limit(limit)

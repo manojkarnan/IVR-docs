@@ -1,32 +1,22 @@
-from datetime import datetime
-from math import ceil
-from typing import List, Optional
-from uuid import UUID
-
-from fastapi import APIRouter, Depends, Header, Query, Response, status as http_status
+from fastapi import APIRouter, Depends, Query, Response, status as http_status
 from sqlalchemy.orm import Session
+from typing import Optional, List
+from uuid import UUID
+from math import ceil
+from datetime import datetime
 
-from app.core.dependencies import (
-    get_db,
-    get_user_role,
-    require_auth,
-    require_role,
-)
-from app.core.rate_limit import enforce_user_rate_limit
-from app.models.client import LeadSource, Priority
-from app.models.user import User, UserRole
+from app.core.dependencies import get_db, get_current_user
+from app.models.user import User
+from app.models.client import Priority, LeadSource
+from app.schemas.client import ClientCreate, ClientUpdate, ClientOut, ClientListOut, StatusUpdateRequest
+from app.schemas.activity import ActivityCreate, ActivityOut, StatusHistoryOut
+from app.schemas.common import PaginatedResponse
+from app.services.client_service import client_service
 from app.repositories.activity_repo import activity_repo
 from app.repositories.follow_up_repo import follow_up_repo
-from app.schemas.activity import ActivityCreate, ActivityOut, StatusHistoryOut
-from app.schemas.client import ClientCreate, ClientListOut, ClientOut, ClientUpdate, StatusUpdateRequest
-from app.schemas.common import PaginatedResponse
 from app.schemas.follow_up import FollowUpOut
-from app.services.client_service import client_service
 
 router = APIRouter(prefix="/clients", tags=["Clients"])
-
-_WRITE_ROLES = (UserRole.admin, UserRole.manager, UserRole.user)
-_DELETE_ROLES = (UserRole.admin, UserRole.manager)
 
 
 @router.get("", response_model=PaginatedResponse)
@@ -38,16 +28,21 @@ def list_clients(
     lead_source: Optional[LeadSource] = Query(None),
     is_lead: Optional[bool] = Query(None, description="Filter leads (true) vs clients (false)"),
     branch: Optional[str] = Query(None, description="Admin branch filter: chennai, hosur, or all"),
-    sort_by: str = Query("created_at", pattern="^(created_at|updated_at|name|priority|branch|status)$"),
+    sort_by: str = Query("created_at", pattern="^(created_at|updated_at|name|priority|branch)$"),
     sort_dir: str = Query("desc", pattern="^(asc|desc)$"),
     page: int = Query(1, ge=1),
-    page_size: int = Query(20, ge=1, le=100),
-    current_user: User = Depends(require_auth),
+    page_size: int = Query(25, ge=1, le=100),
+    limit: Optional[int] = Query(None, ge=1, le=100, description="Max items to return (overrides page_size)"),
+    offset: Optional[int] = Query(None, ge=0, description="Row offset (overrides page)"),
+    current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    role = get_user_role(current_user)
-    is_admin = role == "admin"
-    branch_filter = branch if (is_admin or current_user.branch == "both") else None
+    from app.models.user import UserRole
+    effective_limit = limit if limit is not None else page_size
+    effective_offset = offset if offset is not None else (page - 1) * effective_limit
+    effective_page = (effective_offset // effective_limit) + 1
+    is_admin = (current_user.role == UserRole.admin or getattr(current_user.role, "value", str(current_user.role)) == "admin")
+    branch_filter = branch if is_admin else None
     items, total = client_service.list_clients(
         db,
         current_user.id,
@@ -58,19 +53,20 @@ def list_clients(
         is_lead=is_lead,
         sort_by=sort_by,
         sort_dir=sort_dir,
-        page=page,
-        page_size=page_size,
+        page=effective_page,
+        page_size=effective_limit,
+        limit=effective_limit,
+        offset=effective_offset,
         is_admin=is_admin,
         branch=current_user.branch,
         branch_filter=branch_filter,
-        role=role,
     )
     return PaginatedResponse(
         items=[ClientListOut.model_validate(c) for c in items],
         total=total,
-        page=page,
-        page_size=page_size,
-        total_pages=ceil(total / page_size) if total > 0 else 0,
+        page=effective_page,
+        page_size=effective_limit,
+        total_pages=ceil(total / effective_limit) if total > 0 else 0,
     )
 
 
@@ -82,17 +78,17 @@ def export_clients_excel(
     lead_source: Optional[LeadSource] = Query(None),
     is_lead: Optional[bool] = Query(None, description="Filter leads (true) vs clients (false)"),
     branch: Optional[str] = Query(None, description="Admin branch filter: chennai, hosur, or all"),
-    sort_by: str = Query("created_at", pattern="^(created_at|updated_at|name|priority|branch|status)$"),
+    sort_by: str = Query("created_at", pattern="^(created_at|updated_at|name|priority|branch)$"),
     sort_dir: str = Query("desc", pattern="^(asc|desc)$"),
-    current_user: User = Depends(require_auth),
+    current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    """Export filtered Leads or Clients to an Excel (.xlsx) workbook respecting branch & role isolation."""
+    """Export filtered Leads or Clients to an Excel (.xlsx) workbook respecting branch isolation."""
+    from app.models.user import UserRole
     from app.services.excel_export import build_xlsx_bytes
 
-    role = get_user_role(current_user)
-    is_admin = role == "admin"
-    branch_filter = branch if (is_admin or current_user.branch == "both") else None
+    is_admin = (current_user.role == UserRole.admin or getattr(current_user.role, "value", str(current_user.role)) == "admin")
+    branch_filter = branch if is_admin else None
     items, _ = client_service.list_clients(
         db,
         current_user.id,
@@ -108,7 +104,6 @@ def export_clients_excel(
         is_admin=is_admin,
         branch=current_user.branch,
         branch_filter=branch_filter,
-        role=role,
     )
 
     def _branch_label(b: Optional[str]) -> str:
@@ -168,111 +163,70 @@ def export_clients_excel(
 @router.post("/", response_model=ClientOut, status_code=http_status.HTTP_201_CREATED)
 def create_client(
     data: ClientCreate,
-    idempotency_key: Optional[str] = Header(default=None, alias="Idempotency-Key", max_length=128),
-    current_user: User = Depends(require_role(*_WRITE_ROLES)),
+    current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    enforce_user_rate_limit(str(current_user.id), scope="create_client", limit=20, window_seconds=60)
-    role = get_user_role(current_user)
-    return client_service.create_client(
-        db,
-        data,
-        current_user.id,
-        branch=current_user.branch,
-        is_admin=(role == "admin"),
-        role=role,
-        idempotency_key=idempotency_key,
-    )
+    from app.models.user import UserRole
+    is_admin = (current_user.role == UserRole.admin or getattr(current_user.role, "value", str(current_user.role)) == "admin")
+    return client_service.create_client(db, data, current_user.id, branch=current_user.branch, is_admin=is_admin)
 
 
 @router.get("/{client_id}", response_model=ClientOut)
 def get_client(
     client_id: UUID,
-    current_user: User = Depends(require_auth),
+    current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    role = get_user_role(current_user)
-    return client_service.get_client_or_404(
-        db,
-        client_id,
-        current_user.id,
-        is_admin=(role == "admin"),
-        branch=current_user.branch,
-        role=role,
-    )
+    from app.models.user import UserRole
+    is_admin = (current_user.role == UserRole.admin or getattr(current_user.role, "value", str(current_user.role)) == "admin")
+    return client_service.get_client_or_404(db, client_id, current_user.id, is_admin=is_admin, branch=current_user.branch)
 
 
 @router.put("/{client_id}", response_model=ClientOut)
 def update_client(
     client_id: UUID,
     data: ClientUpdate,
-    current_user: User = Depends(require_role(*_WRITE_ROLES)),
+    current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    role = get_user_role(current_user)
-    return client_service.update_client(
-        db,
-        client_id,
-        data,
-        current_user.id,
-        is_admin=(role == "admin"),
-        branch=current_user.branch,
-        role=role,
-    )
+    from app.models.user import UserRole
+    is_admin = (current_user.role == UserRole.admin or getattr(current_user.role, "value", str(current_user.role)) == "admin")
+    return client_service.update_client(db, client_id, data, current_user.id, is_admin=is_admin, branch=current_user.branch)
 
 
 @router.delete("/{client_id}", status_code=http_status.HTTP_204_NO_CONTENT)
 def delete_client(
     client_id: UUID,
-    current_user: User = Depends(require_role(*_DELETE_ROLES)),
+    current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    role = get_user_role(current_user)
-    client_service.delete_client(
-        db,
-        client_id,
-        current_user.id,
-        is_admin=(role == "admin"),
-        branch=current_user.branch,
-        role=role,
-    )
+    from app.models.user import UserRole
+    is_admin = (current_user.role == UserRole.admin or getattr(current_user.role, "value", str(current_user.role)) == "admin")
+    client_service.delete_client(db, client_id, current_user.id, is_admin=is_admin, branch=current_user.branch)
 
 
 @router.put("/{client_id}/status", response_model=ClientOut)
 def update_client_status(
     client_id: UUID,
     data: StatusUpdateRequest,
-    current_user: User = Depends(require_role(*_WRITE_ROLES)),
+    current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    role = get_user_role(current_user)
-    return client_service.update_status(
-        db,
-        client_id,
-        data,
-        current_user.id,
-        is_admin=(role == "admin"),
-        branch=current_user.branch,
-        role=role,
-    )
+    from app.models.user import UserRole
+    is_admin = (current_user.role == UserRole.admin or getattr(current_user.role, "value", str(current_user.role)) == "admin")
+    return client_service.update_status(db, client_id, data, current_user.id, is_admin=is_admin, branch=current_user.branch)
 
 
 @router.get("/{client_id}/activities", response_model=List[ActivityOut])
 def get_activities(
     client_id: UUID,
     limit: int = Query(50, ge=1, le=200),
-    current_user: User = Depends(require_auth),
+    current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    role = get_user_role(current_user)
-    client_service.get_client_or_404(
-        db,
-        client_id,
-        current_user.id,
-        is_admin=(role == "admin"),
-        branch=current_user.branch,
-        role=role,
-    )
+    from app.models.user import UserRole
+    is_admin = (current_user.role == UserRole.admin or getattr(current_user.role, "value", str(current_user.role)) == "admin")
+    client = client_service.get_client_or_404(db, client_id, current_user.id, is_admin=is_admin, branch=current_user.branch)
     activities = activity_repo.get_for_client(db, client_id, limit)
     result = []
     for a in activities:
@@ -291,18 +245,12 @@ def get_activities(
 def add_activity(
     client_id: UUID,
     data: ActivityCreate,
-    current_user: User = Depends(require_role(*_WRITE_ROLES)),
+    current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    role = get_user_role(current_user)
-    client_service.get_client_or_404(
-        db,
-        client_id,
-        current_user.id,
-        is_admin=(role == "admin"),
-        branch=current_user.branch,
-        role=role,
-    )
+    from app.models.user import UserRole
+    is_admin = (current_user.role == UserRole.admin or getattr(current_user.role, "value", str(current_user.role)) == "admin")
+    client_service.get_client_or_404(db, client_id, current_user.id, is_admin=is_admin, branch=current_user.branch)
     activity = activity_repo.log(
         db,
         client_id=client_id,
@@ -323,18 +271,12 @@ def add_activity(
 @router.get("/{client_id}/follow-ups", response_model=List[FollowUpOut])
 def get_client_follow_ups(
     client_id: UUID,
-    current_user: User = Depends(require_auth),
+    current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    role = get_user_role(current_user)
-    client_service.get_client_or_404(
-        db,
-        client_id,
-        current_user.id,
-        is_admin=(role == "admin"),
-        branch=current_user.branch,
-        role=role,
-    )
+    from app.models.user import UserRole
+    is_admin = (current_user.role == UserRole.admin or getattr(current_user.role, "value", str(current_user.role)) == "admin")
+    client_service.get_client_or_404(db, client_id, current_user.id, is_admin=is_admin, branch=current_user.branch)
     follow_ups = follow_up_repo.get_for_client(db, client_id, current_user.id)
     return [FollowUpOut.model_validate(fu) for fu in follow_ups]
 
@@ -342,31 +284,21 @@ def get_client_follow_ups(
 @router.get("/{client_id}/status-history", response_model=List[StatusHistoryOut])
 def get_status_history(
     client_id: UUID,
-    current_user: User = Depends(require_auth),
+    current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    role = get_user_role(current_user)
-    history = client_service.get_status_history(
-        db,
-        client_id,
-        current_user.id,
-        is_admin=(role == "admin"),
-        branch=current_user.branch,
-        role=role,
-    )
+    from app.models.user import UserRole
+    is_admin = (current_user.role == UserRole.admin or getattr(current_user.role, "value", str(current_user.role)) == "admin")
+    history = client_service.get_status_history(db, client_id, current_user.id, is_admin=is_admin, branch=current_user.branch)
     result = []
     for h in history:
-        result.append(
-            StatusHistoryOut(
-                id=h.id,
-                client_id=h.client_id,
-                from_status={"id": str(h.from_status.id), "name": h.from_status.name, "color": h.from_status.color}
-                if h.from_status
-                else None,
-                to_status={"id": str(h.to_status.id), "name": h.to_status.name, "color": h.to_status.color},
-                changed_by=h.changed_by,
-                notes=h.notes,
-                created_at=h.created_at,
-            )
-        )
+        result.append(StatusHistoryOut(
+            id=h.id,
+            client_id=h.client_id,
+            from_status={"id": str(h.from_status.id), "name": h.from_status.name, "color": h.from_status.color} if h.from_status else None,
+            to_status={"id": str(h.to_status.id), "name": h.to_status.name, "color": h.to_status.color},
+            changed_by=h.changed_by,
+            notes=h.notes,
+            created_at=h.created_at,
+        ))
     return result
