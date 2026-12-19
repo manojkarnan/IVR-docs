@@ -103,8 +103,8 @@ export default function ClientsPage() {
     queryKey: ["clients", page, search, statusId, priority, sortBy, sortDir],
     queryFn: async () => {
       const params = new URLSearchParams({
-        limit: pageSize.toString(),
-        offset: ((page - 1) * pageSize).toString(),
+        page: page.toString(),
+        page_size: pageSize.toString(),
         is_lead: "false",
         sort_by: sortBy,
         sort_dir: sortDir,
@@ -117,7 +117,8 @@ export default function ClientsPage() {
       return res.data;
     },
     placeholderData: keepPreviousData,
-    staleTime: 30_000,
+    staleTime: 0,
+    refetchOnMount: "always",
   });
 
   const handleResetFilters = () => {
