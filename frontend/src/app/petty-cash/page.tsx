@@ -25,9 +25,13 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 
+import dynamic from "next/dynamic";
 import { InlineModuleSecurityWidget } from "@/components/admin/SecuritySettingsSection";
 import Sidebar from "@/components/layout/Sidebar";
-import { PrintablePettyCashSheet } from "@/components/petty-cash/PrintablePettyCashSheet";
+const PrintablePettyCashSheet = dynamic(
+  () => import("@/components/petty-cash/PrintablePettyCashSheet").then((m) => m.PrintablePettyCashSheet),
+  { ssr: false }
+);
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";

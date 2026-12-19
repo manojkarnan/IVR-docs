@@ -168,25 +168,25 @@ function DashboardContent() {
   const { data: stats, isLoading: statsLoading } = useQuery({
     queryKey: ["dashboard-stats", isAdminOrBoth ? branchFilter : "self"],
     queryFn: () => fetchStats(isAdminOrBoth ? branchFilter : undefined),
-    staleTime: 30_000,
+    staleTime: 60_000,
   });
 
   const { data: today, isLoading: todayLoading } = useQuery({
     queryKey: ["dashboard-today"],
     queryFn: fetchToday,
-    staleTime: 30_000,
+    staleTime: 60_000,
   });
 
   const { data: upcoming, isLoading: upcomingLoading } = useQuery({
     queryKey: ["dashboard-upcoming"],
     queryFn: fetchUpcoming,
-    staleTime: 30_000,
+    staleTime: 60_000,
   });
 
   const { data: overdue, isLoading: overdueLoading } = useQuery({
     queryKey: ["dashboard-overdue"],
     queryFn: fetchOverdue,
-    staleTime: 30_000,
+    staleTime: 60_000,
   });
 
   const now = new Date();
