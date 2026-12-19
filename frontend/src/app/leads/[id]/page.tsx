@@ -86,8 +86,7 @@ export default function LeadDetailPage({ params }: { params: Promise<{ id: strin
       const res = await api.get(`/clients/${leadId}`);
       return res.data;
     },
-    staleTime: 0,
-    refetchOnMount: "always",
+    staleTime: 15_000,
   });
 
   // Fetch lead statuses
@@ -97,6 +96,7 @@ export default function LeadDetailPage({ params }: { params: Promise<{ id: strin
       const res = await api.get("/statuses/?category=lead");
       return res.data;
     },
+    staleTime: 5 * 60_000,
   });
 
   // Fetch follow-ups
@@ -106,6 +106,7 @@ export default function LeadDetailPage({ params }: { params: Promise<{ id: strin
       const res = await api.get(`/clients/${leadId}/follow-ups`);
       return res.data;
     },
+    staleTime: 15_000,
   });
 
   // Fetch activities
@@ -115,8 +116,7 @@ export default function LeadDetailPage({ params }: { params: Promise<{ id: strin
       const res = await api.get(`/clients/${leadId}/activities`);
       return res.data;
     },
-    staleTime: 0,
-    refetchOnMount: "always",
+    staleTime: 15_000,
   });
 
   // Update Lead
@@ -136,20 +136,35 @@ export default function LeadDetailPage({ params }: { params: Promise<{ id: strin
     },
   });
 
-  // Change Status
+  // Change Status (optimistic update for instant UI reflection)
   const statusMutation = useMutation({
     mutationFn: async (statusId: string) => {
       const res = await api.put(`/clients/${leadId}/status`, { status_id: statusId });
       return res.data;
     },
-    onSuccess: () => {
+    onMutate: async (statusId: string) => {
+      await queryClient.cancelQueries({ queryKey: ["lead", leadId] });
+      const previous = queryClient.getQueryData<Client>(["lead", leadId]);
+      const nextStatus = statuses?.find((s) => s.id === statusId);
+      if (previous && nextStatus) {
+        queryClient.setQueryData<Client>(["lead", leadId], {
+          ...previous,
+          current_status: nextStatus,
+        });
+      }
+      return { previous };
+    },
+    onSuccess: (updatedLead) => {
+      queryClient.setQueryData<Client>(["lead", leadId], updatedLead);
       toast.success("Lead status updated!");
-      queryClient.invalidateQueries({ queryKey: ["lead", leadId] });
       queryClient.invalidateQueries({ queryKey: ["leads"] });
       queryClient.invalidateQueries({ queryKey: ["client-activities", leadId] });
       queryClient.invalidateQueries({ queryKey: ["dashboard-stats"] });
     },
-    onError: (err: any) => {
+    onError: (err: any, _statusId, context) => {
+      if (context?.previous) {
+        queryClient.setQueryData(["lead", leadId], context.previous);
+      }
       toast.error(extractErrorMessage(err, "Failed to update status"));
     },
   });

@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useQuery, useMutation, useQueryClient, keepPreviousData } from "@tanstack/react-query";
 import Link from "next/link";
 import {
   UserPlus,
@@ -28,6 +28,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import api from "@/lib/api";
 import type { ClientListItem, PaginatedResponse, Status } from "@/lib/types";
+import { useDebouncedValue } from "@/lib/useDebouncedValue";
 import {
   priorityColor,
   priorityLabel,
@@ -38,6 +39,7 @@ import {
 
 export default function LeadsPage() {
   const [search, setSearch] = useState("");
+  const debouncedSearch = useDebouncedValue(search, 300);
   const [statusId, setStatusId] = useState("");
   const [priority, setPriority] = useState("");
   const [sortBy, setSortBy] = useState<"created_at" | "status">("created_at");
@@ -88,12 +90,12 @@ export default function LeadsPage() {
       const { data } = await api.get("/statuses/?category=lead");
       return data;
     },
-    staleTime: 60_000,
+    staleTime: 5 * 60_000,
   });
 
   // Fetch leads
   const { data, isLoading, isError } = useQuery<PaginatedResponse<ClientListItem>>({
-    queryKey: ["leads", page, search, statusId, priority, sortBy, sortDir],
+    queryKey: ["leads", page, debouncedSearch, statusId, priority, sortBy, sortDir],
     queryFn: async () => {
       const params = new URLSearchParams({
         page: page.toString(),
@@ -102,13 +104,15 @@ export default function LeadsPage() {
         sort_by: sortBy,
         sort_dir: sortDir,
       });
-      if (search.trim()) params.set("search", search.trim());
+      if (debouncedSearch.trim()) params.set("search", debouncedSearch.trim());
       if (statusId) params.set("status_id", statusId);
       if (priority) params.set("priority", priority);
 
       const res = await api.get(`/clients/?${params.toString()}`);
       return res.data;
     },
+    placeholderData: keepPreviousData,
+    staleTime: 20_000,
   });
 
   const handleResetFilters = () => {
@@ -148,39 +152,86 @@ export default function LeadsPage() {
     }
   };
 
-  // Mutation: Quick status update
+  // Mutation: Quick status update (optimistic update for instant UI reflection)
   const statusMutation = useMutation({
     mutationFn: async ({ clientId, statusId }: { clientId: string; statusId: string }) => {
       const res = await api.put(`/clients/${clientId}/status`, { status_id: statusId });
       return res.data;
     },
-    onSuccess: (_, variables) => {
-      queryClient.invalidateQueries({ queryKey: ["leads"] });
-      queryClient.invalidateQueries({ queryKey: ["client", variables.clientId] });
+    onMutate: async (variables) => {
+      await queryClient.cancelQueries({ queryKey: ["leads"] });
+      const previousLists = queryClient.getQueriesData<PaginatedResponse<ClientListItem>>({
+        queryKey: ["leads"],
+      });
+      const nextStatus = statuses?.find((s) => s.id === variables.statusId);
+      if (nextStatus) {
+        queryClient.setQueriesData<PaginatedResponse<ClientListItem>>(
+          { queryKey: ["leads"] },
+          (old) =>
+            old
+              ? {
+                  ...old,
+                  items: old.items.map((item) =>
+                    item.id === variables.clientId
+                      ? { ...item, current_status: nextStatus }
+                      : item
+                  ),
+                }
+              : old
+        );
+      }
+      return { previousLists };
+    },
+    onSuccess: (updatedLead, variables) => {
+      queryClient.setQueryData(["lead", variables.clientId], updatedLead);
       queryClient.invalidateQueries({ queryKey: ["client-activities", variables.clientId] });
       queryClient.invalidateQueries({ queryKey: ["dashboard-stats"] });
       toast.success("Status updated");
     },
-    onError: (err: any) => {
+    onError: (err: any, _variables, context) => {
+      context?.previousLists?.forEach(([key, snapshot]) => {
+        queryClient.setQueryData(key, snapshot);
+      });
       toast.error(extractErrorMessage(err, "Failed to update status"));
     },
   });
 
-  // Mutation: Convert Lead to Client
+  // Mutation: Convert Lead to Client (optimistic removal from Leads list)
   const convertMutation = useMutation({
     mutationFn: async ({ clientId, name }: { clientId: string; name: string }) => {
       const res = await api.put(`/clients/${clientId}`, { is_lead: false });
       return { data: res.data, name };
     },
+    onMutate: async (variables) => {
+      await queryClient.cancelQueries({ queryKey: ["leads"] });
+      const previousLists = queryClient.getQueriesData<PaginatedResponse<ClientListItem>>({
+        queryKey: ["leads"],
+      });
+      queryClient.setQueriesData<PaginatedResponse<ClientListItem>>(
+        { queryKey: ["leads"] },
+        (old) => {
+          if (!old) return old;
+          const nextItems = old.items.filter((item) => item.id !== variables.clientId);
+          return {
+            ...old,
+            items: nextItems,
+            total: Math.max(0, old.total - (old.items.length - nextItems.length)),
+          };
+        }
+      );
+      return { previousLists };
+    },
     onSuccess: (result, variables) => {
-      queryClient.invalidateQueries({ queryKey: ["leads"] });
       queryClient.invalidateQueries({ queryKey: ["clients"] });
       queryClient.invalidateQueries({ queryKey: ["client", variables.clientId] });
       queryClient.invalidateQueries({ queryKey: ["client-activities", variables.clientId] });
       queryClient.invalidateQueries({ queryKey: ["dashboard-stats"] });
       toast.success(`"${result.name}" converted to Client!`);
     },
-    onError: (err: any) => {
+    onError: (err: any, _variables, context) => {
+      context?.previousLists?.forEach(([key, snapshot]) => {
+        queryClient.setQueryData(key, snapshot);
+      });
       toast.error(extractErrorMessage(err, "Failed to convert lead"));
     },
   });

@@ -31,9 +31,13 @@ import {
   Printer,
 } from "lucide-react";
 import { toast } from "sonner";
+import dynamic from "next/dynamic";
 import RequireAuth from "@/components/auth/RequireAuth";
 import Sidebar from "@/components/layout/Sidebar";
-import { PrintableClientSheet } from "@/components/clients/PrintableClientSheet";
+const PrintableClientSheet = dynamic(
+  () => import("@/components/clients/PrintableClientSheet").then((m) => m.PrintableClientSheet),
+  { ssr: false }
+);
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input, Textarea } from "@/components/ui/input";
@@ -212,7 +216,7 @@ export default function ClientDetailPage({ params }: { params: Promise<{ id: str
     staleTime: 15_000,
   });
 
-  // Mutation: Change Status
+  // Mutation: Change Status (optimistic update for instant UI reflection)
   const statusMutation = useMutation({
     mutationFn: async (statusId: string) => {
       const res = await api.put(`/clients/${clientId}/status`, {
@@ -220,14 +224,29 @@ export default function ClientDetailPage({ params }: { params: Promise<{ id: str
       });
       return res.data;
     },
-    onSuccess: () => {
+    onMutate: async (statusId: string) => {
+      await queryClient.cancelQueries({ queryKey: ["client", clientId] });
+      const previous = queryClient.getQueryData<Client>(["client", clientId]);
+      const nextStatus = statuses?.find((s) => s.id === statusId);
+      if (previous && nextStatus) {
+        queryClient.setQueryData<Client>(["client", clientId], {
+          ...previous,
+          current_status: nextStatus,
+        });
+      }
+      return { previous };
+    },
+    onSuccess: (updatedClient) => {
+      queryClient.setQueryData<Client>(["client", clientId], updatedClient);
       toast.success("Client status updated!");
-      queryClient.invalidateQueries({ queryKey: ["client", clientId] });
       queryClient.invalidateQueries({ queryKey: ["client-activities", clientId] });
       queryClient.invalidateQueries({ queryKey: ["clients"] });
       queryClient.invalidateQueries({ queryKey: ["dashboard-stats"] });
     },
-    onError: () => {
+    onError: (_err, _statusId, context) => {
+      if (context?.previous) {
+        queryClient.setQueryData(["client", clientId], context.previous);
+      }
       toast.error("Failed to update status");
     },
   });

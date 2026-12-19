@@ -124,16 +124,34 @@ function FollowUpsContent() {
     staleTime: 30_000,
   });
 
-  // Mutation: Complete Follow-up
+  // Mutation: Complete Follow-up (optimistic update for instant UI reflection)
   const completeMutation = useMutation({
     mutationFn: async (id: string) => {
       setPendingAction({ id, type: "complete" });
       const res = await api.post(`/follow-ups/${id}/complete`, {});
       return res.data;
     },
+    onMutate: async (id: string) => {
+      await queryClient.cancelQueries({ queryKey: ["follow-ups"] });
+      const previousLists = queryClient.getQueriesData<PaginatedResponse<FollowUp>>({
+        queryKey: ["follow-ups"],
+      });
+      queryClient.setQueriesData<PaginatedResponse<FollowUp>>(
+        { queryKey: ["follow-ups"] },
+        (old) =>
+          old
+            ? {
+                ...old,
+                items: old.items.map((item) =>
+                  item.id === id ? { ...item, status: "completed" as const } : item
+                ),
+              }
+            : old
+      );
+      return { previousLists };
+    },
     onSuccess: () => {
       toast.success("Follow-up marked as completed!");
-      queryClient.invalidateQueries({ queryKey: ["follow-ups"] });
       queryClient.invalidateQueries({ queryKey: ["dashboard-stats"] });
       queryClient.invalidateQueries({ queryKey: ["dashboard-today"] });
       queryClient.invalidateQueries({ queryKey: ["dashboard-upcoming"] });
@@ -142,7 +160,10 @@ function FollowUpsContent() {
         queryClient.invalidateQueries({ queryKey: ["activity-timeline"] });
       }
     },
-    onError: (err: unknown) => {
+    onError: (err: unknown, _id, context) => {
+      context?.previousLists?.forEach(([key, snapshot]) => {
+        queryClient.setQueryData(key, snapshot);
+      });
       toast.error(extractErrorMessage(err, "Failed to complete follow-up"));
     },
     onSettled: () => {
@@ -150,22 +171,43 @@ function FollowUpsContent() {
     },
   });
 
-  // Mutation: Cancel Follow-up
+  // Mutation: Cancel Follow-up (optimistic update for instant UI reflection)
   const cancelMutation = useMutation({
     mutationFn: async (id: string) => {
       setPendingAction({ id, type: "cancel" });
       const res = await api.post(`/follow-ups/${id}/cancel`, {});
       return res.data;
     },
+    onMutate: async (id: string) => {
+      await queryClient.cancelQueries({ queryKey: ["follow-ups"] });
+      const previousLists = queryClient.getQueriesData<PaginatedResponse<FollowUp>>({
+        queryKey: ["follow-ups"],
+      });
+      queryClient.setQueriesData<PaginatedResponse<FollowUp>>(
+        { queryKey: ["follow-ups"] },
+        (old) =>
+          old
+            ? {
+                ...old,
+                items: old.items.map((item) =>
+                  item.id === id ? { ...item, status: "cancelled" as const } : item
+                ),
+              }
+            : old
+      );
+      return { previousLists };
+    },
     onSuccess: () => {
       toast.success("Follow-up cancelled");
-      queryClient.invalidateQueries({ queryKey: ["follow-ups"] });
       queryClient.invalidateQueries({ queryKey: ["dashboard-stats"] });
       if (showBothSections) {
         queryClient.invalidateQueries({ queryKey: ["activity-timeline"] });
       }
     },
-    onError: (err: unknown) => {
+    onError: (err: unknown, _id, context) => {
+      context?.previousLists?.forEach(([key, snapshot]) => {
+        queryClient.setQueryData(key, snapshot);
+      });
       toast.error(extractErrorMessage(err, "Failed to cancel follow-up"));
     },
     onSettled: () => {

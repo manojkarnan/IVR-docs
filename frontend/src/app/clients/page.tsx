@@ -24,6 +24,7 @@ import Sidebar from "@/components/layout/Sidebar";
 import { Button } from "@/components/ui/button";
 import api from "@/lib/api";
 import type { ClientListItem, PaginatedResponse, Status } from "@/lib/types";
+import { useDebouncedValue } from "@/lib/useDebouncedValue";
 import {
   formatDateDDMMYYYY,
   priorityColor,
@@ -47,6 +48,7 @@ function getStatusSelectStyle(hasStatus: boolean) {
 
 export default function ClientsPage() {
   const [search, setSearch] = useState("");
+  const debouncedSearch = useDebouncedValue(search, 300);
   const [statusId, setStatusId] = useState("");
   const [priority, setPriority] = useState("");
   const [sortBy, setSortBy] = useState<"created_at" | "name" | "branch" | "status">("created_at");
@@ -100,7 +102,7 @@ export default function ClientsPage() {
 
   // Fetch clients
   const { data, isLoading, isError } = useQuery<PaginatedResponse<ClientListItem>>({
-    queryKey: ["clients", page, search, statusId, priority, sortBy, sortDir],
+    queryKey: ["clients", page, debouncedSearch, statusId, priority, sortBy, sortDir],
     queryFn: async () => {
       const params = new URLSearchParams({
         page: page.toString(),
@@ -109,7 +111,7 @@ export default function ClientsPage() {
         sort_by: sortBy,
         sort_dir: sortDir,
       });
-      if (search.trim()) params.set("search", search.trim());
+      if (debouncedSearch.trim()) params.set("search", debouncedSearch.trim());
       if (statusId) params.set("status_id", statusId);
       if (priority) params.set("priority", priority);
 
@@ -164,19 +166,53 @@ export default function ClientsPage() {
 
   const queryClient = useQueryClient();
 
+  const prefetchClient = (id: string) => {
+    void queryClient.prefetchQuery({
+      queryKey: ["client", id],
+      queryFn: async () => (await api.get(`/clients/${id}`)).data,
+      staleTime: 15_000,
+    });
+  };
+
   const statusMutation = useMutation({
     mutationFn: async ({ clientId, statusId }: { clientId: string; statusId: string }) => {
       const res = await api.put(`/clients/${clientId}/status`, { status_id: statusId });
       return res.data;
     },
-    onSuccess: (_, variables) => {
-      queryClient.invalidateQueries({ queryKey: ["clients"] });
-      queryClient.invalidateQueries({ queryKey: ["client", variables.clientId] });
+    onMutate: async (variables) => {
+      await queryClient.cancelQueries({ queryKey: ["clients"] });
+      const previousLists = queryClient.getQueriesData<PaginatedResponse<ClientListItem>>({
+        queryKey: ["clients"],
+      });
+      const nextStatus = statuses?.find((s) => s.id === variables.statusId);
+      if (nextStatus) {
+        queryClient.setQueriesData<PaginatedResponse<ClientListItem>>(
+          { queryKey: ["clients"] },
+          (old) =>
+            old
+              ? {
+                  ...old,
+                  items: old.items.map((item) =>
+                    item.id === variables.clientId
+                      ? { ...item, current_status: nextStatus }
+                      : item
+                  ),
+                }
+              : old
+        );
+      }
+      return { previousLists };
+    },
+    onSuccess: (updatedClient, variables) => {
+      queryClient.setQueryData(["client", variables.clientId], updatedClient);
       queryClient.invalidateQueries({ queryKey: ["client-activities", variables.clientId] });
       queryClient.invalidateQueries({ queryKey: ["dashboard-stats"] });
       toast.success("Status updated");
     },
-    onError: (err: unknown) => {
+    onError: (err: unknown, _variables, context) => {
+      context?.previousLists?.forEach(([key, snapshot]) => {
+        queryClient.setQueryData(key, snapshot);
+      });
       toast.error(extractErrorMessage(err, "Failed to update status"));
     },
   });
@@ -707,7 +743,11 @@ export default function ClientsPage() {
 
                           {/* Details */}
                           <td className="py-4 px-4 text-center align-middle whitespace-nowrap">
-                            <Link href={`/clients/${client.id}`} className="inline-flex">
+                            <Link
+                              href={`/clients/${client.id}`}
+                              className="inline-flex"
+                              onMouseEnter={() => prefetchClient(client.id)}
+                            >
                               <Button
                                 variant="outline"
                                 size="sm"
