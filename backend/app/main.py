@@ -5,7 +5,6 @@ from fastapi.responses import JSONResponse, RedirectResponse
 from contextlib import asynccontextmanager
 import asyncio
 import logging
-import os
 import time
 
 from app.core.config import settings
@@ -166,11 +165,6 @@ def _ensure_performance_indexes():
         "CREATE INDEX IF NOT EXISTS idx_follow_ups_client_deleted_status ON follow_ups (client_id, deleted_at, status)",
         "CREATE INDEX IF NOT EXISTS idx_follow_ups_branch_deleted_status_date ON follow_ups (branch, deleted_at, status, follow_up_date)",
         "CREATE INDEX IF NOT EXISTS idx_clients_deleted_lead_branch_created ON clients (deleted_at, is_lead, branch, created_at)",
-        "CREATE INDEX IF NOT EXISTS idx_clients_deleted_lead_branch_priority_created ON clients (deleted_at, is_lead, branch, priority, created_at)",
-        "CREATE INDEX IF NOT EXISTS idx_clients_status_deleted ON clients (current_status_id, deleted_at)",
-        "CREATE INDEX IF NOT EXISTS idx_clients_priority_deleted ON clients (priority, deleted_at)",
-        "CREATE INDEX IF NOT EXISTS idx_clients_created_at ON clients (created_at)",
-        "CREATE INDEX IF NOT EXISTS idx_clients_updated_at ON clients (updated_at)",
         "CREATE INDEX IF NOT EXISTS idx_clients_assigned_deleted ON clients (assigned_to, deleted_at)",
         "CREATE INDEX IF NOT EXISTS idx_clients_created_deleted ON clients (created_by, deleted_at)",
         "CREATE INDEX IF NOT EXISTS idx_notifications_user_read_created ON notifications (user_id, is_read, created_at)",
@@ -188,30 +182,23 @@ def _ensure_performance_indexes():
         logging.warning("Index creation check error (ignored): %s", e)
 
 
-_IS_VERCEL = bool(os.getenv("VERCEL"))
-_schema_initialized = False
-
-
 def _allow_schema_init() -> bool:
-    """Allow idempotent schema creation/seeding on non-serverless startup."""
-    return not _IS_VERCEL and engine.dialect.name in ("sqlite", "postgresql")
-
-
-def _init_schema_once() -> None:
-    global _schema_initialized
-    if _schema_initialized or not _allow_schema_init():
-        return
-    Base.metadata.create_all(bind=engine)
-    _migrate_notification_sent_column()
-    _ensure_performance_indexes()
-    _schema_initialized = True
+    """Allow idempotent schema creation/seeding on startup (skip heavy DDL in Vercel serverless)."""
+    import os
+    if os.environ.get("VERCEL") and os.environ.get("AUTO_SCHEMA_INIT") != "1":
+        return False
+    return engine.dialect.name in ("sqlite", "postgresql")
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Startup — run idempotent schema init at most once and skip DDL/background loop on Vercel serverless
+    import os
+
+    # Startup — create tables & seed once when schema initialization is enabled
     if _allow_schema_init():
-        _init_schema_once()
+        Base.metadata.create_all(bind=engine)
+        _migrate_notification_sent_column()
+        _ensure_performance_indexes()
         db = SessionLocal()
         try:
             seed_branches(db)
@@ -219,14 +206,14 @@ async def lifespan(app: FastAPI):
         finally:
             db.close()
 
+    # Background scheduler only runs cleanly in persistent server processes (not serverless)
     scheduler_task = None
-    if not _IS_VERCEL:
+    if not os.environ.get("VERCEL"):
         from app.services.scheduler import follow_up_scheduler_loop
         scheduler_task = asyncio.create_task(follow_up_scheduler_loop())
 
     yield
 
-    # Shutdown — cancel the scheduler
     if scheduler_task is not None:
         scheduler_task.cancel()
         try:
@@ -246,6 +233,15 @@ app = FastAPI(
     openapi_url="/api/openapi.json",
     lifespan=lifespan,
 )
+
+# Security & compression headers
+@app.middleware("http")
+async def add_security_headers(request: Request, call_next):
+    response = await call_next(request)
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+    return response
+
 
 # GZip compression for JSON responses (>= 500 bytes)
 app.add_middleware(GZipMiddleware, minimum_size=500)
@@ -280,7 +276,15 @@ async def log_request_timing(request: Request, call_next):
 
 @app.exception_handler(Exception)
 async def global_exception_handler(request: Request, exc: Exception):
-    logging.getLogger("leadflow").exception("Unhandled server error on %s %s", request.method, request.url.path)
+    from app.core.logging_utils import log_structured_event
+    log_structured_event(
+        logging.ERROR,
+        "unhandled_server_error",
+        method=request.method,
+        path=request.url.path,
+        status_code=500,
+        error_type=type(exc).__name__,
+    )
     return JSONResponse(
         status_code=500,
         content={"detail": "An internal server error occurred. Please try again later."},

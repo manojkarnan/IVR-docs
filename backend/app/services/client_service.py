@@ -1,14 +1,17 @@
-from typing import Optional, List, Tuple
+import logging
+from typing import List, Optional, Tuple
 from uuid import UUID
-from sqlalchemy.orm import Session, joinedload
-from fastapi import HTTPException, status
 
-from app.models.client import Client, Priority, LeadSource
+from fastapi import HTTPException, status
+from sqlalchemy.orm import Session
+
+from app.core.logging_utils import log_structured_event
+from app.models.activity import ActivityType
+from app.models.client import Client, LeadSource, Priority
 from app.models.status import Status
 from app.models.status_history import StatusHistory
-from app.models.activity import ActivityType
-from app.repositories.client_repo import client_repo
 from app.repositories.activity_repo import activity_repo
+from app.repositories.client_repo import client_repo
 from app.schemas.client import ClientCreate, ClientUpdate, StatusUpdateRequest
 
 
@@ -20,8 +23,11 @@ class ClientService:
         user_id: UUID,
         is_admin: bool = False,
         branch: Optional[str] = None,
+        role: Optional[str] = None,
     ) -> Client:
-        client = client_repo.get_by_id(db, client_id, user_id, is_admin=is_admin, branch=branch)
+        client = client_repo.get_by_id(
+            db, client_id, user_id, is_admin=is_admin, branch=branch, role=role
+        )
         if not client:
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Client not found")
         return client
@@ -39,36 +45,74 @@ class ClientService:
         user_id: UUID,
         branch: Optional[str] = None,
         is_admin: bool = False,
+        role: Optional[str] = None,
+        idempotency_key: Optional[str] = None,
     ) -> Client:
-        # Validate status if provided
+        clean_ikey = idempotency_key.strip() if idempotency_key else None
+        if clean_ikey:
+            existing = client_repo.get_by_idempotency_key(db, user_id, clean_ikey)
+            if existing:
+                return existing
+
         if data.current_status_id:
             self.get_status_or_404(db, data.current_status_id)
 
-        client = client_repo.create(db, data, user_id, branch=branch, is_admin=is_admin)
+        from app.models.activity import Activity
+        from sqlalchemy.exc import IntegrityError
 
-        # Auto-log activity
-        activity_repo.log(
+        client = client_repo.create(
             db,
-            client_id=client.id,
-            activity_type=ActivityType.client_created,
-            title="Client created",
-            description=f"{client.name} was added to the system ({client.branch.capitalize()} Branch)",
-            user_id=user_id,
+            data,
+            user_id,
+            branch=branch,
+            is_admin=is_admin,
+            role=role,
+            idempotency_key=clean_ikey,
+            commit=False,
         )
 
-        # Record initial status if set
-        if data.current_status_id:
-            history = StatusHistory(
+        # Queue initial activity & status history in the same single transaction
+        db.add(
+            Activity(
                 client_id=client.id,
-                from_status_id=None,
-                to_status_id=data.current_status_id,
-                changed_by=user_id,
-                notes="Initial status",
+                user_id=user_id,
+                type=ActivityType.client_created,
+                title="Client created",
+                description=f"{client.name} was added to the system ({client.branch.capitalize()} Branch)",
             )
-            db.add(history)
+        )
 
-        db.commit()
+        if data.current_status_id:
+            db.add(
+                StatusHistory(
+                    client_id=client.id,
+                    from_status_id=None,
+                    to_status_id=data.current_status_id,
+                    changed_by=user_id,
+                    notes="Initial status",
+                )
+            )
+
+        try:
+            db.commit()
+        except IntegrityError:
+            db.rollback()
+            raise HTTPException(
+                status_code=status.HTTP_409_CONFLICT,
+                detail="Client already exists with this phone number or email address",
+            )
         db.refresh(client)
+
+        log_structured_event(
+            logging.INFO,
+            "client_created",
+            method="POST",
+            path="/api/v1/clients",
+            status_code=201,
+            user_id=str(user_id),
+            entity_id=str(client.id),
+            branch=client.branch,
+        )
         return client
 
     def update_client(
@@ -79,13 +123,15 @@ class ClientService:
         user_id: UUID,
         is_admin: bool = False,
         branch: Optional[str] = None,
+        role: Optional[str] = None,
     ) -> Client:
-        client = self.get_client_or_404(db, client_id, user_id, is_admin=is_admin, branch=branch)
+        client = self.get_client_or_404(
+            db, client_id, user_id, is_admin=is_admin, branch=branch, role=role
+        )
 
         if data.current_status_id and data.current_status_id != client.current_status_id:
             self.get_status_or_404(db, data.current_status_id)
 
-        # Detect granular changes to log in activity timeline
         dump = data.model_dump(exclude_unset=True)
         changes = []
         for field, val in dump.items():
@@ -109,15 +155,15 @@ class ClientService:
                 elif field == "address":
                     changes.append("Address updated")
                 elif field == "company_name":
-                    changes.append(f"Company updated to '{val}'" if val else "Company name cleared")
+                    changes.append("Company updated" if val else "Company name cleared")
                 elif field == "name":
-                    changes.append(f"Contact Name updated to '{val}'")
+                    changes.append("Contact Name updated")
                 elif field == "phone":
-                    changes.append(f"Phone Number updated to '{val}'")
+                    changes.append("Phone Number updated")
                 elif field == "email":
-                    changes.append(f"Email updated to '{val}'" if val else "Email cleared")
+                    changes.append("Email updated" if val else "Email cleared")
                 elif field == "alternate_phone":
-                    changes.append(f"Alternate Phone updated to '{val}'" if val else "Alternate Phone cleared")
+                    changes.append("Alternate Phone updated" if val else "Alternate Phone cleared")
                 elif field == "designation":
                     changes.append(f"Designation updated to '{val}'" if val else "Designation cleared")
                 elif field == "lead_source":
@@ -167,14 +213,16 @@ class ClientService:
         user_id: UUID,
         is_admin: bool = False,
         branch: Optional[str] = None,
+        role: Optional[str] = None,
     ) -> Client:
-        client = self.get_client_or_404(db, client_id, user_id, is_admin=is_admin, branch=branch)
+        client = self.get_client_or_404(
+            db, client_id, user_id, is_admin=is_admin, branch=branch, role=role
+        )
         new_status = self.get_status_or_404(db, data.status_id)
 
         old_status_id = client.current_status_id
         old_status = client.current_status
 
-        # Record history
         history = StatusHistory(
             client_id=client.id,
             from_status_id=old_status_id,
@@ -184,10 +232,8 @@ class ClientService:
         )
         db.add(history)
 
-        # Update client status
         client.current_status_id = data.status_id
 
-        # Log activity
         from_name = old_status.name if old_status else "None"
         activity_repo.log(
             db,
@@ -210,8 +256,11 @@ class ClientService:
         user_id: UUID,
         is_admin: bool = False,
         branch: Optional[str] = None,
+        role: Optional[str] = None,
     ) -> None:
-        client = self.get_client_or_404(db, client_id, user_id, is_admin=is_admin, branch=branch)
+        client = self.get_client_or_404(
+            db, client_id, user_id, is_admin=is_admin, branch=branch, role=role
+        )
         client_repo.soft_delete(db, client)
 
     def list_clients(
@@ -226,12 +275,11 @@ class ClientService:
         sort_by: str = "created_at",
         sort_dir: str = "desc",
         page: int = 1,
-        page_size: int = 25,
-        limit: Optional[int] = None,
-        offset: Optional[int] = None,
+        page_size: int = 20,
         is_admin: bool = False,
         branch: Optional[str] = None,
         branch_filter: Optional[str] = None,
+        role: Optional[str] = None,
     ) -> Tuple[List[Client], int]:
         return client_repo.get_list(
             db,
@@ -245,11 +293,10 @@ class ClientService:
             sort_dir=sort_dir,
             page=page,
             page_size=page_size,
-            limit=limit,
-            offset=offset,
             is_admin=is_admin,
             branch=branch,
             branch_filter=branch_filter,
+            role=role,
         )
 
     def get_status_history(
@@ -259,14 +306,11 @@ class ClientService:
         user_id: UUID,
         is_admin: bool = False,
         branch: Optional[str] = None,
+        role: Optional[str] = None,
     ) -> List[StatusHistory]:
-        self.get_client_or_404(db, client_id, user_id, is_admin=is_admin, branch=branch)
+        self.get_client_or_404(db, client_id, user_id, is_admin=is_admin, branch=branch, role=role)
         return (
             db.query(StatusHistory)
-            .options(
-                joinedload(StatusHistory.from_status),
-                joinedload(StatusHistory.to_status),
-            )
             .filter(StatusHistory.client_id == client_id)
             .order_by(StatusHistory.created_at.desc())
             .all()

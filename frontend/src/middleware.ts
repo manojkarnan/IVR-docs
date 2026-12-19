@@ -4,52 +4,70 @@ import type { NextRequest } from "next/server";
 const rawApiUrl = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
 const backendOrigin = rawApiUrl.replace(/\/api\/?$/, "").replace(/\/$/, "");
 
-const SECTION_COOKIES: Record<string, string> = {
-  material_spec: "lf_material_spec_access",
-  petty_cash: "lf_petty_cash_access",
-  payroll: "lf_payroll_access",
-};
+const CRM_PROTECTED_PREFIXES = [
+  "/dashboard",
+  "/clients",
+  "/leads",
+  "/follow-ups",
+  "/notifications",
+  "/admin",
+  "/security-settings",
+];
 
-// Short-lived in-memory cache so repeated navigations skip backend round-trips.
-// Safe if empty after serverless/edge isolate recycle.
-const ACCESS_CACHE_TTL_MS = 60_000;
-const ACCESS_CACHE_MAX_SIZE = 500;
-const accessCache = new Map<string, number>();
+function isCrmProtected(pathname: string): boolean {
+  return CRM_PROTECTED_PREFIXES.some(
+    (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)
+  );
+}
 
-function isJwtUnexpiredLocally(token: string): boolean {
-  const parts = token.split(".");
-  if (parts.length !== 3 || !parts[1]) return false;
+function buildRedirectUrl(request: NextRequest, pathname: string, search: string): URL {
+  const host = request.headers.get("host") || request.headers.get("x-forwarded-host");
+  const proto = (
+    request.headers.get("x-forwarded-proto") ||
+    request.nextUrl.protocol.replace(":", "") ||
+    "http"
+  )
+    .split(",")[0]
+    .trim();
+  const base = host ? `${proto}://${host}` : request.url;
+  const url = new URL(pathname, base);
+  url.search = search;
+  return url;
+}
+
+async function fetchWithTimeout(
+  url: string,
+  init: RequestInit,
+  timeoutMs = 5000
+): Promise<Response> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
-    const base64 = parts[1].replace(/-/g, "+").replace(/_/g, "/");
-    const padded = base64 + "=".repeat((4 - (base64.length % 4)) % 4);
-    const payload = JSON.parse(atob(padded)) as { exp?: number };
-    if (typeof payload.exp !== "number") return false;
-    return payload.exp * 1000 > Date.now();
+    return await fetch(url, { ...init, signal: controller.signal });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function isUnexpiredAccessJwt(token: string): boolean {
+  try {
+    const parts = token.split(".");
+    if (parts.length !== 3) return false;
+    const b64 = parts[1].replace(/-/g, "+").replace(/_/g, "/");
+    const padded = b64 + "=".repeat((4 - (b64.length % 4)) % 4);
+    const payload = JSON.parse(atob(padded)) as { exp?: number; type?: string };
+    return (
+      payload.type === "access" &&
+      typeof payload.exp === "number" &&
+      payload.exp * 1000 > Date.now() + 5000
+    );
   } catch {
     return false;
   }
 }
 
-function getCachedAccess(cacheKey: string): boolean {
-  const expiresAt = accessCache.get(cacheKey);
-  if (!expiresAt) return false;
-  if (Date.now() >= expiresAt) {
-    accessCache.delete(cacheKey);
-    return false;
-  }
-  return true;
-}
-
-function setCachedAccess(cacheKey: string) {
-  if (accessCache.size >= ACCESS_CACHE_MAX_SIZE) {
-    const firstKey = accessCache.keys().next().value;
-    if (firstKey !== undefined) accessCache.delete(firstKey);
-  }
-  accessCache.set(cacheKey, Date.now() + ACCESS_CACHE_TTL_MS);
-}
-
 export async function middleware(request: NextRequest) {
-  const { pathname } = request.nextUrl;
+  const { pathname, search } = request.nextUrl;
 
   const section =
     pathname === "/material-spec" || pathname.startsWith("/material-spec/")
@@ -60,44 +78,88 @@ export async function middleware(request: NextRequest) {
           ? "payroll"
           : null;
 
-  if (!section) {
-    return NextResponse.next();
-  }
-
-  const cookieName = SECTION_COOKIES[section];
-  const token = request.cookies.get(cookieName)?.value || "";
-
-  // Fast local check: redirect immediately if cookie is missing, malformed, or expired.
-  if (token && isJwtUnexpiredLocally(token)) {
-    const cacheKey = `${section}:${token}`;
-    if (getCachedAccess(cacheKey)) {
-      return NextResponse.next();
-    }
-
+  if (section) {
     try {
-      const res = await fetch(
+      const res = await fetchWithTimeout(
         `${backendOrigin}/api/v1/section-access/check?section=${section}`,
         {
           method: "GET",
-          headers: {
-            cookie: `${cookieName}=${token}`,
-          },
+          headers: { cookie: request.headers.get("cookie") || "" },
           cache: "no-store",
         }
       );
       if (res.ok) {
-        setCachedAccess(cacheKey);
         return NextResponse.next();
       }
     } catch {
       // Fail closed if backend verification is unavailable
     }
+
+    const loginUrl = buildRedirectUrl(
+      request,
+      "/login",
+      section === "payroll"
+        ? "?portal=payroll"
+        : `?expand=${encodeURIComponent(section)}`
+    );
+    return NextResponse.redirect(loginUrl);
   }
 
-  const loginUrl =
-    section === "payroll"
-      ? new URL("/login?portal=payroll", request.url)
-      : new URL(`/login?expand=${section}`, request.url);
+  if (!isCrmProtected(pathname)) {
+    return NextResponse.next();
+  }
+
+  const accessCookie = request.cookies.get("leadflow_access_token")?.value;
+  const refreshCookie = request.cookies.get("leadflow_refresh_token")?.value;
+  const cookieHeader = request.headers.get("cookie") || "";
+
+  if (!accessCookie && !refreshCookie) {
+    const loginUrl = buildRedirectUrl(
+      request,
+      "/login",
+      `?next=${encodeURIComponent(`${pathname}${search}`)}`
+    );
+    return NextResponse.redirect(loginUrl);
+  }
+
+  if (accessCookie && isUnexpiredAccessJwt(accessCookie)) {
+    return NextResponse.next();
+  }
+
+  try {
+    if (refreshCookie) {
+      const refreshRes = await fetchWithTimeout(
+        `${backendOrigin}/api/v1/auth/refresh`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json", cookie: cookieHeader },
+          body: JSON.stringify({ refresh_token: refreshCookie }),
+          cache: "no-store",
+        }
+      );
+      if (refreshRes.ok) {
+        const nextRes = NextResponse.next();
+        const setCookies =
+          typeof refreshRes.headers.getSetCookie === "function"
+            ? refreshRes.headers.getSetCookie()
+            : ([refreshRes.headers.get("set-cookie")].filter(Boolean) as string[]);
+        for (const cookieStr of setCookies) {
+          nextRes.headers.append("set-cookie", cookieStr);
+        }
+        return nextRes;
+      }
+    }
+  } catch {
+    if (accessCookie || refreshCookie) {
+      return NextResponse.next();
+    }
+  }
+
+  const loginUrl = buildRedirectUrl(
+    request,
+    "/login",
+    `?next=${encodeURIComponent(`${pathname}${search}`)}`
+  );
   return NextResponse.redirect(loginUrl);
 }
 
@@ -109,5 +171,19 @@ export const config = {
     "/material-spec/:path*",
     "/payroll",
     "/payroll/:path*",
+    "/dashboard",
+    "/dashboard/:path*",
+    "/clients",
+    "/clients/:path*",
+    "/leads",
+    "/leads/:path*",
+    "/follow-ups",
+    "/follow-ups/:path*",
+    "/notifications",
+    "/notifications/:path*",
+    "/admin",
+    "/admin/:path*",
+    "/security-settings",
+    "/security-settings/:path*",
   ],
 };
