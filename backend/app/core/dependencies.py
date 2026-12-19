@@ -9,7 +9,7 @@ import uuid
 
 from fastapi import Depends, HTTPException, Request, status
 from fastapi.security import OAuth2PasswordBearer
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, defer
 
 from app.core.security import decode_token
 from app.db.session import SessionLocal
@@ -38,7 +38,7 @@ class CachedUser:
 
 _USER_CACHE_LOCK = threading.Lock()
 _USER_CACHE: dict[uuid.UUID, tuple[CachedUser, float]] = {}
-_USER_CACHE_TTL_SECONDS = 30.0
+_USER_CACHE_TTL_SECONDS = 120.0
 
 
 def invalidate_user_cache(user_id: Optional[uuid.UUID] = None) -> None:
@@ -98,7 +98,12 @@ def _lookup_active_user(token: str, db: Session) -> Optional[Union[User, CachedU
             if cached and cached[1] > now:
                 return cached[0]
 
-    user = db.query(User).filter(User.id == user_uuid, User.is_active == True).first()
+    user = (
+        db.query(User)
+        .options(defer(User.password_hash), defer(User.refresh_token_hash))
+        .filter(User.id == user_uuid, User.is_active == True)
+        .first()
+    )
     if user is None:
         return None
 

@@ -3,7 +3,7 @@ from typing import List, Optional, Tuple
 from uuid import UUID
 
 from fastapi import HTTPException, status
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, joinedload
 
 from app.core.logging_utils import log_structured_event
 from app.models.activity import ActivityType
@@ -311,6 +311,10 @@ class ClientService:
         self.get_client_or_404(db, client_id, user_id, is_admin=is_admin, branch=branch, role=role)
         return (
             db.query(StatusHistory)
+            .options(
+                joinedload(StatusHistory.from_status),
+                joinedload(StatusHistory.to_status),
+            )
             .filter(StatusHistory.client_id == client_id)
             .order_by(StatusHistory.created_at.desc())
             .all()

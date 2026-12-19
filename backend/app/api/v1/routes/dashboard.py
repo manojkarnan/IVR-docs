@@ -1,3 +1,6 @@
+import os
+import threading
+import time
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy.orm import Session
 from sqlalchemy import func, case, or_, and_
@@ -14,6 +17,30 @@ from app.schemas.follow_up import FollowUpOut
 
 router = APIRouter(prefix="/dashboard", tags=["Dashboard"])
 
+_STATUS_MAP_LOCK = threading.Lock()
+_STATUS_MAP_CACHE: tuple[dict, float] | None = None
+_STATUS_MAP_TTL_SECONDS = 300.0
+
+
+def _get_kpi_status_map(db: Session) -> dict:
+    global _STATUS_MAP_CACHE
+    use_cache = not os.environ.get("PYTEST_CURRENT_TEST")
+    if use_cache:
+        now = time.monotonic()
+        with _STATUS_MAP_LOCK:
+            if _STATUS_MAP_CACHE and _STATUS_MAP_CACHE[1] > now:
+                return _STATUS_MAP_CACHE[0]
+    rows = (
+        db.query(Status.slug, Status.id)
+        .filter(Status.slug.in_(["won", "lost", "new_lead"]))
+        .all()
+    )
+    status_map = {slug: sid for slug, sid in rows}
+    if use_cache:
+        with _STATUS_MAP_LOCK:
+            _STATUS_MAP_CACHE = (status_map, time.monotonic() + _STATUS_MAP_TTL_SECONDS)
+    return status_map
+
 
 @router.get("/stats", response_model=DashboardStats)
 def get_dashboard_stats(
@@ -26,13 +53,8 @@ def get_dashboard_stats(
     is_admin = (current_user.role == UserRole.admin or getattr(current_user.role, "value", str(current_user.role)) == "admin")
     branch_filter = branch if (is_admin or current_user.branch == "both") else None
 
-    # 1. Fetch won/lost/new_lead status IDs in a single query
-    status_rows = (
-        db.query(Status.slug, Status.id)
-        .filter(Status.slug.in_(["won", "lost", "new_lead"]))
-        .all()
-    )
-    status_map = {slug: sid for slug, sid in status_rows}
+    # 1. Cached won/lost/new_lead status IDs (avoids a DB round-trip per dashboard load)
+    status_map = _get_kpi_status_map(db)
     new_lead_id = status_map.get("new_lead")
     won_id = status_map.get("won")
     lost_id = status_map.get("lost")

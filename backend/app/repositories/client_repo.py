@@ -212,11 +212,6 @@ class ClientRepository:
                     Status.order_index,
                     Status.is_system,
                 ),
-                joinedload(Client.assigned_employee).load_only(
-                    User.id,
-                    User.name,
-                    User.branch,
-                ),
             )
             .filter(Client.deleted_at.is_(None))
         )
