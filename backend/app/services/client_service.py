@@ -1,4 +1,5 @@
 import logging
+import time
 from typing import List, Optional, Tuple
 from uuid import UUID
 
@@ -12,7 +13,10 @@ from app.models.status import Status
 from app.models.status_history import StatusHistory
 from app.repositories.activity_repo import activity_repo
 from app.repositories.client_repo import client_repo
-from app.schemas.client import ClientCreate, ClientUpdate, StatusUpdateRequest
+from app.schemas.client import ClientCreate, ClientOut, ClientUpdate, StatusUpdateRequest
+from app.schemas.status import StatusOut
+
+_perf_logger = logging.getLogger("leadflow.perf")
 
 
 class ClientService:
@@ -47,19 +51,31 @@ class ClientService:
         is_admin: bool = False,
         role: Optional[str] = None,
         idempotency_key: Optional[str] = None,
-    ) -> Client:
+    ) -> ClientOut:
+        t_start = time.perf_counter()
+        t_idempotency = 0.0
+        t_status = 0.0
+        t_insert = 0.0
+        t_commit = 0.0
+
         clean_ikey = idempotency_key.strip() if idempotency_key else None
         if clean_ikey:
+            t0 = time.perf_counter()
             existing = client_repo.get_by_idempotency_key(db, user_id, clean_ikey)
+            t_idempotency = (time.perf_counter() - t0) * 1000.0
             if existing:
-                return existing
+                return ClientOut.model_validate(existing)
 
+        status_obj = None
         if data.current_status_id:
-            self.get_status_or_404(db, data.current_status_id)
+            t0 = time.perf_counter()
+            status_obj = self.get_status_or_404(db, data.current_status_id)
+            t_status = (time.perf_counter() - t0) * 1000.0
 
         from app.models.activity import Activity
         from sqlalchemy.exc import IntegrityError
 
+        t0 = time.perf_counter()
         client = client_repo.create(
             db,
             data,
@@ -92,7 +108,42 @@ class ClientService:
                     notes="Initial status",
                 )
             )
+        t_insert = (time.perf_counter() - t0) * 1000.0
 
+        # Capture response snapshot before commit so we skip db.refresh() and lazy status query
+        # (avoids re-downloading inline base64 KYC columns over the network)
+        snapshot_status = StatusOut.model_validate(status_obj) if status_obj else None
+        response_out = ClientOut(
+            id=client.id,
+            name=client.name,
+            company_name=client.company_name,
+            phone=client.phone,
+            email=client.email,
+            alternate_phone=client.alternate_phone,
+            designation=client.designation,
+            lead_source=client.lead_source,
+            branch=client.branch,
+            priority=client.priority,
+            is_lead=bool(client.is_lead),
+            application_no=client.application_no,
+            reference_no=client.reference_no,
+            pin_code=client.pin_code,
+            address=client.address,
+            eb_consumer_number=client.eb_consumer_number,
+            aadhaar_card=client.aadhaar_card,
+            pan_card=client.pan_card,
+            bank_passbook=client.bank_passbook,
+            passport_photo=client.passport_photo,
+            other_docs=client.other_docs,
+            notes=client.notes,
+            current_status=snapshot_status,
+            created_by=client.created_by,
+            assigned_to=client.assigned_to,
+            created_at=client.created_at,
+            updated_at=client.updated_at,
+        )
+
+        t0 = time.perf_counter()
         try:
             db.commit()
         except IntegrityError:
@@ -101,7 +152,17 @@ class ClientService:
                 status_code=status.HTTP_409_CONFLICT,
                 detail="Client already exists with this phone number or email address",
             )
-        db.refresh(client)
+        t_commit = (time.perf_counter() - t0) * 1000.0
+        t_total = (time.perf_counter() - t_start) * 1000.0
+
+        _perf_logger.info(
+            "POST /clients timings | idempotency=%.1fms status=%.1fms dup_and_insert=%.1fms commit=%.1fms total=%.1fms file_upload=0.0ms notifications=0.0ms external_api=0.0ms",
+            t_idempotency,
+            t_status,
+            t_insert,
+            t_commit,
+            t_total,
+        )
 
         log_structured_event(
             logging.INFO,
@@ -110,10 +171,10 @@ class ClientService:
             path="/api/v1/clients",
             status_code=201,
             user_id=str(user_id),
-            entity_id=str(client.id),
-            branch=client.branch,
+            entity_id=str(response_out.id),
+            branch=response_out.branch,
         )
-        return client
+        return response_out
 
     def update_client(
         self,

@@ -16,20 +16,39 @@ from app.schemas.client import ClientCreate, ClientUpdate
 _IDEMPOTENCY_LOCK = threading.Lock()
 _IDEMPOTENCY_CACHE: Dict[Tuple[str, str], Tuple[UUID, float]] = {}
 _IDEMPOTENCY_TTL_SECONDS = 3600
+_COL_CHECK_LOCK = threading.Lock()
 _COL_CHECK_CACHE: Dict[str, bool] = {}
 
 
 def _has_idempotency_column(db: Session) -> bool:
-    """Check once per database URL whether clients.idempotency_key exists (migration-safe)."""
+    """Check once per database URL whether clients.idempotency_key exists (single lightweight query)."""
     bind = db.get_bind()
     cache_key = str(getattr(bind, "url", id(bind)))
-    if cache_key not in _COL_CHECK_CACHE:
-        try:
+    with _COL_CHECK_LOCK:
+        cached = _COL_CHECK_CACHE.get(cache_key)
+    if cached is not None:
+        return cached
+    try:
+        dialect = getattr(getattr(bind, "dialect", None), "name", "")
+        if dialect == "postgresql":
+            row = db.execute(
+                text(
+                    "SELECT 1 FROM information_schema.columns "
+                    "WHERE table_schema = 'public' "
+                    "AND table_name = 'clients' "
+                    "AND column_name = 'idempotency_key' "
+                    "LIMIT 1"
+                )
+            ).fetchone()
+            exists = row is not None
+        else:
             cols = {c["name"] for c in inspect(bind).get_columns("clients")}
-            _COL_CHECK_CACHE[cache_key] = "idempotency_key" in cols
-        except Exception:
-            _COL_CHECK_CACHE[cache_key] = False
-    return _COL_CHECK_CACHE[cache_key]
+            exists = "idempotency_key" in cols
+    except Exception:
+        exists = False
+    with _COL_CHECK_LOCK:
+        _COL_CHECK_CACHE[cache_key] = exists
+    return exists
 
 
 def _remember_idempotency_key(user_id: UUID, key: str, client_id: UUID) -> None:
