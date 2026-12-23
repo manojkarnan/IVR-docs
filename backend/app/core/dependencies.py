@@ -38,7 +38,7 @@ class CachedUser:
 
 _USER_CACHE_LOCK = threading.Lock()
 _USER_CACHE: dict[uuid.UUID, tuple[CachedUser, float]] = {}
-_USER_CACHE_TTL_SECONDS = 120.0
+_USER_CACHE_TTL_SECONDS = 15.0
 
 
 def invalidate_user_cache(user_id: Optional[uuid.UUID] = None) -> None:

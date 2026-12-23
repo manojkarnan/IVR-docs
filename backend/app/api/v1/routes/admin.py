@@ -13,7 +13,7 @@ from uuid import UUID
 from datetime import date
 import pytz
 
-from app.core.dependencies import get_db, get_current_active_admin
+from app.core.dependencies import get_db, get_current_active_admin, invalidate_user_cache
 from app.models.user import User
 from app.models.client import Client
 from app.models.follow_up import FollowUp, FollowUpStatus
@@ -220,6 +220,7 @@ def update_employee(
         ).update({"branch": data.branch}, synchronize_session=False)
 
     db.commit()
+    invalidate_user_cache(employee.id)
     db.refresh(employee)
 
     out = EmployeeOut.model_validate(employee)
@@ -247,6 +248,7 @@ def reset_employee_password(
     employee.password_hash = get_password_hash(data.new_password)
     employee.refresh_token_hash = None
     db.commit()
+    invalidate_user_cache(employee.id)
     return {
         "message": f"Password reset successfully for {employee.name}",
         "employee_id": str(employee_id),
@@ -273,6 +275,7 @@ def toggle_employee_status(
         )
     employee.is_active = not employee.is_active
     db.commit()
+    invalidate_user_cache(employee.id)
     db.refresh(employee)
     return {
         "message": f"Employee {employee.name} is now {'active' if employee.is_active else 'deactivated'}",
