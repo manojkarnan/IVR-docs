@@ -33,9 +33,20 @@ import api from "@/lib/api";
 import type { Status } from "@/lib/types";
 import { processDocumentFile, type ProcessedDocument } from "@/lib/documentUtils";
 
+function sanitizePhoneInput(raw: string): string {
+  const digits = (raw || "").replace(/\D/g, "");
+  if (digits.length === 12 && digits.startsWith("91")) {
+    return digits.slice(2);
+  }
+  if (digits.length === 11 && digits.startsWith("0")) {
+    return digits.slice(1);
+  }
+  return digits.slice(0, 10);
+}
+
 const schema = z.object({
   name: z.string().min(1, "Client or Lead name is required"),
-  phone: z.string().min(1, "Phone number is required"),
+  phone: z.string().regex(/^\d{10}$/, "Enter a 10-digit phone number"),
   email: z.string().email("Invalid email address").optional().or(z.literal("")),
   application_no: z.string().optional(),
   reference_no: z.string().optional(),
@@ -165,9 +176,9 @@ export default function NewClientPage() {
     mutationFn: async (values: FormData) => {
       const payload: Record<string, any> = {
         name: values.name.trim(),
-        phone: values.phone.trim(),
         priority: values.priority,
       };
+      if (values.phone?.trim()) payload.phone = values.phone.trim();
 
       if (values.email?.trim()) payload.email = values.email.trim();
       if (values.application_no?.trim()) payload.application_no = values.application_no.trim();
@@ -307,8 +318,14 @@ export default function NewClientPage() {
 
                     <Input
                       label="Phone Number *"
+                      inputMode="numeric"
+                      maxLength={10}
                       error={errors.phone?.message}
-                      {...register("phone")}
+                      {...register("phone", {
+                        onChange: (e) => {
+                          e.target.value = sanitizePhoneInput(e.target.value);
+                        },
+                      })}
                     />
 
                     <Input

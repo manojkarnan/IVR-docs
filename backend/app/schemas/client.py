@@ -9,7 +9,7 @@ from app.models.client import Priority
 from app.schemas.status import StatusOut
 
 
-INDIAN_MOBILE_RE = re.compile(r"^[6-9]\d{9}$")
+INDIAN_MOBILE_RE = re.compile(r"^\d{10}$")
 PIN_CODE_RE = re.compile(r"^\d{6}$")
 SAFE_RASTER_DATA_URL_RE = re.compile(
     r"^data:image/(?:jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+$",
@@ -35,7 +35,7 @@ def normalize_indian_phone(raw: str) -> str:
         national = cleaned
 
     if not INDIAN_MOBILE_RE.match(national):
-        raise ValueError("Enter a valid 10-digit Indian mobile number (+91)")
+        raise ValueError("Enter a 10-digit phone number")
     return f"+91{national}"
 
 
