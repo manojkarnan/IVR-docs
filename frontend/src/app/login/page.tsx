@@ -10,6 +10,7 @@ import { Eye, EyeOff, AlertCircle, ArrowRight, ChevronDown, Check, Lock } from "
 import api from "@/lib/api";
 import { useAuthStore } from "@/store/authStore";
 import { cn } from "@/lib/utils";
+import QuickAccessModules from "@/components/auth/QuickAccessModules";
 
 const schema = z.object({
   email: z.string().min(1, "Username or email is required"),
@@ -181,7 +182,7 @@ export default function LoginPage() {
         password: values.password,
       });
 
-      setAuth(data.user);
+      setAuth(data.user, data.access_token, data.refresh_token);
 
       const params =
         typeof window !== "undefined" ? new URLSearchParams(window.location.search) : null;
@@ -230,7 +231,7 @@ export default function LoginPage() {
   const isAdmin = !isPayroll && mode === "admin";
 
   return (
-    <div className="min-h-screen bg-[#050505] text-white relative overflow-hidden flex items-center justify-center px-6 py-12 selection:bg-white selection:text-[#050505]">
+    <div className="min-h-screen bg-[#050505] text-white relative overflow-hidden flex flex-col items-center justify-center gap-8 px-6 py-12 selection:bg-white selection:text-[#050505]">
       {/* SVG Gooey Filter for Liquid-Mercury Blobs */}
       <svg className="hidden" aria-hidden="true">
         <defs>
@@ -424,6 +425,9 @@ export default function LoginPage() {
           </div>
         )}
       </div>
+
+      {/* Quick Access Modules Section (Pre-Login) */}
+      <QuickAccessModules />
 
       {/* Main Split Container */}
       <div className="relative z-10 w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
