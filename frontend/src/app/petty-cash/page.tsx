@@ -11,6 +11,7 @@ import {
   BookOpen,
   Calendar,
   ChevronDown,
+  Eye,
   FileSpreadsheet,
   FileText,
   IndianRupee,
