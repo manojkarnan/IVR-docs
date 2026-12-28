@@ -1392,29 +1392,31 @@ export default function PettyCashPage() {
                       {activeTab === "summary" ? (
                         <>
                           <col style={{ width: "3%" }} />
-                          <col style={{ width: "9%" }} />
+                          <col style={{ width: "8%" }} />
                           <col style={{ width: "8%" }} />
                           <col style={{ width: "14%" }} />
                           <col style={{ width: "9%" }} />
                           <col style={{ width: "9%" }} />
                           <col style={{ width: "9%" }} />
-                          <col style={{ width: "9%" }} />
-                          <col style={{ width: "11%" }} />
-                          <col style={{ width: "9%" }} />
+                          <col style={{ width: "8%" }} />
                           <col style={{ width: "10%" }} />
+                          <col style={{ width: "9%" }} />
+                          <col style={{ width: "7%" }} />
+                          <col style={{ width: "6%" }} />
                         </>
                       ) : (
                         <>
                           <col style={{ width: "3%" }} />
-                          <col style={{ width: "10%" }} />
+                          <col style={{ width: "9%" }} />
                           <col style={{ width: "16%" }} />
                           <col style={{ width: "11%" }} />
                           <col style={{ width: "10%" }} />
                           <col style={{ width: "10%" }} />
-                          <col style={{ width: "9%" }} />
-                          <col style={{ width: "11%" }} />
+                          <col style={{ width: "8%" }} />
                           <col style={{ width: "10%" }} />
                           <col style={{ width: "10%" }} />
+                          <col style={{ width: "7%" }} />
+                          <col style={{ width: "6%" }} />
                         </>
                       )}
                     </colgroup>
@@ -1432,7 +1434,8 @@ export default function PettyCashPage() {
                         <th className="text-center px-2 py-3 font-semibold whitespace-nowrap align-middle">Balance (₹)</th>
                         <th className="text-center px-2 py-3 font-semibold whitespace-nowrap align-middle">Bill / Receipt No.</th>
                         <th className="text-center px-2 py-3 font-semibold whitespace-nowrap align-middle">Remarks</th>
-                        <th className="text-center px-2 py-3 font-semibold whitespace-nowrap align-middle">Actions</th>
+                        <th className="text-center px-2 py-3 font-semibold whitespace-nowrap align-middle">Bill</th>
+                        <th className="text-center px-2 py-3 font-semibold whitespace-nowrap align-middle">Delete</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-[#e5e7eb]">
@@ -1622,7 +1625,7 @@ export default function PettyCashPage() {
                               )}
                             </td>
                             <td className="px-2 py-3 text-center align-middle">
-                              <div className="inline-flex items-center justify-center gap-1">
+                              <div className="inline-flex items-center justify-center gap-1.5">
                                 {(tx as { bill_file_data?: string | null }).bill_file_data && (
                                   <button
                                     type="button"
@@ -1645,17 +1648,17 @@ export default function PettyCashPage() {
                                     }}
                                     title={`View bill: ${(tx as { bill_file_name?: string | null }).bill_file_name || "Bill"}`}
                                     aria-label="View bill"
-                                    className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-blue-600 hover:text-blue-800 hover:bg-blue-50 transition-colors cursor-pointer"
+                                    className="inline-flex items-center justify-center w-8 h-8 rounded-lg text-blue-600 hover:text-blue-800 hover:bg-blue-50 transition-colors cursor-pointer"
                                   >
-                                    <Eye className="w-3.5 h-3.5" />
+                                    <Eye className="w-4 h-4" />
                                   </button>
                                 )}
                                 <label
                                   title={(tx as { bill_file_data?: string | null }).bill_file_data ? "Replace bill" : "Upload bill"}
                                   aria-label="Upload bill"
-                                  className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-slate-600 hover:text-[#0f172a] hover:bg-slate-100 transition-colors cursor-pointer"
+                                  className="inline-flex items-center justify-center w-8 h-8 rounded-lg text-slate-600 hover:text-[#0f172a] hover:bg-slate-100 transition-colors cursor-pointer"
                                 >
-                                  <Upload className="w-3.5 h-3.5" />
+                                  <Upload className="w-4 h-4" />
                                   <input
                                     type="file"
                                     accept="image/*,application/pdf"
@@ -1679,16 +1682,18 @@ export default function PettyCashPage() {
                                     }}
                                   />
                                 </label>
-                                <button
-                                  type="button"
-                                  onClick={() => setDeleteTarget(tx)}
-                                  title="Delete row"
-                                  aria-label="Delete row"
-                                  className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-rose-500 hover:text-rose-700 hover:bg-rose-50 transition-colors cursor-pointer"
-                                >
-                                  <Trash2 className="w-3.5 h-3.5" />
-                                </button>
                               </div>
+                            </td>
+                            <td className="px-2 py-3 text-center align-middle">
+                              <button
+                                type="button"
+                                onClick={() => setDeleteTarget(tx)}
+                                title="Delete row"
+                                aria-label="Delete row"
+                                className="inline-flex items-center justify-center w-8 h-8 rounded-lg text-rose-500 hover:text-rose-700 hover:bg-rose-50 transition-colors cursor-pointer"
+                              >
+                                <Trash2 className="w-4 h-4" />
+                              </button>
                             </td>
                           </tr>
                         );
