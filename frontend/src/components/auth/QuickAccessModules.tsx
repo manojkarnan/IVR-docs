@@ -48,7 +48,7 @@ export default function QuickAccessModules({ onSelectModule }: QuickAccessModule
   return (
     <div
       aria-label="Modules"
-      className="relative z-10 w-full max-w-3xl grid grid-cols-2 sm:grid-cols-4 gap-5 sm:gap-7 items-center justify-items-center"
+      className="relative z-10 w-full max-w-4xl grid grid-cols-2 sm:grid-cols-4 gap-5 sm:gap-7 items-start justify-items-center"
     >
       {QUICK_MODULES.map((mod) => {
         const Icon = mod.PlaceholderIcon;
@@ -74,7 +74,7 @@ export default function QuickAccessModules({ onSelectModule }: QuickAccessModule
             </div>
 
             {/* Module Name Only */}
-            <span className="text-xs sm:text-sm font-medium text-neutral-200 group-hover:text-white transition-colors leading-snug">
+            <span className="font-mono-tech text-[11px] sm:text-xs font-medium uppercase tracking-[0.16em] text-neutral-300 group-hover:text-white transition-colors leading-relaxed">
               {mod.name}
             </span>
           </button>
