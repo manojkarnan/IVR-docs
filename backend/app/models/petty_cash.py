@@ -58,6 +58,8 @@ class PettyCashTransaction(Base):
     cash_received = Column(Numeric(14, 2), default=Decimal("0.00"), nullable=False)
     amount_spent = Column(Numeric(14, 2), default=Decimal("0.00"), nullable=False)
     bill_no = Column(String(120), nullable=True)
+    bill_file_name = Column(String(255), nullable=True)
+    bill_file_data = Column(Text, nullable=True)
     remarks = Column(Text, nullable=True)
 
     source_sheet = Column(String(100), nullable=True)

@@ -517,6 +517,8 @@ def get_ledger_data(
                 amount_spent=float(tx.amount_spent or 0),
                 running_balance=running_by_tx_id.get(tx.id, 0.0),
                 bill_no=tx.bill_no,
+                bill_file_name=tx.bill_file_name,
+                bill_file_data=tx.bill_file_data,
                 remarks=tx.remarks,
                 source_sheet=tx.source_sheet,
                 source_row=tx.source_row,
@@ -726,6 +728,10 @@ def update_transaction(
         tx.amount_spent = Decimal(dump["amount_spent"]).quantize(Decimal("0.01"))
     if "bill_no" in dump:
         tx.bill_no = dump["bill_no"].strip() if dump["bill_no"] and dump["bill_no"].strip() else None
+    if "bill_file_name" in dump:
+        tx.bill_file_name = dump["bill_file_name"].strip() if dump["bill_file_name"] and dump["bill_file_name"].strip() else None
+    if "bill_file_data" in dump:
+        tx.bill_file_data = dump["bill_file_data"].strip() if dump["bill_file_data"] and dump["bill_file_data"].strip() else None
     if "remarks" in dump:
         tx.remarks = dump["remarks"].strip() if dump["remarks"] and dump["remarks"].strip() else None
 

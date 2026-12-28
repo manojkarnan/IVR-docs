@@ -40,6 +40,7 @@ import type {
   PettyCashLedgerResponse,
   PettyCashTransaction,
 } from "@/lib/pettyCashTypes";
+import { processDocumentFile } from "@/lib/documentUtils";
 import { cn } from "@/lib/utils";
 import { useAuthStore } from "@/store/authStore";
 
@@ -1430,7 +1431,7 @@ export default function PettyCashPage() {
                         <th className="text-center px-2 py-3 font-semibold whitespace-nowrap align-middle">Balance (₹)</th>
                         <th className="text-center px-2 py-3 font-semibold whitespace-nowrap align-middle">Bill / Receipt No.</th>
                         <th className="text-center px-2 py-3 font-semibold whitespace-nowrap align-middle">Remarks</th>
-                        <th className="text-center px-2 py-3 font-semibold whitespace-nowrap align-middle">Delete</th>
+                        <th className="text-center px-2 py-3 font-semibold whitespace-nowrap align-middle">Bill / Delete</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-[#e5e7eb]">
@@ -1620,15 +1621,73 @@ export default function PettyCashPage() {
                               )}
                             </td>
                             <td className="px-2 py-3 text-center align-middle">
-                              <button
-                                type="button"
-                                onClick={() => setDeleteTarget(tx)}
-                                title="Delete row"
-                                aria-label="Delete row"
-                                className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-rose-500 hover:text-rose-700 hover:bg-rose-50 transition-colors cursor-pointer"
-                              >
-                                <Trash2 className="w-3.5 h-3.5" />
-                              </button>
+                              <div className="inline-flex items-center justify-center gap-1">
+                                {(tx as { bill_file_data?: string | null }).bill_file_data && (
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      const dataUrl = (tx as { bill_file_data?: string | null }).bill_file_data;
+                                      if (!dataUrl) return;
+                                      const w = window.open("", "_blank");
+                                      if (w) {
+                                        if (dataUrl.startsWith("data:application/pdf")) {
+                                          w.document.write(
+                                            `<iframe src="${dataUrl}" style="width:100%;height:100vh;border:0;"></iframe>`
+                                          );
+                                        } else {
+                                          w.document.write(
+                                            `<img src="${dataUrl}" style="max-width:100%;display:block;margin:auto;" />`
+                                          );
+                                        }
+                                        w.document.close();
+                                      }
+                                    }}
+                                    title={`View bill: ${(tx as { bill_file_name?: string | null }).bill_file_name || "Bill"}`}
+                                    aria-label="View bill"
+                                    className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-blue-600 hover:text-blue-800 hover:bg-blue-50 transition-colors cursor-pointer"
+                                  >
+                                    <Eye className="w-3.5 h-3.5" />
+                                  </button>
+                                )}
+                                <label
+                                  title={(tx as { bill_file_data?: string | null }).bill_file_data ? "Replace bill" : "Upload bill"}
+                                  aria-label="Upload bill"
+                                  className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-slate-600 hover:text-[#0f172a] hover:bg-slate-100 transition-colors cursor-pointer"
+                                >
+                                  <Upload className="w-3.5 h-3.5" />
+                                  <input
+                                    type="file"
+                                    accept="image/*,application/pdf"
+                                    className="hidden"
+                                    onChange={async (e) => {
+                                      const file = e.target.files?.[0];
+                                      e.target.value = "";
+                                      if (!file) return;
+                                      try {
+                                        const processed = await processDocumentFile(file);
+                                        await api.put(`/petty-cash/transactions/${tx.id}`, {
+                                          bill_file_name: file.name,
+                                          bill_file_data: processed.dataUrl,
+                                        });
+                                        queryClient.invalidateQueries({ queryKey: ["petty-cash"] });
+                                        toast.success(`Bill "${file.name}" uploaded`);
+                                      } catch (err: unknown) {
+                                        const msg = (err as { message?: string })?.message || "Failed to upload bill";
+                                        toast.error(msg);
+                                      }
+                                    }}
+                                  />
+                                </label>
+                                <button
+                                  type="button"
+                                  onClick={() => setDeleteTarget(tx)}
+                                  title="Delete row"
+                                  aria-label="Delete row"
+                                  className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-rose-500 hover:text-rose-700 hover:bg-rose-50 transition-colors cursor-pointer"
+                                >
+                                  <Trash2 className="w-3.5 h-3.5" />
+                                </button>
+                              </div>
                             </td>
                           </tr>
                         );

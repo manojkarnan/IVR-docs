@@ -41,6 +41,8 @@ class PettyCashTransactionBase(BaseModel):
     cash_received: Decimal = Field(default=Decimal("0.00"), ge=0)
     amount_spent: Decimal = Field(default=Decimal("0.00"), ge=0)
     bill_no: Optional[str] = Field(None, max_length=120)
+    bill_file_name: Optional[str] = Field(None, max_length=255)
+    bill_file_data: Optional[str] = None
     remarks: Optional[str] = None
 
     @model_validator(mode="after")
@@ -62,6 +64,8 @@ class PettyCashTransactionUpdate(BaseModel):
     cash_received: Optional[Decimal] = Field(None, ge=0)
     amount_spent: Optional[Decimal] = Field(None, ge=0)
     bill_no: Optional[str] = Field(None, max_length=120)
+    bill_file_name: Optional[str] = Field(None, max_length=255)
+    bill_file_data: Optional[str] = None
     remarks: Optional[str] = None
 
     @model_validator(mode="after")
@@ -84,6 +88,8 @@ class PettyCashTransactionOut(BaseModel):
     amount_spent: float
     running_balance: float
     bill_no: Optional[str] = None
+    bill_file_name: Optional[str] = None
+    bill_file_data: Optional[str] = None
     remarks: Optional[str] = None
     source_sheet: Optional[str] = None
     source_row: Optional[int] = None
