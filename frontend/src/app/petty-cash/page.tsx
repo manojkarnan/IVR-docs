@@ -1393,26 +1393,28 @@ export default function PettyCashPage() {
                         <>
                           <col style={{ width: "3%" }} />
                           <col style={{ width: "9%" }} />
-                          <col style={{ width: "9%" }} />
-                          <col style={{ width: "16%" }} />
-                          <col style={{ width: "11%" }} />
-                          <col style={{ width: "11%" }} />
-                          <col style={{ width: "11%" }} />
-                          <col style={{ width: "9%" }} />
-                          <col style={{ width: "11%" }} />
+                          <col style={{ width: "8%" }} />
+                          <col style={{ width: "15%" }} />
                           <col style={{ width: "10%" }} />
+                          <col style={{ width: "10%" }} />
+                          <col style={{ width: "10%" }} />
+                          <col style={{ width: "9%" }} />
+                          <col style={{ width: "11%" }} />
+                          <col style={{ width: "9%" }} />
+                          <col style={{ width: "6%" }} />
                         </>
                       ) : (
                         <>
                           <col style={{ width: "3%" }} />
                           <col style={{ width: "10%" }} />
-                          <col style={{ width: "18%" }} />
-                          <col style={{ width: "13%" }} />
-                          <col style={{ width: "12%" }} />
-                          <col style={{ width: "12%" }} />
-                          <col style={{ width: "9%" }} />
+                          <col style={{ width: "17%" }} />
                           <col style={{ width: "12%" }} />
                           <col style={{ width: "11%" }} />
+                          <col style={{ width: "11%" }} />
+                          <col style={{ width: "9%" }} />
+                          <col style={{ width: "11%" }} />
+                          <col style={{ width: "10%" }} />
+                          <col style={{ width: "6%" }} />
                         </>
                       )}
                     </colgroup>
@@ -1430,6 +1432,7 @@ export default function PettyCashPage() {
                         <th className="text-center px-2 py-3 font-semibold whitespace-nowrap align-middle">Balance (₹)</th>
                         <th className="text-center px-2 py-3 font-semibold whitespace-nowrap align-middle">Bill / Receipt No.</th>
                         <th className="text-center px-2 py-3 font-semibold whitespace-nowrap align-middle">Remarks</th>
+                        <th className="text-center px-2 py-3 font-semibold whitespace-nowrap align-middle">Delete</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-[#e5e7eb]">
@@ -1617,6 +1620,17 @@ export default function PettyCashPage() {
                               ) : (
                                 tx.remarks || ""
                               )}
+                            </td>
+                            <td className="px-2 py-3 text-center align-middle">
+                              <button
+                                type="button"
+                                onClick={() => setDeleteTarget(tx)}
+                                title="Delete row"
+                                aria-label="Delete row"
+                                className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-rose-500 hover:text-rose-700 hover:bg-rose-50 transition-colors cursor-pointer"
+                              >
+                                <Trash2 className="w-3.5 h-3.5" />
+                              </button>
                             </td>
                           </tr>
                         );
