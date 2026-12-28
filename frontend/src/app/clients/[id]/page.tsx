@@ -2,6 +2,7 @@
 import { useState, use, useRef } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   Users,
   ArrowLeft,
@@ -55,6 +56,23 @@ export default function ClientDetailPage({ params }: { params: Promise<{ id: str
   const resolvedParams = use(params);
   const clientId = resolvedParams.id;
   const queryClient = useQueryClient();
+  const router = useRouter();
+
+  const deleteClientMutation = useMutation({
+    mutationFn: async () => {
+      await api.delete(`/clients/${clientId}`);
+    },
+    onSuccess: () => {
+      toast.success("Client deleted successfully!");
+      queryClient.invalidateQueries({ queryKey: ["clients"] });
+      queryClient.invalidateQueries({ queryKey: ["dashboard-stats"] });
+      router.push("/clients");
+    },
+    onError: (err: any) => {
+      const detail = err?.response?.data?.detail;
+      toast.error(typeof detail === "string" ? detail : "Failed to delete client");
+    },
+  });
 
   // State for Add Follow-up modal/form
   const [showAddFollowUp, setShowAddFollowUp] = useState(false);
@@ -406,6 +424,23 @@ export default function ClientDetailPage({ params }: { params: Promise<{ id: str
               >
                 <Printer className="w-3.5 h-3.5" />
                 <span>Print Sheet</span>
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => {
+                  if (!window.confirm(`Are you sure you want to delete client "${client.name}"? This cannot be undone.`)) return;
+                  deleteClientMutation.mutate();
+                }}
+                disabled={deleteClientMutation.isPending}
+                className="h-8 gap-1.5 px-3 rounded-lg text-xs font-semibold border-red-200 text-red-600 hover:bg-red-50 hover:text-red-700 hover:border-red-300"
+              >
+                {deleteClientMutation.isPending ? (
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                ) : (
+                  <Trash2 className="w-3.5 h-3.5" />
+                )}
+                <span>Delete</span>
               </Button>
               <span className="text-xs font-medium text-slate-500">Status:</span>
               <select

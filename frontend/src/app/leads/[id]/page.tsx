@@ -298,6 +298,29 @@ export default function LeadDetailPage({ params }: { params: Promise<{ id: strin
     await updateLeadMutation.mutateAsync({ other_docs: updated });
   };
 
+  // Delete Lead
+  const deleteLeadMutation = useMutation({
+    mutationFn: async () => {
+      await api.delete(`/clients/${leadId}`);
+    },
+    onSuccess: () => {
+      toast.success("Lead deleted successfully!");
+      queryClient.invalidateQueries({ queryKey: ["clients"] });
+      queryClient.invalidateQueries({ queryKey: ["leads"] });
+      queryClient.invalidateQueries({ queryKey: ["dashboard-stats"] });
+      router.push("/leads");
+    },
+    onError: (err: any) => {
+      toast.error(extractErrorMessage(err, "Failed to delete lead"));
+    },
+  });
+
+  const handleDeleteLead = () => {
+    if (!lead) return;
+    if (!window.confirm(`Are you sure you want to delete lead "${lead.name}"? This cannot be undone.`)) return;
+    deleteLeadMutation.mutate();
+  };
+
   if (leadLoading) {
     return (
       <RequireAuth>
@@ -381,6 +404,21 @@ export default function LeadDetailPage({ params }: { params: Promise<{ id: strin
                   <UserCheck className="w-3.5 h-3.5" />
                 )}
                 <span>Convert to Client</span>
+              </Button>
+
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={handleDeleteLead}
+                disabled={deleteLeadMutation.isPending}
+                className="h-8 gap-1.5 text-xs font-semibold rounded-lg border-red-200 text-red-600 hover:bg-red-50 hover:text-red-700 hover:border-red-300"
+              >
+                {deleteLeadMutation.isPending ? (
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                ) : (
+                  <Trash2 className="w-3.5 h-3.5" />
+                )}
+                <span>Delete</span>
               </Button>
             </div>
           </div>
