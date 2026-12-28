@@ -298,20 +298,23 @@ export default function LoginPage() {
         }}
       />
 
+      {/* Fixed Top-Left Back Button (no border/outer line) */}
+      {view !== "hub" && (
+        <button
+          type="button"
+          onClick={handleBackToHub}
+          className="fixed top-5 left-5 sm:top-7 sm:left-7 z-30 inline-flex items-center gap-1.5 text-sm font-medium text-neutral-400 hover:text-white transition-colors focus:outline-none"
+        >
+          <span>← Back</span>
+        </button>
+      )}
+
       {/* VIEW 1: Centered 4 Module Icons Only */}
       {view === "hub" && <QuickAccessModules onSelectModule={handleSelectModule} />}
 
       {/* VIEW 2: Dedicated Password / PIN Card for Petty Cash & Material Specification */}
       {(view === "petty_cash" || view === "material_spec") && (
-        <div className="relative z-10 w-full max-w-sm space-y-5">
-          <button
-            type="button"
-            onClick={handleBackToHub}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/15 bg-black/50 backdrop-blur-xl text-xs text-neutral-300 hover:text-white hover:border-white/35 transition-all"
-          >
-            <span>← Back</span>
-          </button>
-
+        <div className="relative z-10 w-full max-w-sm">
           <div className="rounded-2xl border border-white/15 bg-black/60 backdrop-blur-xl p-7 sm:p-8 shadow-[0_24px_80px_rgba(0,0,0,0.65)] [color-scheme:dark] space-y-6">
             <div className="text-center space-y-1.5">
               <h1 className="text-lg font-bold text-white tracking-tight">
@@ -384,15 +387,7 @@ export default function LoginPage() {
 
       {/* VIEW 3: Dedicated CRM Login OR Payroll Login (no portal switcher tabs) */}
       {(view === "crm" || view === "payroll") && (
-        <div className="relative z-10 w-full max-w-5xl space-y-6">
-          <button
-            type="button"
-            onClick={handleBackToHub}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/15 bg-black/50 backdrop-blur-xl text-xs text-neutral-300 hover:text-white hover:border-white/35 transition-all"
-          >
-            <span>← Back</span>
-          </button>
-
+        <div className="relative z-10 w-full max-w-5xl">
           <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             {/* Left: Editorial Typography */}
             <div className="lg:col-span-6 text-left space-y-6">
