@@ -32,6 +32,7 @@ const PAYROLL_AUTH_KEY = "ivr_energy_auth_v1";
 export default function LoginPage() {
   const router = useRouter();
   const { setAuth } = useAuthStore();
+  const [view, setView] = useState<"hub" | "signin">("hub");
   const [portal, setPortal] = useState<PortalMode>("crm");
   const [mode, setMode] = useState<LoginMode>("employee");
   const [showPass, setShowPass] = useState(false);
@@ -53,6 +54,7 @@ export default function LoginPage() {
     const expandParam = params.get("expand");
     if (params.get("portal") === "payroll") {
       setPortal("payroll");
+      setView("signin");
     }
     if (expandParam === "material_spec" || expandParam === "petty_cash") {
       const matched = PROTECTED_SECTIONS.find((s) => s.id === expandParam);
@@ -67,6 +69,8 @@ export default function LoginPage() {
       setRedirectTarget(nextParam);
       if (nextParam === "/petty-cash") {
         setSelectedTopOption("PETTY CASH MANAGEMENT");
+      } else {
+        setView("signin");
       }
     }
   }, []);
@@ -426,11 +430,30 @@ export default function LoginPage() {
         )}
       </div>
 
-      {/* Quick Access Modules Section (Pre-Login) */}
-      <QuickAccessModules />
+      {/* Quick Access Modules Hub OR Selected Portal Sign-In */}
+      {view === "hub" ? (
+        <QuickAccessModules
+          onOpenPortal={(targetPortal) => {
+            setPortal(targetPortal);
+            setErrorMessage(null);
+            setView("signin");
+          }}
+        />
+      ) : (
+      <div className="relative z-10 w-full max-w-5xl space-y-6">
+        <button
+          type="button"
+          onClick={() => {
+            setErrorMessage(null);
+            setView("hub");
+          }}
+          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/15 bg-black/50 backdrop-blur-xl text-xs text-neutral-300 hover:text-white hover:border-white/35 transition-all"
+        >
+          <span>← Back to Modules</span>
+        </button>
 
       {/* Main Split Container */}
-      <div className="relative z-10 w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+      <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
         {/* Left: Editorial Typography */}
         <div className="lg:col-span-6 text-left space-y-6">
           <div className="inline-flex items-center gap-2.5">
@@ -690,6 +713,8 @@ export default function LoginPage() {
           </div>
         </div>
       </div>
+      </div>
+      )}
     </div>
   );
 }

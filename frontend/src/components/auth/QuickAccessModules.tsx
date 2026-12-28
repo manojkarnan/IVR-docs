@@ -64,7 +64,11 @@ const QUICK_MODULES: QuickModuleConfig[] = [
 
 const PAYROLL_AUTH_KEY = "ivr_energy_auth_v1";
 
-export default function QuickAccessModules() {
+interface QuickAccessModulesProps {
+  onOpenPortal?: (portal: "crm" | "payroll") => void;
+}
+
+export default function QuickAccessModules({ onOpenPortal }: QuickAccessModulesProps) {
   const router = useRouter();
   const { setAuth } = useAuthStore();
 
@@ -84,6 +88,13 @@ export default function QuickAccessModules() {
   }, [expandedId]);
 
   function handleSelect(id: QuickModuleId) {
+    if ((id === "leadflow" || id === "payroll") && onOpenPortal) {
+      setExpandedId(null);
+      setSecret("");
+      setError(null);
+      onOpenPortal(id === "leadflow" ? "crm" : "payroll");
+      return;
+    }
     setIdentifier("");
     setSecret("");
     setShowSecret(false);
@@ -258,12 +269,16 @@ export default function QuickAccessModules() {
                   </div>
                 </div>
 
-                <ChevronDown
-                  className={cn(
-                    "w-3.5 h-3.5 text-neutral-500 transition-transform duration-300",
-                    isExpanded && "rotate-180 text-white"
-                  )}
-                />
+                {mod.authType === "pin" ? (
+                  <ChevronDown
+                    className={cn(
+                      "w-3.5 h-3.5 text-neutral-500 transition-transform duration-300",
+                      isExpanded && "rotate-180 text-white"
+                    )}
+                  />
+                ) : (
+                  <ArrowRight className="w-3.5 h-3.5 text-neutral-500 group-hover:text-white group-hover:translate-x-0.5 transition-all duration-300" />
+                )}
               </button>
 
               {/* Inline Expandable Verification Panel */}
