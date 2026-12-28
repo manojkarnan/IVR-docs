@@ -27,7 +27,6 @@ import { toast } from "sonner";
 
 import dynamic from "next/dynamic";
 import { InlineModuleSecurityWidget } from "@/components/admin/SecuritySettingsSection";
-import Sidebar from "@/components/layout/Sidebar";
 const PrintablePettyCashSheet = dynamic(
   () => import("@/components/petty-cash/PrintablePettyCashSheet").then((m) => m.PrintablePettyCashSheet),
   { ssr: false }
@@ -626,7 +625,6 @@ export default function PettyCashPage() {
       <div className="min-h-screen bg-[#f8fafc] flex">
         {isAuthenticated && (
           <div className="no-print">
-            <Sidebar />
           </div>
         )}
 
