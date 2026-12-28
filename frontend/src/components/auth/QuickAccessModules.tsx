@@ -58,7 +58,7 @@ export default function QuickAccessModules({ onSelectModule }: QuickAccessModule
             id={`quick-module-${mod.id}`}
             type="button"
             onClick={() => onSelectModule(mod.id)}
-            className="group w-full max-w-[160px] flex flex-col items-center text-center gap-3.5 p-4 rounded-2xl transition-all duration-300 hover:bg-white/[0.05] focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+            className="group w-full max-w-[160px] flex flex-col items-center text-center gap-3.5 p-4 rounded-2xl transition-all duration-300 hover:bg-white/[0.05] focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 select-none cursor-pointer"
           >
             {/* Fixed-size Icon Slot (swap PlaceholderIcon for <img> when provided) */}
             <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl border border-white/15 bg-black/55 backdrop-blur-xl flex items-center justify-center transition-all duration-300 overflow-hidden shadow-[0_12px_36px_rgba(0,0,0,0.55)] group-hover:border-white/40 group-hover:bg-white/10 group-hover:scale-105">

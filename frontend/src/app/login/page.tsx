@@ -303,7 +303,7 @@ export default function LoginPage() {
         <button
           type="button"
           onClick={handleBackToHub}
-          className="fixed top-5 left-5 sm:top-7 sm:left-7 z-30 inline-flex items-center gap-1.5 text-sm font-medium text-neutral-400 hover:text-white transition-colors focus:outline-none"
+          className="fixed top-5 left-5 sm:top-7 sm:left-7 z-30 inline-flex items-center gap-1.5 text-sm font-medium text-neutral-400 hover:text-white transition-colors focus:outline-none select-none cursor-pointer"
         >
           <span>← Back</span>
         </button>
