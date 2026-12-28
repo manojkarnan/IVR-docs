@@ -1394,27 +1394,27 @@ export default function PettyCashPage() {
                           <col style={{ width: "3%" }} />
                           <col style={{ width: "9%" }} />
                           <col style={{ width: "8%" }} />
-                          <col style={{ width: "15%" }} />
-                          <col style={{ width: "10%" }} />
-                          <col style={{ width: "10%" }} />
-                          <col style={{ width: "10%" }} />
+                          <col style={{ width: "14%" }} />
+                          <col style={{ width: "9%" }} />
+                          <col style={{ width: "9%" }} />
+                          <col style={{ width: "9%" }} />
                           <col style={{ width: "9%" }} />
                           <col style={{ width: "11%" }} />
                           <col style={{ width: "9%" }} />
-                          <col style={{ width: "6%" }} />
+                          <col style={{ width: "10%" }} />
                         </>
                       ) : (
                         <>
                           <col style={{ width: "3%" }} />
                           <col style={{ width: "10%" }} />
-                          <col style={{ width: "17%" }} />
-                          <col style={{ width: "12%" }} />
+                          <col style={{ width: "16%" }} />
                           <col style={{ width: "11%" }} />
-                          <col style={{ width: "11%" }} />
+                          <col style={{ width: "10%" }} />
+                          <col style={{ width: "10%" }} />
                           <col style={{ width: "9%" }} />
                           <col style={{ width: "11%" }} />
                           <col style={{ width: "10%" }} />
-                          <col style={{ width: "6%" }} />
+                          <col style={{ width: "10%" }} />
                         </>
                       )}
                     </colgroup>
@@ -1432,7 +1432,7 @@ export default function PettyCashPage() {
                         <th className="text-center px-2 py-3 font-semibold whitespace-nowrap align-middle">Balance (₹)</th>
                         <th className="text-center px-2 py-3 font-semibold whitespace-nowrap align-middle">Bill / Receipt No.</th>
                         <th className="text-center px-2 py-3 font-semibold whitespace-nowrap align-middle">Remarks</th>
-                        <th className="text-center px-2 py-3 font-semibold whitespace-nowrap align-middle">Bill / Delete</th>
+                        <th className="text-center px-2 py-3 font-semibold whitespace-nowrap align-middle">Actions</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-[#e5e7eb]">
