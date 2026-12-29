@@ -276,3 +276,41 @@
   background: #f3f4f6 !important;
   color: #0f172a !important;
 }
+
+/* Muse-style soft page transitions */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    overscroll-behavior-y: none;
+  }
+  main {
+    animation: page-slide-in 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+    transform-origin: 50% 40%;
+    backface-visibility: hidden;
+  }
+  a, button {
+    transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+  }
+  a:active, button:active {
+    transform: scale(0.985);
+  }
+  @keyframes page-slide-in {
+    from {
+      opacity: 0;
+      transform: translate3d(28px, 0, 0) scale(0.995);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    main { animation: none; }
+    a, button { transition: none; }
+    a:active, button:active { transform: none; }
+  }
+}
