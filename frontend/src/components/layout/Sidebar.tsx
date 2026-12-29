@@ -64,6 +64,11 @@ export default function Sidebar() {
     initFromStorage();
   }, [initFromStorage]);
 
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => { document.body.style.overflow = ""; };
+  }, [open]);
+
   // Pre-warm CRM routes immediately for instant tab switching
   useEffect(() => {
     const routes = [
@@ -146,11 +151,11 @@ export default function Sidebar() {
     const isCollapsed = !isMobile && collapsed;
 
     return (
-    <div className="flex flex-col h-full bg-white text-[#374151] border-r border-[#e5e7eb]">
+    <div className={cn("flex flex-col h-full text-[#111827]", isMobile ? "bg-[#f7f7f5]" : "bg-white text-[#374151] border-r border-[#e5e7eb]")}>
       {/* ── Brand Logo / Header (clean, no heavy container box) ── */}
       <div
         className={cn(
-          "border-b border-[#e5e7eb] flex items-center",
+          isMobile ? "px-6 pt-14 pb-2 flex items-center" : "border-b border-[#e5e7eb] flex items-center",
           isCollapsed ? "px-2 py-4 justify-center" : "px-4 py-4 justify-between"
         )}
       >
@@ -166,8 +171,8 @@ export default function Sidebar() {
               <circle cx="20" cy="7" r="2" fill="currentColor" />
             </svg>
             <div className="min-w-0">
-              <span className="font-bold text-[#0f172a] text-[17px] tracking-tight block leading-none">
-                LeadFlow
+              <span className={cn("font-bold text-[#111827] tracking-tight block leading-none", isMobile ? "text-[32px]" : "text-[17px]")}>
+                {isMobile ? "IVR CRM" : "LeadFlow"}
               </span>
               <p className="text-[11px] font-medium text-slate-500 truncate mt-1 flex items-center gap-1">
                 {currentUser?.branch === "both"
@@ -197,8 +202,8 @@ export default function Sidebar() {
       </div>
 
       {/* ── Navigation Items List (Payroll Menu Style) ── */}
-      <div className={cn("flex-1 py-3.5 space-y-1.5 overflow-y-auto scrollbar-thin", isCollapsed ? "px-2.5 flex flex-col items-center" : "px-3")}>
-        {[...PRIMARY_NAV, ...commNav].map((item) => {
+      <div className={cn("flex-1 overflow-y-auto scrollbar-thin", isMobile ? "px-3 pt-6 pb-4 space-y-1" : "py-3.5 space-y-1.5", isCollapsed ? "px-2.5 flex flex-col items-center" : !isMobile && "px-3")}>
+        {[...PRIMARY_NAV, ...commNav].map((item, itemIndex) => {
           const { href, label, icon: Icon, badgeKey, id } = item;
           const navId = id || `nav-${label.toLowerCase().replace(/[\s&]+/g, "-")}`;
           const isActive = pathname === href || (href !== "/dashboard" && pathname.startsWith(href));
@@ -206,6 +211,16 @@ export default function Sidebar() {
           const isAdminItem = href === "/admin";
 
           return (
+            <div key={href}>
+              {isMobile && itemIndex === 0 && (
+                <p className="px-4 pb-2 text-[12px] font-semibold tracking-[0.14em] text-[#9ca3af]">TABS</p>
+              )}
+              {isMobile && itemIndex === PRIMARY_NAV.length && (
+                <>
+                  <div className="mx-4 my-5 border-t border-[#e5e7eb]" />
+                  <p className="px-4 pb-2 text-[12px] font-semibold tracking-[0.14em] text-[#9ca3af]">MORE</p>
+                </>
+              )}
             <Link
               key={href}
               id={navId}
@@ -214,16 +229,18 @@ export default function Sidebar() {
               title={isCollapsed ? label : undefined}
               onClick={() => setOpen(false)}
               className={cn(
-                "relative group flex items-center text-[13.8px] transition-colors duration-150",
-                isCollapsed
-                  ? "w-11 h-11 p-0 justify-center rounded-[12px] shrink-0"
-                  : "w-full justify-between px-3.5 py-2.5 rounded-[8px] overflow-hidden",
+                "relative group flex items-center transition-colors duration-150",
+                isMobile
+                  ? "w-full justify-between px-4 py-[13px] rounded-full text-[17px]"
+                  : isCollapsed
+                  ? "w-11 h-11 p-0 justify-center rounded-[12px] shrink-0 text-[13.8px]"
+                  : "w-full justify-between px-3.5 py-2.5 rounded-[8px] overflow-hidden text-[13.8px]",
                 isActive
-                  ? "bg-[#f3f4f6] text-[#374151] font-semibold"
-                  : "text-[#4b5563] hover:text-[#111827] hover:bg-[#f3f4f6] font-medium"
+                  ? isMobile ? "bg-[#ececea] text-[#111827] font-semibold" : "bg-[#f3f4f6] text-[#374151] font-semibold"
+                  : isMobile ? "text-[#111827] font-medium active:bg-[#ececea]" : "text-[#4b5563] hover:text-[#111827] hover:bg-[#f3f4f6] font-medium"
               )}
             >
-              {isActive && (
+              {isActive && !isMobile && (
                 <span
                   aria-hidden="true"
                   className={cn(
@@ -232,10 +249,10 @@ export default function Sidebar() {
                   )}
                 />
               )}
-              <div className={cn("flex items-center", isCollapsed ? "justify-center" : "gap-3")}>
+              <div className={cn("flex items-center", isCollapsed ? "justify-center" : isMobile ? "gap-4" : "gap-3")}>
                 <Icon
                   className={cn(
-                    "w-[18px] h-[18px] transition-colors shrink-0",
+                    isMobile ? "w-6 h-6 shrink-0" : "w-[18px] h-[18px] transition-colors shrink-0",
                     isActive
                       ? "text-[#374151]"
                       : "text-[#6b7280] group-hover:text-[#111827]"
@@ -259,12 +276,13 @@ export default function Sidebar() {
                 </span>
               )}
             </Link>
+            </div>
           );
         })}
       </div>
 
       {/* ── Utility Footer (#f9fafb) ── */}
-      <div className={cn("border-t border-[#e5e7eb] bg-[#f9fafb]", isCollapsed ? "p-2.5" : "p-4")}>
+      <div className={cn(isMobile ? "px-6 pb-8 pt-2" : "border-t border-[#e5e7eb] bg-[#f9fafb]", isCollapsed ? "p-2.5" : !isMobile && "p-4")}>
         <div
           title={isCollapsed ? (currentUser?.name || "User") : undefined}
           className={cn(
@@ -321,7 +339,7 @@ export default function Sidebar() {
   return (
     <>
       {/* Mobile topbar */}
-      <div className="lg:hidden sticky top-0 z-30 shrink-0 flex items-center justify-between px-4 py-2.5 border-b border-[#e5e7eb] bg-white">
+      <div className="lg:hidden sticky top-0 z-30 shrink-0 flex items-center gap-3 px-4 py-2.5 bg-[#f7f7f5]/90 backdrop-blur">
         <div className="flex items-center gap-2">
           <div className="w-7 h-7 flex items-center justify-center text-[#0f172a]">
             <svg
@@ -352,15 +370,13 @@ export default function Sidebar() {
         </button>
       </div>
 
-      {/* Mobile drawer */}
-      {open && (
-        <div className="lg:hidden fixed inset-0 z-50 flex">
-          <div className="w-[272px] max-w-[82vw] flex flex-col h-[100dvh] shadow-2xl animate-fade-in">
-            {renderNavContent(true)}
-          </div>
-          <div className="flex-1 bg-slate-950/40 backdrop-blur-xs" onClick={() => setOpen(false)} />
+      {/* Mobile drawer — Muse-style sliding menu, content peeks on the right */}
+      <div className={cn("lg:hidden fixed inset-0 z-50 flex", !open && "pointer-events-none")} aria-hidden={!open}>
+        <div className={cn("w-[82vw] max-w-[340px] flex flex-col h-[100dvh] shadow-[24px_0_60px_rgba(0,0,0,0.18)] transition-transform duration-[380ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform", open ? "translate-x-0" : "-translate-x-full")}>
+          {renderNavContent(true)}
         </div>
-      )}
+        <div className={cn("flex-1 bg-slate-950/25 transition-opacity duration-[380ms]", open ? "opacity-100" : "opacity-0")} onClick={() => setOpen(false)} />
+      </div>
 
       {/* Desktop sidebar */}
       <aside
