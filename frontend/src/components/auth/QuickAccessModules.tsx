@@ -1,6 +1,6 @@
 "use client";
 
-import { Layers, ChevronRight } from "lucide-react";
+import { Layers } from "lucide-react";
 
 export type QuickModuleId = "leadflow" | "payroll" | "petty_cash" | "material_spec";
 
@@ -89,8 +89,6 @@ function BoxPackageIcon({ className }: { className?: string }) {
 interface QuickModuleConfig {
   id: QuickModuleId;
   name: string;
-  desc: string;
-  tint: string;
   Icon: React.ComponentType<{ className?: string }>;
 }
 
@@ -98,29 +96,21 @@ const QUICK_MODULES: QuickModuleConfig[] = [
   {
     id: "leadflow",
     name: "LeadFlow",
-    desc: "Leads, clients & follow-ups",
-    tint: "bg-red-50 text-red-600",
     Icon: FunnelIcon,
   },
   {
     id: "payroll",
     name: "Payroll",
-    desc: "Salary & payslips",
-    tint: "bg-blue-50 text-blue-600",
     Icon: UsersGroupIcon,
   },
   {
     id: "petty_cash",
     name: "Petty Cash",
-    desc: "Daily expenses",
-    tint: "bg-emerald-50 text-emerald-600",
     Icon: WalletBillIcon,
   },
   {
     id: "material_spec",
     name: "Material Specification",
-    desc: "Materials & specifications",
-    tint: "bg-amber-50 text-amber-600",
     Icon: BoxPackageIcon,
   },
 ];
@@ -131,36 +121,9 @@ interface QuickAccessModulesProps {
 
 export default function QuickAccessModules({ onSelectModule }: QuickAccessModulesProps) {
   return (
-    <>
-      {/* Mobile-only redesign: light, Muse-style module list */}
-      <div className="lg:hidden fixed inset-0 z-20 overflow-y-auto bg-[#f7f7f5] text-[#111827]">
-        <div className="mx-auto w-full max-w-md px-6 pb-10 pt-16">
-          <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#d92323] text-[22px] font-extrabold tracking-tight text-white shadow-[0_12px_30px_rgba(217,35,35,0.35)]">IVR</div>
-          <h1 className="mt-6 text-[34px] font-bold leading-tight tracking-tight">Business Operations</h1>
-          <p className="mt-2 text-[16px] text-[#6b7280]">Choose a module to continue</p>
-          <p className="mb-3 mt-9 text-[12px] font-semibold tracking-[0.14em] text-[#9ca3af]">MODULES</p>
-          <div className="space-y-3">
-            {QUICK_MODULES.map((mod) => {
-              const Icon = mod.Icon;
-              return (
-                <button key={mod.id} type="button" onClick={() => onSelectModule(mod.id)} className="flex w-full items-center gap-4 rounded-[24px] bg-white p-4 text-left shadow-[0_2px_14px_rgba(0,0,0,0.05)] transition-transform duration-200 active:scale-[0.98]">
-                  <span className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-full ${mod.tint}`}><Icon className="h-7 w-7" /></span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate text-[17px] font-semibold">{mod.name}</span>
-                    <span className="mt-0.5 block text-[14px] text-[#6b7280]">{mod.desc}</span>
-                  </span>
-                  <ChevronRight className="h-5 w-5 shrink-0 text-[#c4c4c4]" />
-                </button>
-              );
-            })}
-          </div>
-          <p className="mt-10 text-center text-[13px] text-[#9ca3af]">IVR Energy · Chennai & Hosur</p>
-        </div>
-      </div>
-
     <div
       aria-label="Business Operations Suite"
-      className="relative z-10 hidden w-full max-w-4xl flex-col items-center text-center select-none lg:flex"
+      className="relative z-10 w-full max-w-4xl flex flex-col items-center text-center select-none"
     >
       {/* Top Emblem */}
       <Layers className="w-8 h-8 text-white mb-5 opacity-95" strokeWidth={1.75} />
@@ -203,7 +166,5 @@ export default function QuickAccessModules({ onSelectModule }: QuickAccessModule
         })}
       </div>
     </div>
-  );
-    </>
   );
 }
