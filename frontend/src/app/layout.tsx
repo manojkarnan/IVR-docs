@@ -10,6 +10,19 @@ export const metadata: Metadata = {
   title: "LeadFlow CRM — Client & Lead Follow-up Management",
   description:
     "A modern CRM to manage clients, track leads through your pipeline, and never miss a follow-up.",
+  manifest: "/manifest.webmanifest",
+  appleWebApp: {
+    capable: true,
+    title: "IVR CRM",
+    statusBarStyle: "black-translucent",
+  },
+  icons: {
+    apple: "/apple-touch-icon.png",
+  },
+};
+
+export const viewport = {
+  themeColor: "#0b0f17",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
